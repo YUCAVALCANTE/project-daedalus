@@ -39,7 +39,7 @@ h1 small { display: block; font-size: .42em; font-weight: 600; color: var(--mute
 h2 { font-family: var(--display); font-size: clamp(1.5rem, 3.4vw, 2rem); letter-spacing: -.015em; margin: 0; line-height: 1.15; }
 h3 { margin: 0; font-size: 1.0625rem; }
 p { margin: 0; }
-.lede { font-size: 1.1875rem; color: var(--muted); max-width: 62ch; }
+.lede { font-size: 1.1875rem; color: var(--muted); text-wrap: pretty; }
 .lede b { color: var(--text); font-weight: 600; }
 .hero { display: flex; flex-direction: column; gap: 14px; }
 .acoes { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -49,9 +49,10 @@ p { margin: 0; }
 .aviso { background: var(--panel); border-radius: 16px; padding: 14px 18px; font-size: .9375rem; color: var(--muted); border-left: 4px solid #5856d6; }
 .aviso b { color: var(--text); }
 section { display: flex; flex-direction: column; gap: 14px; }
-.sec-sub { color: var(--muted); max-width: 70ch; }
+.sec-sub { color: var(--muted); text-wrap: pretty; }
 .card { background: var(--panel); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.grid.dois { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; }
 .tile { background: var(--panel); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 2px; }
 .tile b { font-family: var(--display); font-size: 2rem; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
@@ -121,10 +122,11 @@ footer { color: var(--muted); font-size: .875rem; border-top: 1px solid var(--li
       <div class="tile"><b>5,30 mi</b><span>operações domésticas reportadas</span></div>
       <div class="tile"><b>22,92%</b><span>chegadas com 15 min ou mais de atraso</span></div>
       <div class="tile"><b>108.789</b><span>cancelamentos (2,05%)</span></div>
-      <div class="tile"><b>?</b><span>quanto disso foi propagado de um voo anterior: é o que o projeto quer medir</span></div>
+      <div class="tile"><b>17.752</b><span>voos desviados (0,34%)</span></div>
     </div>
     <figure class="fig"><img src="figuras/bts-atrasos-2017-2026.png" alt="Percentual de chegadas atrasadas de janeiro a setembro, 2017 a 2026: cerca de 19% até 2019, 9% em 2020, e cerca de 22% de 2023 a 2026" width="1771" height="484"></figure>
     <figcaption>Chegadas atrasadas, janeiro a setembro de cada ano. Fonte: Bureau of Transportation Statistics (consulta de 05/12/2026).</figcaption>
+    <p class="sec-sub">Quanto desses atrasos foi herdado de um voo anterior, e quanto nasceu ali? Os dados oficiais não respondem isso diretamente. É o que o Daedalus quer medir.</p>
   </section>
 
   <section aria-labelledby="t-pergunta">
@@ -192,7 +194,7 @@ footer { color: var(--muted); font-size: .875rem; border-top: 1px solid var(--li
 
   <section aria-labelledby="t-principios">
     <h2 id="t-principios">Como vai ser feito</h2>
-    <div class="grid">
+    <div class="grid dois">
       <div class="card"><h3>Dados reais e rastreáveis</h3><p class="sec-sub">BTS, ANAC (VRA e RIMA) e METAR. Cada arquivo com URL, data, hash SHA-256 e versão do schema. Dados artificiais só em testes unitários.</p></div>
       <div class="card"><h3>Sem olhar o futuro</h3><p class="sec-sub">Treino 2019–2023, validação 2024 e teste 2025 bloqueado. Cada atributo sabe quando ficou disponível; nada do futuro entra numa previsão.</p></div>
       <div class="card"><h3>Simples antes de complexo</h3><p class="sec-sub">Python, Parquet e DuckDB numa máquina. Kafka, Spark ou Kubernetes só se uma medida mostrar necessidade.</p></div>
