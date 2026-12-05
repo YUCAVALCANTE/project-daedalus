@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+mlruns/
+
+# dados ficam fora do Git; só manifestos
+data/*
+!data/README.md
+!data/manifests/

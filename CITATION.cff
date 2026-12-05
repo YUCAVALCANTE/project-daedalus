@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Se usar este trabalho, por favor cite-o assim."
+title: "Daedalus: An Open Data-Driven Framework for Temporal Graph Modeling, Delay Propagation and Resilience Analysis in Commercial Aviation Networks"
+authors:
+  - family-names: Cavalcante
+    given-names: Yury
+version: 0.0.1
+date-released: 2026-12-05
+license: Apache-2.0
+repository-code: "https://github.com/YUCAVALCANTE/project-daedalus"
+url: "https://yucavalcante.com/project-daedalus/"
+keywords: [aviation, delay propagation, temporal graphs, graph neural networks, discrete event simulation, resilience]

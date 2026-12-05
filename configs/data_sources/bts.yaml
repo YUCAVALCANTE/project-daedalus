@@ -1,0 +1,9 @@
+# Fonte primária do MVP. Preenchido na v0.2 (Data Engine).
+fonte: bts_reporting_carrier_on_time
+url: https://www.transtats.bts.gov/Fields.asp?gnoyr_VQ=FGJ
+periodo:
+  inicio: 2023-12   # mês vizinho para resolver rotações na borda
+  fim: 2025-01
+  recorte_pesquisa: 2024-01..2024-12
+particao: mensal
+manifesto: data/manifests/bts/{ano}-{mes}.json   # url, data de aquisição, sha256, tamanho, schema, licença

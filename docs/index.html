@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Daedalus · Yury Cavalcante</title>
+<meta name="description" content="Infraestrutura aberta para reconstruir, prever e simular a propagação de atrasos na aviação comercial. Projeto open source em planejamento, início em janeiro de 2027.">
+<meta property="og:title" content="Project Daedalus">
+<meta property="og:description" content="Grafos temporais, simulação de eventos e machine learning para entender como atrasos se espalham na rede aérea.">
+<meta property="og:image" content="https://yucavalcante.com/project-daedalus/figuras/capa.png">
+<style>
+:root {
+  --bg: #f2f2f7; --panel: #fff; --text: #1c1c1e; --muted: #6e6e73; --line: rgba(60, 60, 67, .14); --fill: rgba(120, 120, 128, .12);
+  --navy: #14273e; --azul: #31688c; --teal: #087f82; --laranja: #e8954a; --accent: #007aff;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #000; --panel: #1c1c1e; --text: #f5f5f7; --muted: #98989d; --line: rgba(84, 84, 88, .55); --fill: rgba(120, 120, 128, .24); --navy: #5b8db8; --azul: #64a6d1; --teal: #2fb5b0; --accent: #0a84ff; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px 64px; display: flex; flex-direction: column; gap: 28px; }
+.nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-block: 12px; font-size: .9375rem; }
+.nav nav { display: flex; gap: 18px; flex-wrap: wrap; }
+.nav a { min-height: 44px; display: inline-flex; align-items: center; }
+.capa { border-radius: 20px; overflow: hidden; background: #14273e; }
+.capa img { display: block; width: 100%; height: auto; }
+.pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill { font-size: .8125rem; font-weight: 600; padding: 4px 12px; border-radius: 999px; background: var(--fill); color: var(--text); }
+.pill.roxo { background: rgba(88, 86, 214, .14); color: #5856d6; }
+.pill.azul { background: rgba(0, 122, 255, .12); color: var(--accent); }
+.pill.verde { background: rgba(52, 199, 89, .15); color: #248a3d; }
+@media (prefers-color-scheme: dark) { .pill.roxo { color: #7d7aff; } .pill.verde { color: #30d158; } }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.04; letter-spacing: -.025em; margin: 0; }
+h1 small { display: block; font-size: .42em; font-weight: 600; color: var(--muted); letter-spacing: -.005em; margin-top: 8px; }
+h2 { font-family: var(--display); font-size: clamp(1.5rem, 3.4vw, 2rem); letter-spacing: -.015em; margin: 0; line-height: 1.15; }
+h3 { margin: 0; font-size: 1.0625rem; }
+p { margin: 0; }
+.lede { font-size: 1.1875rem; color: var(--muted); max-width: 62ch; }
+.lede b { color: var(--text); font-weight: 600; }
+.hero { display: flex; flex-direction: column; gap: 14px; }
+.acoes { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; padding: 0 18px; border-radius: 999px; font-weight: 600; font-size: .9375rem; background: var(--fill); color: var(--accent); }
+.btn.primary { background: var(--accent); color: #fff; }
+.btn:hover { text-decoration: none; filter: brightness(1.05); }
+.aviso { background: var(--panel); border-radius: 16px; padding: 14px 18px; font-size: .9375rem; color: var(--muted); border-left: 4px solid #5856d6; }
+.aviso b { color: var(--text); }
+section { display: flex; flex-direction: column; gap: 14px; }
+.sec-sub { color: var(--muted); max-width: 70ch; }
+.card { background: var(--panel); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; }
+.tile { background: var(--panel); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 2px; }
+.tile b { font-family: var(--display); font-size: 2rem; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.tile span { color: var(--muted); font-size: .875rem; }
+.motor .sigla { font-family: var(--display); font-weight: 700; font-size: 1.5rem; letter-spacing: -.01em; color: var(--teal); }
+.motor .nome { font-size: .8125rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.motor p { color: var(--muted); font-size: .9375rem; }
+.motor code, .formula { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .875rem; background: var(--fill); padding: 2px 6px; border-radius: 6px; color: var(--text); }
+.formula { display: block; padding: 12px 14px; font-size: .9375rem; overflow-x: auto; white-space: nowrap; }
+figure { margin: 0; }
+.fig { background: #fff; border-radius: 16px; padding: 12px; }
+.fig img { display: block; width: 100%; height: auto; }
+figcaption { font-size: .8125rem; color: var(--muted); margin-top: 6px; }
+/* roadmap */
+.gantt { background: var(--panel); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 8px; overflow-x: auto; }
+.g-linha { display: grid; grid-template-columns: 190px 1fr; gap: 12px; align-items: center; min-width: 620px; }
+.g-trilho { position: relative; height: 28px; display: grid; grid-template-columns: repeat(12, 1fr); }
+.g-trilho::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(100% / 12 - 1px), var(--line) calc(100% / 12 - 1px) calc(100% / 12)); }
+.g-barra { position: relative; border-radius: 7px; height: 100%; display: flex; align-items: center; padding: 0 8px; color: #fff; font-size: .75rem; font-weight: 600; white-space: nowrap; overflow: hidden; }
+.g-nome b { display: block; font-size: .9375rem; }
+.g-nome span { font-size: .75rem; color: var(--muted); }
+.g-meses { display: grid; grid-template-columns: 190px 1fr; gap: 12px; min-width: 620px; font-size: .75rem; color: var(--muted); }
+.g-meses div { display: grid; grid-template-columns: repeat(12, 1fr); text-align: center; }
+.c1 { background: #14273e; } .c2 { background: #31688c; } .c3 { background: #087f82; }
+@media (prefers-color-scheme: dark) { .c1 { background: #3a6a9a; } }
+table { width: 100%; border-collapse: collapse; font-size: .9375rem; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .8125rem; color: var(--muted); font-weight: 600; }
+td:first-child { font-weight: 600; white-space: nowrap; }
+.tabela { background: var(--panel); border-radius: 16px; padding: 6px 12px; overflow-x: auto; }
+.principios { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.principios li::marker { color: var(--teal); font-weight: 700; }
+footer { color: var(--muted); font-size: .875rem; border-top: 1px solid var(--line); padding-top: 18px; display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav">
+    <a href="https://yucavalcante.com/">← yucavalcante.com</a>
+    <nav aria-label="Seções">
+      <a href="#problema">Problema</a>
+      <a href="#motores">Motores</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="https://github.com/YUCAVALCANTE/project-daedalus">GitHub</a>
+    </nav>
+  </header>
+
+  <div class="capa"><img src="figuras/capa.png" alt="Rede temporal de dependências entre voos, com um ponto de origem de atraso irradiando para os vizinhos" width="1661" height="696"></div>
+
+  <header class="hero">
+    <div class="pills"><span class="pill roxo">Open source · em planejamento</span><span class="pill azul">Início jan/2027</span><span class="pill verde">v1.0 prevista para dez/2027</span></div>
+    <h1>Project Daedalus<small>Open Aviation Network Intelligence &amp; Simulation Engine</small></h1>
+    <p class="lede">Uma infraestrutura aberta para <b>reconstruir, prever e simular</b> como os atrasos se espalham pela rede aérea comercial, combinando <b>grafos temporais</b>, <b>regras matemáticas de propagação</b>, <b>machine learning</b> e <b>simulação de eventos discretos</b>.</p>
+    <div class="acoes">
+      <a class="btn primary" href="https://github.com/YUCAVALCANTE/project-daedalus">Acompanhar no GitHub</a>
+      <a class="btn" href="https://github.com/YUCAVALCANTE/project-daedalus/blob/main/ROADMAP.md">Roadmap completo</a>
+      <a class="btn" href="https://github.com/YUCAVALCANTE/project-daedalus/raw/main/research/proposta/Project_Daedalus_v0.1.docx">Proposta técnica (v0.1)</a>
+    </div>
+  </header>
+
+  <p class="aviso"><b>Status: proposta de pesquisa.</b> Esta página descreve o que vai ser construído e quando. Ainda não há modelo treinado, benchmark ou resultado de desempenho; os números abaixo são estatísticas oficiais do BTS, não resultados do Daedalus.</p>
+
+  <section id="problema" aria-labelledby="t-problema">
+    <h2 id="t-problema">Um voo atrasado raramente atrasa sozinho</h2>
+    <p class="sec-sub">A mesma aeronave faz a etapa seguinte. Se o tempo de solo não absorve o atraso, ele passa adiante e pode se acumular ao longo do dia. Prever um voo isolado é diferente de entender essa cascata. Nos EUA, jan–set de 2026:</p>
+    <div class="tiles">
+      <div class="tile"><b>5,30 mi</b><span>operações domésticas reportadas</span></div>
+      <div class="tile"><b>22,92%</b><span>chegadas com 15 min ou mais de atraso</span></div>
+      <div class="tile"><b>108.789</b><span>cancelamentos (2,05%)</span></div>
+      <div class="tile"><b>?</b><span>quanto disso foi propagado de um voo anterior: é o que o projeto quer medir</span></div>
+    </div>
+    <figure class="fig"><img src="figuras/bts-atrasos-2017-2026.png" alt="Percentual de chegadas atrasadas de janeiro a setembro, 2017 a 2026: cerca de 19% até 2019, 9% em 2020, e cerca de 22% de 2023 a 2026" width="1771" height="484"></figure>
+    <figcaption>Chegadas atrasadas, janeiro a setembro de cada ano. Fonte: Bureau of Transportation Statistics (consulta de 05/12/2026).</figcaption>
+  </section>
+
+  <section aria-labelledby="t-pergunta">
+    <h2 id="t-pergunta">A pergunta</h2>
+    <div class="card">
+      <p>Em que medida uma arquitetura híbrida de grafos temporais, simulação de eventos discretos e aprendizado de máquina consegue <b>reconstruir e prever a propagação de atrasos</b> com dados operacionais e meteorológicos públicos?</p>
+      <p class="sec-sub">Primeira hipótese: saber qual voo a aeronave fez antes melhora a previsão do próximo atraso. O projeto não assume que uma rede neural de grafos é melhor; ele mede se, quando e por que a complexidade compensa. Resultado negativo também é resultado.</p>
+    </div>
+  </section>
+
+  <section id="motores" aria-labelledby="t-motores">
+    <h2 id="t-motores">Cinco motores, uma plataforma</h2>
+    <div class="grid">
+      <div class="card motor"><span class="sigla">TAGE</span><span class="nome">Temporal Aviation Graph Engine</span><p>Reconstrói o grafo de voos, aeronaves, aeroportos e clima ao longo do tempo. Cada ligação guarda quando passou a valer e quando a informação ficou disponível.</p></div>
+      <div class="card motor"><span class="sigla">DPE</span><span class="nome">Delay Propagation Engine</span><p>A regra mínima de transmissão: margem de solo <code>B = S<sub>dep</sub>(j) − S<sub>arr</sub>(i) − T<sub>min</sub></code> e atraso residual <code>P = max(0, D − B)</code>.</p></div>
+      <div class="card motor"><span class="sigla">AGI</span><span class="nome">Aviation Graph Intelligence</span><p>Compara baselines, XGBoost, LightGBM, LSTM e redes neurais de grafos, com previsão por quantis (P10, P50, P90) e cobertura medida.</p></div>
+      <div class="card motor"><span class="sigla">DESE</span><span class="nome">Discrete Event Simulation Engine</span><p>Simulador de eventos discretos: replay histórico, simulação preditiva e cenários contrafactuais, com invariantes testadas a cada execução.</p></div>
+      <div class="card motor"><span class="sigla">NRAE</span><span class="nome">Network Resilience &amp; Attribution</span><p>Métricas de resiliência: atraso reacional, <i>Delay Amplification Ratio</i>, tempo de recuperação e tamanho da cascata, sem dupla contagem.</p></div>
+      <div class="card motor"><span class="sigla">+ IA</span><span class="nome">LLM, RAG e MCP</span><p>Um assistente que explica resultados consultando ferramentas somente leitura. A LLM nunca faz o cálculo: todo número aponta para a execução que o gerou.</p></div>
+    </div>
+    <figure class="fig"><img src="figuras/arquitetura.png" alt="Arquitetura: BTS/ANAC e METAR alimentam ingestão e qualidade, lakehouse bronze/silver/gold, o motor de grafo temporal, propagação/ML e simulação, resiliência, e as interfaces SDK/CLI, API/MCP e Control Tower" width="1574" height="964"></figure>
+    <figcaption>Arquitetura lógica proposta.</figcaption>
+  </section>
+
+  <section aria-labelledby="t-dpe">
+    <h2 id="t-dpe">A matemática do efeito dominó</h2>
+    <p class="sec-sub">Exemplo didático (valores ilustrativos): um atraso de 60 min no primeiro voo, com margens de 15, 10 e 20 min nas trocas seguintes.</p>
+    <div class="tabela"><table>
+      <thead><tr><th>Etapa</th><th>Atraso inicial ou herdado</th><th>Margem para a próxima</th></tr></thead>
+      <tbody>
+        <tr><td>GRU → BSB</td><td>60 min</td><td>15 min</td></tr>
+        <tr><td>BSB → REC</td><td>45 min</td><td>10 min</td></tr>
+        <tr><td>REC → SSA</td><td>35 min</td><td>20 min</td></tr>
+        <tr><td>SSA → GRU</td><td>15 min</td><td>—</td></tr>
+      </tbody>
+    </table></div>
+    <span class="formula">DAR = Σ atraso secundário / atraso inicial = 95 / 60 = 1,58</span>
+    <p class="sec-sub">Um atraso de uma hora virou 95 minutos a mais nos voos seguintes. O Daedalus vai medir isso em dados reais, separando o que é atraso herdado do que é atraso novo.</p>
+  </section>
+
+  <section id="roadmap" aria-labelledby="t-roadmap">
+    <h2 id="t-roadmap">Roadmap 2027</h2>
+    <p class="sec-sub">Desenvolvimento individual em tempo parcial. Cada release só fecha quando cumpre o seu critério de aceite; as etapas se sobrepõem.</p>
+    <div class="gantt" role="table" aria-label="Cronograma das releases em 2027">
+      <div class="g-meses" aria-hidden="true"><span></span><div><span>jan</span><span>fev</span><span>mar</span><span>abr</span><span>mai</span><span>jun</span><span>jul</span><span>ago</span><span>set</span><span>out</span><span>nov</span><span>dez</span></div></div>
+      <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.1 Foundation</b><span>fontes, literatura, contratos</span></div><div class="g-trilho" role="cell"><div class="g-barra c1" style="grid-column:1/3">jan–fev</div></div></div>
+      <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.2 Data Engine</b><span>pipeline BTS 12 meses</span></div><div class="g-trilho" role="cell"><div class="g-barra c2" style="grid-column:1/4">jan–mar</div></div></div>
+      <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.3 Temporal Network</b><span>rotações reconstruídas</span></div><div class="g-trilho" role="cell"><div class="g-barra c3" style="grid-column:3/6">mar–mai</div></div></div>
+      <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.4 Predictive</b><span>baselines reproduzíveis</span></div><div class="g-trilho" role="cell"><div class="g-barra c1" style="grid-column:4/7">abr–jun</div></div></div>
+      <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.5 Graph Intelligence</b><span>GNN × baselines</span></div><div class="g-trilho" role="cell"><div class="g-barra c2" style="grid-column:5/9">mai–ago</div></div></div>
+      <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.6 Simulation</b><span>simulador calibrado</span></div><div class="g-trilho" role="cell"><div class="g-barra c3" style="grid-column:6/10">jun–set</div></div></div>
+      <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.7 Resilience</b><span>métricas de cascata</span></div><div class="g-trilho" role="cell"><div class="g-barra c1" style="grid-column:8/12">ago–nov</div></div></div>
+      <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.8–0.9 Platform</b><span>API, SDK, interface</span></div><div class="g-trilho" role="cell"><div class="g-barra c2" style="grid-column:9/12">set–nov</div></div></div>
+      <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v1.0 Research Release</b><span>artigo e reprodução</span></div><div class="g-trilho" role="cell"><div class="g-barra c3" style="grid-column:11/13">nov–dez</div></div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-sprint">
+    <h2 id="t-sprint">Primeira entrega: Research Sprint 01 (jan–fev 2027)</h2>
+    <div class="card">
+      <p><b>Dá para reconstruir as rotações das aeronaves com consistência mensurável e estimar quanto do atraso passa para o voo seguinte?</b></p>
+      <p class="sec-sub">Biblioteca de ingestão, normalização, reconstrução de rotações e cálculo de margem sobre 12 meses de dados do BTS (2024), com notebook, CLI e um relatório que compara a estimativa com o atraso que as companhias atribuem à aeronave anterior (<code>LateAircraftDelay</code>).</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-principios">
+    <h2 id="t-principios">Como vai ser feito</h2>
+    <div class="grid">
+      <div class="card"><h3>Dados reais e rastreáveis</h3><p class="sec-sub">BTS, ANAC (VRA e RIMA) e METAR. Cada arquivo com URL, data, hash SHA-256 e versão do schema. Dados artificiais só em testes unitários.</p></div>
+      <div class="card"><h3>Sem olhar o futuro</h3><p class="sec-sub">Treino 2019–2023, validação 2024 e teste 2025 bloqueado. Cada atributo sabe quando ficou disponível; nada do futuro entra numa previsão.</p></div>
+      <div class="card"><h3>Simples antes de complexo</h3><p class="sec-sub">Python, Parquet e DuckDB numa máquina. Kafka, Spark ou Kubernetes só se uma medida mostrar necessidade.</p></div>
+      <div class="card"><h3>Ferramenta de pesquisa</h3><p class="sec-sub">Análise histórica e científica. Não é controle de tráfego, despacho nem suporte certificado a decisões operacionais.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-stack">
+    <h2 id="t-stack">Stack prevista</h2>
+    <div class="pills">
+      <span class="pill">Python</span><span class="pill">Polars</span><span class="pill">DuckDB</span><span class="pill">Parquet</span><span class="pill">Pandera</span><span class="pill">NetworkX</span><span class="pill">PyTorch Geometric</span><span class="pill">XGBoost</span><span class="pill">LightGBM</span><span class="pill">PyTorch</span><span class="pill">SimPy</span><span class="pill">MLflow</span><span class="pill">Optuna</span><span class="pill">FastAPI</span><span class="pill">React</span><span class="pill">MapLibre</span><span class="pill">deck.gl</span><span class="pill">MCP</span><span class="pill">Docker</span><span class="pill">GitHub Actions</span>
+    </div>
+  </section>
+
+  <footer>
+    <span>Project Daedalus · Apache 2.0 · Yury Cavalcante</span>
+    <span><a href="https://yucavalcante.com/">yucavalcante.com</a> · <a href="https://github.com/YUCAVALCANTE/project-daedalus">GitHub</a> · <a href="https://www.linkedin.com/in/yucavalcante/">LinkedIn</a></span>
+  </footer>
+</div>
+</body>
+</html>
