@@ -1,6 +1,6 @@
 # Roadmap
 
-Plano de desenvolvimento individual em tempo parcial, de **janeiro a dezembro de 2027**. Os prazos são estimativas de esforço, não
+Plano de desenvolvimento individual em tempo parcial, de **janeiro a junho de 2027**. Os prazos são estimativas de esforço, não
 promessa de entrega: as etapas se sobrepõem e podem ser replanejadas. Uma release só fecha quando cumpre o critério de aceite;
 mudanças de pergunta, dados, divisão temporal, métricas ou arquitetura são registradas em ADR/RFC antes de olhar o teste final.
 
@@ -8,14 +8,14 @@ mudanças de pergunta, dados, divisão temporal, métricas ou arquitetura são r
 
 | Mês do projeto | Calendário |
 |---|---|
-| 1–2 | jan – fev 2027 |
+| 1 | jan 2027 |
+| 2–3 | fev – mar 2027 |
 | 3–5 | mar – mai 2027 |
-| 6–9 | jun – set 2027 |
-| 10–12 | out – dez 2027 |
+| 5–6 | mai – jun 2027 |
 
 ## Releases
 
-### v0.1 Foundation · jan – fev 2027
+### v0.1 Foundation · jan 2027
 
 **Critério de aceite:** Fontes, revisão de literatura, contratos de dados e recorte aprovados.
 
@@ -24,7 +24,7 @@ mudanças de pergunta, dados, divisão temporal, métricas ou arquitetura são r
 - [ ] Catálogo de fontes com condições de uso
 - [ ] Contratos de dados (modelo canônico) em JSON Schema
 
-### v0.2 Data Engine · jan – mar 2027
+### v0.2 Data Engine · jan – fev 2027
 
 **Critério de aceite:** Pipeline idempotente e qualidade documentada.
 
@@ -33,7 +33,7 @@ mudanças de pergunta, dados, divisão temporal, métricas ou arquitetura são r
 - [ ] Relatório de completude (matrícula ausente, nulos por companhia e aeroporto)
 - [ ] CLI `daedalus ingest`
 
-### v0.3 Temporal Network · mar – mai 2027
+### v0.3 Temporal Network · fev – mar 2027
 
 **Critério de aceite:** Rotações reconstruídas e inconsistências auditáveis.
 
@@ -42,7 +42,7 @@ mudanças de pergunta, dados, divisão temporal, métricas ou arquitetura são r
 - [ ] Auditoria estratificada por companhia, aeroporto e época
 - [ ] Baseline DPE comparado com `LateAircraftDelay`
 
-### v0.4 Predictive · abr – jun 2027
+### v0.4 Predictive · fev – mar 2027
 
 **Critério de aceite:** Baselines e divisão temporal reproduzíveis.
 
@@ -51,7 +51,7 @@ mudanças de pergunta, dados, divisão temporal, métricas ou arquitetura são r
 - [ ] Baselines E01–E02 (mediana, regressão, XGBoost)
 - [ ] Testes de vazamento temporal
 
-### v0.5 Graph Intelligence · mai – ago 2027
+### v0.5 Graph Intelligence · mar – abr 2027
 
 **Critério de aceite:** Comparação justa entre GNN e baselines fortes.
 
@@ -60,7 +60,7 @@ mudanças de pergunta, dados, divisão temporal, métricas ou arquitetura são r
 - [ ] Previsão por quantis (P10/P50/P90) e cobertura
 - [ ] Benchmarks E03–E05 e E08 com intervalo de confiança
 
-### v0.6 Simulation · jun – set 2027
+### v0.6 Simulation · mar – mai 2027
 
 **Critério de aceite:** Invariantes do simulador e avaliação fora da calibração.
 
@@ -69,7 +69,7 @@ mudanças de pergunta, dados, divisão temporal, métricas ou arquitetura são r
 - [ ] Testes de invariantes e de propriedade
 - [ ] Benchmark E06 (simulação × híbrido)
 
-### v0.7 Resilience · ago – nov 2027
+### v0.7 Resilience · abr – jun 2027
 
 **Critério de aceite:** Métricas de resiliência sem dupla contagem.
 
@@ -77,7 +77,7 @@ mudanças de pergunta, dados, divisão temporal, métricas ou arquitetura são r
 - [ ] Atribuição por simulações pareadas
 - [ ] Relatório de resiliência por aeroporto e companhia, normalizado por exposição
 
-### v0.8–0.9 Platform · set – nov 2027
+### v0.8–0.9 Platform · mai – jun 2027
 
 **Critério de aceite:** API, SDK, CLI e interface com evidências.
 
@@ -86,7 +86,7 @@ mudanças de pergunta, dados, divisão temporal, métricas ou arquitetura são r
 - [ ] Servidor MCP somente leitura
 - [ ] Benchmark E10 (desempenho)
 
-### v1.0 Research Release · nov – dez 2027
+### v1.0 Research Release · jun 2027
 
 **Critério de aceite:** Reprodução completa, artigo, documentação e licença.
 
@@ -94,7 +94,7 @@ mudanças de pergunta, dados, divisão temporal, métricas ou arquitetura são r
 - [ ] Artigo e relatório reproduzível
 - [ ] Release no PyPI e documentação de uso
 
-## Research Sprint 01 (jan – fev 2027)
+## Research Sprint 01 (jan 2027)
 
 **Pergunta:** é possível reconstruir rotações históricas com consistência mensurável e estimar a parcela de atraso transmitida
 aos voos seguintes?

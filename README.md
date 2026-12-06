@@ -8,7 +8,7 @@ Infraestrutura aberta para reconstruir, prever e simular a propagação de atras
 <p align="center">
 <img alt="status" src="https://img.shields.io/badge/status-proposta%20de%20pesquisa-5856d6">
 <img alt="início" src="https://img.shields.io/badge/in%C3%ADcio-jan%2F2027-007aff">
-<img alt="v1.0" src="https://img.shields.io/badge/v1.0-dez%2F2027-34c759">
+<img alt="v1.0" src="https://img.shields.io/badge/v1.0-jun%2F2027-34c759">
 <img alt="licença" src="https://img.shields.io/badge/licen%C3%A7a-Apache%202.0-8e8e93">
 </p>
 
@@ -62,19 +62,19 @@ Desenvolvimento individual em tempo parcial, a partir de **janeiro de 2027**. As
 
 | Período | Release | Critério de aceite |
 |---|---|---|
-| jan – fev 2027 | **v0.1 Foundation** | Fontes, revisão de literatura, contratos de dados e recorte aprovados |
-| jan – mar 2027 | **v0.2 Data Engine** | Pipeline idempotente (BTS 12 meses) e qualidade documentada |
-| mar – mai 2027 | **v0.3 Temporal Network** | Rotações reconstruídas e inconsistências auditáveis |
-| abr – jun 2027 | **v0.4 Predictive** | Baselines e divisão temporal reproduzíveis |
-| mai – ago 2027 | **v0.5 Graph Intelligence** | Comparação justa entre GNN e baselines fortes |
-| jun – set 2027 | **v0.6 Simulation** | Invariantes do simulador e avaliação fora da calibração |
-| ago – nov 2027 | **v0.7 Resilience** | Métricas de resiliência sem dupla contagem |
-| set – nov 2027 | **v0.8–0.9 Platform** | API, SDK, CLI e interface com evidências |
-| nov – dez 2027 | **v1.0 Research Release** | Reprodução completa, artigo, documentação e licença |
+| jan 2027 | **v0.1 Foundation** | Fontes, revisão de literatura, contratos de dados e recorte aprovados |
+| jan – fev 2027 | **v0.2 Data Engine** | Pipeline idempotente (BTS 12 meses) e qualidade documentada |
+| fev – mar 2027 | **v0.3 Temporal Network** | Rotações reconstruídas e inconsistências auditáveis |
+| fev – mar 2027 | **v0.4 Predictive** | Baselines e divisão temporal reproduzíveis |
+| mar – abr 2027 | **v0.5 Graph Intelligence** | Comparação justa entre GNN e baselines fortes |
+| mar – mai 2027 | **v0.6 Simulation** | Invariantes do simulador e avaliação fora da calibração |
+| abr – jun 2027 | **v0.7 Resilience** | Métricas de resiliência sem dupla contagem |
+| mai – jun 2027 | **v0.8–0.9 Platform** | API, SDK, CLI e interface com evidências |
+| jun 2027 | **v1.0 Research Release** | Reprodução completa, artigo, documentação e licença |
 
 Detalhes, entregáveis e o primeiro sprint em [ROADMAP.md](ROADMAP.md). Cada release é um *milestone* no GitHub.
 
-### Primeira entrega (Research Sprint 01, jan–fev 2027)
+### Primeira entrega (Research Sprint 01, jan 2027)
 
 > É possível reconstruir rotações históricas com consistência mensurável e estimar a parcela de atraso transmitida aos voos seguintes?
 
