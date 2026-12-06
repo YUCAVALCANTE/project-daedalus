@@ -87,6 +87,21 @@ td:first-child { font-weight: 600; white-space: nowrap; }
 .principios li::marker { color: var(--teal); font-weight: 700; }
 footer { color: var(--muted); font-size: .875rem; border-top: 1px solid var(--line); padding-top: 18px; display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between; }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="tema-editorial">
+  /* Estética editorial de yucavalcante.com: papel, tinta e um único vermelho */
+  :root, :root:not([data-theme="light"]) { color-scheme: light; --bg: #f1ede4; --panel: #f7f4ed; --text: #151515; --muted: #66635c; --line: rgba(21,21,21,.14); --fill: #e6e0d2; --navy: #151515; --azul: #cf2a15; --teal: #5f7f72; --laranja: #b07d12; --accent: #cf2a15; --sans: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif; --display: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+  @media (prefers-color-scheme: dark) { :root, :root:not([data-theme="light"]) { color-scheme: dark; --bg: #161513; --panel: #201f1b; --text: #f1ede4; --muted: #a39e93; --line: rgba(241,237,228,.14); --fill: #2a2924; --navy: #f1ede4; --azul: #e0432a; --teal: #8fb3a4; --laranja: #e3a21a; --accent: #e0432a; --sans: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif; --display: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif; } }
+  :root[data-theme="dark"] { color-scheme: dark; --bg: #161513; --panel: #201f1b; --text: #f1ede4; --muted: #a39e93; --line: rgba(241,237,228,.14); --fill: #2a2924; --navy: #f1ede4; --azul: #e0432a; --teal: #8fb3a4; --laranja: #e3a21a; --accent: #e0432a; --sans: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif; --display: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+
+  body { font-family: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+  h1, h2 { letter-spacing: -.03em; font-weight: 700; }
+  ::selection { background: rgba(207, 42, 21, .22); }
+  .btn { border-radius: 999px !important; }
+  .btn.primary { background: var(--accent) !important; border-color: var(--accent) !important; color: #fff !important; }
+</style>
 </head>
 <body>
 <div class="wrap">
