@@ -8,3 +8,7 @@ updates:
     directory: /
     schedule:
       interval: monthly
+  - package-ecosystem: pip
+    directory: /ferramentas/colab
+    schedule:
+      interval: monthly

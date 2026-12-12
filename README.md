@@ -80,6 +80,15 @@ Detalhes, entregáveis e o primeiro sprint em [ROADMAP.md](ROADMAP.md). Cada rel
 
 Uma biblioteca de ingestão, normalização, reconstrução de rotações e cálculo de margem sobre **12 meses de dados BTS (2024)**, com notebook de exploração, CLI e um relatório que compara o atraso estimado pelo DPE com o campo `LateAircraftDelay` reportado pelas companhias. Não exige GNN, dashboard, agentes nem simulação completa.
 
+### Treino com GPU
+
+[![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YUCAVALCANTE/project-daedalus/blob/main/notebooks/colab/treino_gnn.ipynb)
+
+As GNN da v0.5 treinam na GPU gratuita do Google Colab, pelo botão acima ou do terminal com a CLI oficial do Colab
+(`python ferramentas/colab/disparar_treino.py`). Sem segredo no repositório, sempre num commit exato e com manifesto SHA-256
+dos artefatos. Até a v0.3, o treino usa um grafo sintético que só valida o caminho. Veja [notebooks/](notebooks/README.md) e o
+[ADR 0007](docs/adr/0007-treino-gnn-na-gpu-do-colab.md).
+
 ## Dados
 
 | Fonte | Papel |
@@ -88,7 +97,7 @@ Uma biblioteca de ingestão, normalização, reconstrução de rotações e cál
 | [ANAC VRA](https://www.anac.gov.br/acesso-a-informacao/dados-abertos/areas-de-atuacao/voos-e-operacoes-aereas/voo-regular-ativo-vra/62-voo-regular-ativo-vra) e RIMA | Transferência para o Brasil, depois de medir a cobertura de matrícula |
 | [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/request/download.phtml) (METAR) e DECEA REDEMET | Meteorologia observada e prevista |
 
-O projeto começa pelos EUA porque o BTS identifica a aeronave em cada voo, o que permite reconstruir as rotações. **Só dados reais contam como evidência**: dados artificiais aparecem apenas em testes unitários, sempre identificados. Dicionário de dados em [docs/data_dictionary/](docs/data_dictionary).
+O projeto começa pelos EUA porque o BTS identifica a aeronave em cada voo, o que permite reconstruir as rotações. **Só dados reais contam como evidência**: dados artificiais aparecem apenas em testes e na validação do caminho de treino, sempre identificados. Dicionário de dados em [docs/data_dictionary/](docs/data_dictionary).
 
 ## Validação
 
