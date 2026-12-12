@@ -24,14 +24,39 @@ mudanças de pergunta, dados, divisão temporal, métricas ou arquitetura são r
 - [x] Catálogo de fontes com condições de uso ([catálogo](docs/data_dictionary/catalogo-de-fontes.md))
 - [x] Contratos de dados (modelo canônico) em JSON Schema ([schemas](src/daedalus/domain/schemas))
 
-### v0.2 Data Engine · jan – fev 2027
+### v0.2 Data Engine · jan – fev 2027 · ✅ concluída em 12/12/2026
 
 **Critério de aceite:** Pipeline idempotente e qualidade documentada.
 
-- [ ] Ingestão BTS 2024 (12 meses + meses vizinhos) com manifesto e SHA-256 (código pronto; falta rodar e versionar os manifestos)
+- [x] Ingestão BTS 2024 (12 meses + meses vizinhos) com manifesto e SHA-256
 - [x] Camadas bronze/silver em Parquet, UTC
-- [ ] Relatório de completude (matrícula ausente, nulos por companhia e aeroporto) (código pronto; falta gerar com os dados reais)
-- [x] CLI `daedalus ingest` ([como usar](data/README.md))
+- [x] Relatório de completude (matrícula ausente, nulos por companhia e aeroporto)
+- [x] CLI `daedalus ingest` e `daedalus silver` ([como usar](data/README.md))
+
+**Execução com dados reais (observado, 12/12/2026):** 14 meses do BTS, de dez/2023 a jan/2025, baixados e processados numa
+máquina local (Windows) com `daedalus ingest bts` e `daedalus silver bts`. Das **8.189.202** linhas do bronze,
+**8.118.733** etapas foram para a silver e **70.469 (0,86%)** ficaram em quarentena, entre 0,61% e 1,09% por mês.
+
+| Mês | Linhas no bronze | Etapas na silver | Em quarentena |
+|---|---:|---:|---:|
+| 2023-12 | 570.394 | 564.767 | 5.627 (0,99%) |
+| 2024-01 | 547.271 | 541.453 | 5.818 (1,06%) |
+| 2024-02 | 519.221 | 513.585 | 5.636 (1,09%) |
+| 2024-03 | 591.767 | 585.486 | 6.281 (1,06%) |
+| 2024-04 | 582.185 | 576.649 | 5.536 (0,95%) |
+| 2024-05 | 609.743 | 604.907 | 4.836 (0,79%) |
+| 2024-06 | 611.132 | 607.107 | 4.025 (0,66%) |
+| 2024-07 | 634.613 | 630.501 | 4.112 (0,65%) |
+| 2024-08 | 619.025 | 615.137 | 3.888 (0,63%) |
+| 2024-09 | 582.622 | 579.046 | 3.576 (0,61%) |
+| 2024-10 | 615.497 | 611.244 | 4.253 (0,69%) |
+| 2024-11 | 575.404 | 570.345 | 5.059 (0,88%) |
+| 2024-12 | 590.581 | 584.645 | 5.936 (1,01%) |
+| 2025-01 | 539.747 | 533.861 | 5.886 (1,09%) |
+
+O bronze de cada mês é a soma da silver com a quarentena. Ainda pendente: versionar os manifestos
+(`data/manifests/bts/`) e publicar o relatório de completude, que por enquanto só existe na máquina onde rodou. Antes de
+usar a silver na v0.3, conferir no relatório os motivos da quarentena e a taxa de matrícula ausente.
 
 ### v0.3 Temporal Network · fev – mar 2027
 
