@@ -32,6 +32,7 @@ Implementação em `src/daedalus/ingestion/silver_bts.py` (versão das regras gr
 | Situação | Tratamento |
 |---|---|
 | Partida programada | `FlightDate` + `CRSDepTime` no fuso IANA da origem; `2400` é meia-noite do dia seguinte (flag `horario_2400`) |
+| Código IATA que mudou | `FUSOS_HISTORICOS` em `silver_bts.py` cobre códigos antigos que o `airportsdata` não lista mais (ex.: PBI) |
 | Chegada programada | Partida + `CRSElapsedTime`; `CRSArrTime` só confere (flag `chegada_programada_diverge`) |
 | Horários reais | Programados + `DepDelay`/`ArrDelay`; `DepTime`/`ArrTime` só conferem |
 | Volta do horário de verão | Primeira ocorrência, flag `horario_local_ambiguo` |

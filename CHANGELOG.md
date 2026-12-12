@@ -1,5 +1,11 @@
 # Changelog
 
+## Fuso de Palm Beach (12/12/2026)
+
+- A quarentena real da silver (70.469 linhas, 0,86%) era quase toda um único aeroporto: PBI, que o `airportsdata` passou
+  a listar com o código novo (DJT). `FUSOS_HISTORICOS` cobre o código antigo e as regras da silver vão para 0.1.1, então
+  `daedalus silver bts` e `daedalus rotacoes bts` refazem os meses e recuperam essas etapas.
+
 ## Reconstrução de rotações (12/12/2026)
 
 - `daedalus rotacoes bts`: liga etapas consecutivas da mesma matrícula em `rotation_edge`, com confiança, `available_at` e

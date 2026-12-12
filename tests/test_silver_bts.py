@@ -87,6 +87,13 @@ def test_matricula_nunca_e_inventada():
     assert silver_bts.transformar_linha(_bronze(Tail_Number=" n123ab "))["aircraft_registration"] == "N123AB"
 
 
+def test_codigo_historico_pbi_tem_fuso():
+    # Na quarentena real de 2023-12 a 2025-01, 100% dos "aeroporto_sem_fuso" (70.463 linhas) eram PBI.
+    s = silver_bts.transformar_linha(_bronze(Origin="PBI", OriginAirportID="14027", CRSDepTime="0905", DepTime="0912"))
+    assert s["scheduled_dep_utc"] == _utc(2024, 1, 15, 14, 5)  # 09:05 EST = UTC-5
+    assert silver_bts.fusos()["PBI"] == "America/New_York"
+
+
 def test_motivos_de_quarentena():
     assert _q(Origin="ZZZ") == "aeroporto_sem_fuso"
     assert _q(CRSDepTime="9:05") == "horario_ilegivel"
