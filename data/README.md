@@ -39,3 +39,18 @@ A partida programada usa o fuso IANA da origem (pacote `airportsdata`, versão g
 saem da duração programada e dos atrasos, e os horários locais do BTS servem de conferência (flag quando divergem). A silver
 só é refeita quando muda o ZIP de origem, a versão das regras ou a versão da tabela de fusos. Num computador comum, um mês
 (~600 mil etapas) leva cerca de 15 segundos.
+
+## Rotações (v0.3)
+
+```bash
+daedalus rotacoes bts                     # silver → rotation_edge, com motivos de recusa
+```
+
+| Caminho | Conteúdo |
+|---|---|
+| `data/silver/rotation_edge/fonte=bts/ano=AAAA/mes=MM/parte.parquet` | Arestas aceitas (contrato `rotation_edge` + colunas de contexto para auditoria e DPE) |
+| `data/quarantine/rotation_edge/bts/AAAA-MM.parquet` | Pares recusados, com motivo |
+| `data/reports/bts/rotacoes/resumo.json` | Contagens: etapas elegíveis, pares, arestas, recusas por motivo e por mês |
+
+Os 14 meses são processados juntos para resolver as rotações na virada de mês. Num teste com 8 milhões de etapas sintéticas,
+levou cerca de 30 s com pico de 4,5 GB de memória.

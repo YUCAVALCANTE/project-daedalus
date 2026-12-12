@@ -1,1 +1,1 @@
-"""TAGE: grafo heterogêneo temporal e reconstrução de rotações. Previsto para a v0.3."""
+"""TAGE: grafo heterogêneo temporal. Reconstrução de rotações por matrícula em `rotacoes` (v0.3)."""

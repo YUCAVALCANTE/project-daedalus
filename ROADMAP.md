@@ -62,8 +62,8 @@ usar a silver na v0.3, conferir no relatório os motivos da quarentena e a taxa 
 
 **Critério de aceite:** Rotações reconstruídas e inconsistências auditáveis.
 
-- [ ] Reconstrução de rotações por matrícula com códigos de motivo
-- [ ] Tabela de arestas com `available_at` e confiança
+- [ ] Reconstrução de rotações por matrícula com códigos de motivo (código pronto; falta rodar com os dados reais)
+- [ ] Tabela de arestas com `available_at` e confiança (código pronto; falta rodar com os dados reais)
 - [ ] Auditoria estratificada por companhia, aeroporto e época
 - [ ] Baseline DPE comparado com `LateAircraftDelay`
 

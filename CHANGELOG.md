@@ -1,5 +1,11 @@
 # Changelog
 
+## Reconstrução de rotações (12/12/2026)
+
+- `daedalus rotacoes bts`: liga etapas consecutivas da mesma matrícula em `rotation_edge`, com confiança, `available_at` e
+  códigos de motivo. Pares incompatíveis (destino ≠ origem, sobreposição real, desvio, partida simultânea, solo acima de
+  12 h) vão para a quarentena, nunca são ligados automaticamente. Processamento vetorizado e em blocos.
+
 ## v0.2 Data Engine concluída (12/12/2026)
 
 - Primeira execução com dados reais: 14 meses do BTS (dez/2023 a jan/2025), 8.189.202 linhas no bronze, 8.118.733 etapas
