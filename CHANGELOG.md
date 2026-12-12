@@ -1,5 +1,12 @@
 # Changelog
 
+## Auditoria das rotações e DPE baseline (12/12/2026)
+
+- `daedalus auditoria bts`: aceitação, motivos de recusa, margem negativa e quantis de solo por mês, companhia e aeroporto.
+- `daedalus dpe bts`: `T_min` por quantil baixo do solo real (aeroporto × companhia, com recuo), margem `B`, residual
+  `P = max(0, D − B)` e incremento herdado, comparados com `LateAircraftDelay` (MAE, viés, correlação, precisão e
+  revocação). Calibração e avaliação em meses separados; 2025 é recusado.
+
 ## Reconstrução de rotações (12/12/2026)
 
 - `daedalus rotacoes bts`: liga etapas consecutivas da mesma matrícula em `rotation_edge`, com confiança, `available_at` e

@@ -64,8 +64,8 @@ usar a silver na v0.3, conferir no relatório os motivos da quarentena e a taxa 
 
 - [ ] Reconstrução de rotações por matrícula com códigos de motivo (código pronto; falta rodar com os dados reais)
 - [ ] Tabela de arestas com `available_at` e confiança (código pronto; falta rodar com os dados reais)
-- [ ] Auditoria estratificada por companhia, aeroporto e época
-- [ ] Baseline DPE comparado com `LateAircraftDelay`
+- [ ] Auditoria estratificada por companhia, aeroporto e época (código pronto; falta rodar com os dados reais)
+- [ ] Baseline DPE comparado com `LateAircraftDelay` (código pronto; falta rodar com os dados reais)
 
 ### v0.4 Predictive · fev – mar 2027
 
