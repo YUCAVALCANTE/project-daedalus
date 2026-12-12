@@ -10,3 +10,11 @@ mlruns/
 data/*
 !data/README.md
 !data/manifests/
+
+# nada de segredos no repositório público
+.env
+.env.*
+*.key
+*.pem
+.DS_Store
+node_modules/
