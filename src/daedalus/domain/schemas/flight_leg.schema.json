@@ -1,0 +1,265 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yucavalcante.com/project-daedalus/schemas/v1/flight_leg.schema.json",
+  "title": "Etapa de voo",
+  "description": "Uma decolagem programada de A para B. Horários em UTC; a data de serviço é local.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "flight_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "description": "Fonte, ex.: bts_reporting_carrier_on_time."
+    },
+    "airline_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "flight_number": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9999
+    },
+    "aircraft_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "aircraft_registration": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Z0-9][A-Z0-9-]{1,9}$"
+    },
+    "origin_airport_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "destination_airport_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "operation_date_local": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "scheduled_dep_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z$",
+      "description": "Instante em UTC, ISO 8601 terminado em Z."
+    },
+    "scheduled_arr_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z$",
+      "description": "Instante em UTC, ISO 8601 terminado em Z."
+    },
+    "actual_dep_utc": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z$",
+      "description": "Instante em UTC, ISO 8601 terminado em Z."
+    },
+    "actual_arr_utc": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z$",
+      "description": "Instante em UTC, ISO 8601 terminado em Z."
+    },
+    "departure_delay_min": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Minutos, com sinal."
+    },
+    "arrival_delay_min": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Minutos, com sinal."
+    },
+    "taxi_out_min": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "taxi_in_min": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "status": {
+      "enum": [
+        "scheduled",
+        "operated",
+        "cancelled",
+        "diverted"
+      ]
+    },
+    "cancellation_code": {
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D",
+        null
+      ],
+      "description": "A companhia, B clima, C NAS, D segurança."
+    },
+    "delay_cause_min": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "description": "Rótulo retrospectivo. Nunca usar como entrada de previsão.",
+      "properties": {
+        "carrier": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "weather": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "nas": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "security": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "late_aircraft": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "quality_flags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+$"
+      },
+      "uniqueItems": true,
+      "description": "Códigos de qualidade (ex.: matricula_ausente, horario_2400)."
+    }
+  },
+  "required": [
+    "flight_id",
+    "source_id",
+    "airline_id",
+    "flight_number",
+    "origin_airport_id",
+    "destination_airport_id",
+    "operation_date_local",
+    "scheduled_dep_utc",
+    "scheduled_arr_utc",
+    "status",
+    "quality_flags"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "cancelled"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "actual_arr_utc": {
+            "type": "null"
+          },
+          "arrival_delay_min": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "diverted"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "arrival_delay_min": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "cancellation_code"
+        ],
+        "properties": {
+          "cancellation_code": {
+            "type": "string"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": "cancelled"
+          }
+        }
+      }
+    }
+  ]
+}

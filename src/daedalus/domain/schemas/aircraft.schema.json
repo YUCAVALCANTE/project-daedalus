@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yucavalcante.com/project-daedalus/schemas/v1/aircraft.schema.json",
+  "title": "Aeronave",
+  "description": "Aeronave identificada pela matrícula. Nunca criar matrícula fictícia.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "aircraft_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "registration": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9-]{1,9}$"
+    },
+    "aircraft_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Z0-9]{2,4}$",
+      "description": "Designador ICAO do tipo."
+    },
+    "valid_from": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "valid_to": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    }
+  },
+  "required": [
+    "aircraft_id",
+    "registration",
+    "valid_from",
+    "valid_to"
+  ]
+}
