@@ -27,7 +27,7 @@ import pyarrow.parquet as pq
 from daedalus.ingestion.bts import FONTE, Mes, Pastas
 from daedalus.storage.arquivos import escrita_atomica, gravar_json, ler_json
 
-VERSAO_REGRAS = "0.1.0"
+VERSAO_REGRAS = "0.1.1"
 UTC_TZ = ZoneInfo("UTC")
 MATRICULA = re.compile(r"^[A-Z0-9][A-Z0-9-]{1,9}$")
 HHMM = re.compile(r"^\d{3,4}$")
@@ -65,9 +65,19 @@ SCHEMA_SILVER = pa.schema(
 SCHEMA_QUARENTENA = pa.schema([("motivo", pa.string()), ("linha_bronze", pa.int64()), ("registro", pa.string())])
 
 
+# Códigos que o BTS usa no período pesquisado e que o `airportsdata` não lista mais. O código IATA de um aeroporto pode
+# mudar com o tempo; o pacote só traz o atual. Só entra aqui o que for conferido, com a fonte.
+FUSOS_HISTORICOS = {
+    # Palm Beach International (BTS AirportID 14027): o airportsdata 2026-12 o lista como DJT/KDJT depois da mudança de
+    # nome; os dados do BTS de 2023–2025 usam PBI. Mesmas coordenadas (26.68, -80.10), fuso America/New_York.
+    "PBI": "America/New_York",
+}
+
+
 @cache
 def fusos() -> dict[str, str]:
-    return {codigo: a["tz"] for codigo, a in airportsdata.load("IATA").items() if a.get("tz")}
+    tabela = {codigo: a["tz"] for codigo, a in airportsdata.load("IATA").items() if a.get("tz")}
+    return {**FUSOS_HISTORICOS, **tabela}
 
 
 def versao_fusos() -> str:
