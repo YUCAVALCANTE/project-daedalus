@@ -1,0 +1,18 @@
+# GraphSAGE com quantis P10/P50/P90 (esqueleto da v0.5). Lido por daedalus.machine_learning.treino.
+# Chave desconhecida é erro, para um typo não virar hiperparâmetro padrão sem aviso.
+
+[modelo]
+oculta = 64
+camadas = 2
+dropout = 0.1
+
+[treino]
+epocas = 300
+taxa = 0.01
+decaimento = 1e-4
+paciencia = 30
+semente = 42
+
+[dados]
+# "sintetico" até a v0.3 entregar as rotações; depois, a pasta com voos.parquet e conexoes.parquet
+origem = "sintetico"

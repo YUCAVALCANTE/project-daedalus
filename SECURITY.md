@@ -28,6 +28,16 @@ de forma privada en Security → Report a vulnerability.*
 - **Branch main protegida** por ruleset (`.github/rulesets/main.json`): PR obrigatório, check `testes` verde, sem force
   push e sem exclusão.
 
+**Treino na GPU do Colab** ([ADR 0007](docs/adr/0007-treino-gnn-na-gpu-do-colab.md))
+
+- **Nenhuma credencial no repositório nem no CI.** O notebook não pede token; a CLI do Colab guarda o login no chaveiro de
+  quem dispara. O GitHub Actions não dispara treino.
+- **Código exato e nada instalado.** O treino clona o repositório público num commit fixo e usa o PyTorch do Colab; o
+  disparador recusa commit sujo ou que não está no GitHub. Parâmetros enviados à VM são validados e fixados como literais.
+- **Artefatos conferíveis.** Pesos salvos só como tensores, com `manifesto.json` (commit, versões, SHA-256); o disparador
+  confere os hashes e extrai o pacote com o filtro seguro do `tarfile`.
+- **Notebook limpo.** O CI falha se o notebook tiver saídas commitadas, `pip install` ou algo com cara de segredo.
+
 ## Princípios para o código que vem por aí
 
 Autenticação para operações custosas, autorização por escopo, timeouts e quotas, parâmetros validados, logs sem segredos,

@@ -1,5 +1,15 @@
 # Changelog
 
+## Treino na GPU do Colab (12/12/2026)
+
+- Notebook `notebooks/colab/treino_gnn.ipynb` com botão "Abrir no Colab": clona o repositório num commit exato, usa o
+  PyTorch do Colab sem instalar nada e grava modelo, métricas e manifesto SHA-256 na sessão ou no Drive.
+- Disparo pelo terminal com a CLI oficial do Colab (`ferramentas/colab/disparar_treino.py`): sobe uma T4, treina o commit
+  atual, baixa e confere os artefatos e desliga a VM.
+- Esqueleto do treino da v0.5 (`daedalus.machine_learning`): GraphSAGE em PyTorch puro com quantis P10/P50/P90, perda
+  pinball, comparação com a mediana e carregador Parquet que recusa a partição de teste. Por enquanto só com dados sintéticos.
+- ADR 0007: por que o CI não dispara o Colab e quais alternativas usar se um treino sem pessoa na frente for necessário.
+
 ## Página nova e segurança (12/12/2026)
 
 - Página do projeto redesenhada (céu, avião, rastro e nuvens em SVG/CSS próprios) e publicada em **português, inglês e

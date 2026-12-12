@@ -14,6 +14,8 @@ dependencies = []
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.5"]
+# Treino da GNN. No Colab o PyTorch já vem instalado; localmente, instale a versão para a sua máquina.
+gnn = ["torch>=2.4"]
 # Previstas: polars, duckdb, pyarrow, pandera, networkx, scikit-learn, xgboost, lightgbm, torch, torch-geometric, simpy, mlflow, fastapi
 
 [project.urls]
