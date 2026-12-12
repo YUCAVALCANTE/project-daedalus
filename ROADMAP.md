@@ -29,8 +29,8 @@ mudanças de pergunta, dados, divisão temporal, métricas ou arquitetura são r
 **Critério de aceite:** Pipeline idempotente e qualidade documentada.
 
 - [ ] Ingestão BTS 2024 (12 meses + meses vizinhos) com manifesto e SHA-256 (código pronto; falta rodar e versionar os manifestos)
-- [ ] Camadas bronze/silver em Parquet, UTC
-- [ ] Relatório de completude (matrícula ausente, nulos por companhia e aeroporto)
+- [x] Camadas bronze/silver em Parquet, UTC
+- [ ] Relatório de completude (matrícula ausente, nulos por companhia e aeroporto) (código pronto; falta gerar com os dados reais)
 - [x] CLI `daedalus ingest` ([como usar](data/README.md))
 
 ### v0.3 Temporal Network · fev – mar 2027

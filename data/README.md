@@ -21,3 +21,21 @@ O comando é idempotente: se o ZIP existe e o SHA-256 confere com o manifesto, n
 republicar um mês com outro conteúdo, ele para e avisa; aceitar a versão nova é uma decisão consciente (apagar o manifesto
 antigo e commitar o novo). Um ZIP baixado pelo navegador pode ser colocado em `data/bronze/bts/zip/` e registrado com
 `--offline`. Todo arquivo é gravado num temporário e só então renomeado, então uma interrupção nunca deixa arquivo pela metade.
+
+## Silver e relatório de completude (v0.2)
+
+```bash
+daedalus silver bts                       # bronze → silver (modelo canônico, UTC) + relatório
+```
+
+| Caminho | Conteúdo |
+|---|---|
+| `data/silver/flight_leg/fonte=bts/ano=AAAA/mes=MM/parte.parquet` | Etapas no contrato `flight_leg`, horários em UTC, `quality_flags` |
+| `data/quarantine/bts/AAAA-MM.parquet` | Linhas recusadas, com motivo e posição no bronze |
+| `data/reports/bts/silver/AAAA-MM.json` | Contagens do mês: bronze, silver, quarentena por motivo, flags |
+| `data/reports/bts/completude.md` e `completude_por_*.csv` | Nulos e flags por mês, companhia e aeroporto de origem |
+
+A partida programada usa o fuso IANA da origem (pacote `airportsdata`, versão gravada no Parquet); chegada e horários reais
+saem da duração programada e dos atrasos, e os horários locais do BTS servem de conferência (flag quando divergem). A silver
+só é refeita quando muda o ZIP de origem, a versão das regras ou a versão da tabela de fusos. Num computador comum, um mês
+(~600 mil etapas) leva cerca de 15 segundos.
