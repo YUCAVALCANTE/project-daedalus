@@ -10,13 +10,16 @@ readme = "README.md"
 license = {text = "Apache-2.0"}
 authors = [{name = "Yury Cavalcante"}]
 requires-python = ">=3.11"
-dependencies = ["jsonschema>=4.18"]
+dependencies = ["jsonschema>=4.18", "pyarrow>=15"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.5"]
 # Treino da GNN. No Colab o PyTorch já vem instalado; localmente, instale a versão para a sua máquina.
 gnn = ["torch>=2.4"]
-# Previstas: polars, duckdb, pyarrow, pandera, networkx, scikit-learn, xgboost, lightgbm, torch, torch-geometric, simpy, mlflow, fastapi
+# Previstas: polars, duckdb, pandera, networkx, scikit-learn, xgboost, lightgbm, torch, torch-geometric, simpy, mlflow, fastapi
+
+[project.scripts]
+daedalus = "daedalus.cli.main:main"
 
 [project.urls]
 Homepage = "https://yucavalcante.com/project-daedalus/"
