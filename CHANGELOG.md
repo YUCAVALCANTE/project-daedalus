@@ -1,5 +1,11 @@
 # Changelog
 
+## Ingestão do BTS (12/12/2026)
+
+- `daedalus ingest bts`: baixa o ZIP mensal do BTS, grava o manifesto (URL, data, SHA-256, tamanho, licença) e uma cópia
+  tipada em Parquet (`data/bronze/bts/parquet/ano=AAAA/mes=MM/`). Reexecução idempotente, escrita atômica, só HTTPS, e
+  parada com aviso se o BTS republicar um mês com outro conteúdo. Testes com ZIP sintético, sem rede.
+
 ## Contratos de dados e catálogo de fontes (12/12/2026)
 
 - Modelo canônico em JSON Schema (Draft 2020-12), um arquivo por tabela em `src/daedalus/domain/schemas/`, e

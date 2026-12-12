@@ -1,1 +1,1 @@
-"""Download das fontes com manifesto e SHA-256; reexecução idempotente. Previsto para a v0.2."""
+"""Download das fontes com manifesto e SHA-256; reexecução idempotente. BTS em `bts` (v0.2)."""

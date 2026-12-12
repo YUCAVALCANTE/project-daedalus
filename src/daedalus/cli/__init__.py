@@ -1,1 +1,1 @@
-"""Linha de comando (`daedalus ingest`, `daedalus run`). Prevista a partir da v0.2."""
+"""Linha de comando: `daedalus ingest bts` (v0.2). Outros comandos (`daedalus run`) chegam com os motores."""
