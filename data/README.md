@@ -54,3 +54,19 @@ daedalus rotacoes bts                     # silver → rotation_edge, com motivo
 
 Os 14 meses são processados juntos para resolver as rotações na virada de mês. Num teste com 8 milhões de etapas sintéticas,
 levou cerca de 30 s com pico de 4,5 GB de memória.
+
+## Auditoria das rotações e DPE baseline (v0.3)
+
+```bash
+daedalus auditoria bts                    # consistência das rotações por mês, companhia e aeroporto
+daedalus dpe bts                          # T_min em 2023-12..2024-06, comparação com LateAircraftDelay em 2024-07..2024-12
+daedalus dpe bts --calibracao 2024-01:2024-03 --avaliacao 2024-04:2024-06
+```
+
+| Caminho | Conteúdo |
+|---|---|
+| `data/reports/bts/rotacoes/auditoria.md` e `auditoria_por_*.csv` | Aceitação, motivos de recusa, margem negativa e quantis de solo por estrato |
+| `data/reports/bts/dpe/comparacao.md` e `comparacao_por_*.csv` | MAE, viés, correlação, precisão e revocação do DPE contra `LateAircraftDelay` |
+| `data/reports/bts/dpe/tmin.csv` e `parametros_e_resultado.json` | `T_min` calibrado por grupo e parâmetros da execução |
+
+Meses de 2025 são recusados pelo `dpe` (teste final bloqueado).

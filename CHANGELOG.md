@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.3 Temporal Network concluída (12/12/2026)
+
+- Primeira execução real das rotações e do DPE: 7.424.742 arestas aceitas de 8.068.121 pares (92,0%); DPE contra
+  `LateAircraftDelay` em jul–dez/2024 com MAE 11,4 min, correlação 0,76, precisão 88,0% e revocação 83,8%. Números por
+  companhia no ROADMAP.
+
+## Auditoria das rotações e DPE baseline (12/12/2026)
+
+- `daedalus auditoria bts`: aceitação, motivos de recusa, margem negativa e quantis de solo por mês, companhia e aeroporto.
+- `daedalus dpe bts`: `T_min` por quantil baixo do solo real (aeroporto × companhia, com recuo), margem `B`, residual
+  `P = max(0, D − B)` e incremento herdado, comparados com `LateAircraftDelay` (MAE, viés, correlação, precisão e
+  revocação). Calibração e avaliação em meses separados; 2025 é recusado.
+
 ## Fuso de Palm Beach (12/12/2026)
 
 - A quarentena real da silver (70.469 linhas, 0,86%) era quase toda um único aeroporto: PBI, que o `airportsdata` passou

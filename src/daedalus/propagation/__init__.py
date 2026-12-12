@@ -1,1 +1,1 @@
-"""DPE: margem de solo, atraso residual e turnaround mínimo. Previsto para a v0.3."""
+"""DPE: margem de solo, atraso residual e turnaround mínimo. Baseline comparado com LateAircraftDelay em `dpe` (v0.3)."""

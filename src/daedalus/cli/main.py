@@ -8,7 +8,8 @@ from pathlib import Path
 
 from daedalus.data_quality import completude
 from daedalus.ingestion import bts, silver_bts
-from daedalus.temporal_graph import rotacoes
+from daedalus.propagation import dpe
+from daedalus.temporal_graph import auditoria, rotacoes
 
 # Recorte de configs/data_sources/bts.yaml: 2024 com um mês vizinho de cada lado para resolver rotações na borda.
 INICIO_PADRAO, FIM_PADRAO = "2023-12", "2025-01"
@@ -28,7 +29,19 @@ def _parser() -> argparse.ArgumentParser:
     rot = sub.add_parser("rotacoes", help="reconstrói as rotações por matrícula (rotation_edge)")
     fontes_rot = rot.add_subparsers(dest="fonte", required=True)
     _periodo(fontes_rot.add_parser("bts", help="BTS: silver → rotation_edge com motivos de recusa"))
+    aud = sub.add_parser("auditoria", help="auditoria estratificada das rotações (mês, companhia, aeroporto)")
+    _periodo(aud.add_subparsers(dest="fonte", required=True).add_parser("bts", help="BTS: relatório de consistência"))
+    d = sub.add_parser("dpe", help="DPE baseline (margem de solo, atraso residual) comparado com LateAircraftDelay")
+    b = d.add_subparsers(dest="fonte", required=True).add_parser("bts", help="BTS: calibra T_min e compara")
+    b.add_argument("--calibracao", default=":".join(dpe.CALIBRACAO_PADRAO), help="meses de calibração, AAAA-MM:AAAA-MM")
+    b.add_argument("--avaliacao", default=":".join(dpe.AVALIACAO_PADRAO), help="meses de avaliação, AAAA-MM:AAAA-MM")
+    b.add_argument("--dados", type=Path, default=Path("data"), help="pasta raiz dos dados (padrão data/)")
     return p
+
+
+def _intervalo(texto: str) -> list[bts.Mes]:
+    inicio, _, fim = texto.partition(":")
+    return bts.meses(bts.Mes.de_texto(inicio), bts.Mes.de_texto(fim or inicio))
 
 
 def _periodo(p: argparse.ArgumentParser) -> None:
@@ -59,6 +72,9 @@ def _rotacoes_bts(inicio: bts.Mes, fim: bts.Mes, raiz: Path) -> None:
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     try:
+        if args.comando == "dpe":
+            print(f"relatório: {dpe.gerar(_intervalo(args.calibracao), _intervalo(args.avaliacao), bts.Pastas(args.dados))}")
+            return 0
         inicio, fim = bts.Mes.de_texto(args.inicio), bts.Mes.de_texto(args.fim)
         if args.comando == "ingest":
             bts.ingerir(inicio, fim, args.dados, offline=args.offline)
@@ -66,6 +82,8 @@ def main(argv: list[str] | None = None) -> int:
             _silver_bts(inicio, fim, args.dados)
         elif args.comando == "rotacoes":
             _rotacoes_bts(inicio, fim, args.dados)
+        elif args.comando == "auditoria":
+            print(f"relatório: {auditoria.gerar(bts.meses(inicio, fim), bts.Pastas(args.dados))}")
     except (bts.ErroIngestao, ValueError, FileNotFoundError) as e:
         print(f"erro: {e}", file=sys.stderr)
         return 1

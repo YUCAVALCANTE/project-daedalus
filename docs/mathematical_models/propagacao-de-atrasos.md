@@ -61,3 +61,18 @@ Atraso secundário acumulado: 95 min. *Delay Amplification Ratio* = 95 / 60 = **
 
 Comparar `P(i,j)` com `LateAircraftDelay` (atraso que a companhia atribui à aeronave anterior) nos registros elegíveis: erro,
 cobertura, viés por grupo e proporção de estimativas incompatíveis. O campo reportado não é verdade causal.
+
+## Implementação do baseline (v0.3)
+
+Código em `src/daedalus/propagation/dpe.py`, comando `daedalus dpe bts`.
+
+| Escolha | Valor padrão | Por quê |
+|---|---|---|
+| `T_min` | Quantil 5% do solo real por aeroporto e companhia; recuo para companhia e depois global com menos de 50 observações | Quantil baixo robusto, como previsto acima |
+| Arestas usadas na calibração | Só as sem alerta (`reason_codes` básicos) e com solo real ≥ 0 | Evita calibrar com trocas de aeronave e margens incoerentes |
+| Calibração | 2023-12 a 2024-06 | Meses diferentes dos de avaliação |
+| Avaliação | 2024-07 a 2024-12 | 2025 é recusado nos dois papéis (teste final bloqueado) |
+| Comparação | `P_herdado` × `LateAircraftDelay` nas arestas cuja etapa seguinte tem causa reportada | O BTS só reporta causas com chegada ≥ 15 min |
+
+Métricas: MAE, viés, correlação de Pearson, médias, e precisão/revocação de "propagou" (valor > 0). Saída em
+`data/reports/bts/dpe/`: `comparacao.md`, CSV por mês e companhia, `tmin.csv` e `parametros_e_resultado.json`.
