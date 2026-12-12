@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.2 Data Engine concluída (12/12/2026)
+
+- Primeira execução com dados reais: 14 meses do BTS (dez/2023 a jan/2025), 8.189.202 linhas no bronze, 8.118.733 etapas
+  na silver e 70.469 (0,86%) em quarentena. Números por mês no ROADMAP. Manifestos e relatório de completude ainda não
+  estão no repositório.
+
 ## Silver do BTS e relatório de completude (12/12/2026)
 
 - `daedalus silver bts`: bronze → `flight_leg` em UTC, com fuso IANA por aeroporto, `2400`, virada de dia e horário de
