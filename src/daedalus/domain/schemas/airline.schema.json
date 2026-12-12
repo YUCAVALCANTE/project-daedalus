@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yucavalcante.com/project-daedalus/schemas/v1/airline.schema.json",
+  "title": "Companhia aérea",
+  "description": "Operador; o código pode ser reutilizado, por isso a validade.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "airline_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "operator_code": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]{2}$",
+      "description": "Código IATA de 2 caracteres."
+    },
+    "icao_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Z]{3}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "valid_from": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "valid_to": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    }
+  },
+  "required": [
+    "airline_id",
+    "operator_code",
+    "name",
+    "valid_from",
+    "valid_to"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yucavalcante.com/project-daedalus/schemas/v1/weather_observation.schema.json",
+  "title": "Observação meteorológica",
+  "description": "METAR bruto com horário de observação e de emissão.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "weather_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "station_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]{3,4}$"
+    },
+    "airport_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z$",
+      "description": "Instante em UTC, ISO 8601 terminado em Z."
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z$",
+      "description": "Instante em UTC, ISO 8601 terminado em Z."
+    },
+    "raw_metar": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "weather_id",
+    "station_id",
+    "observed_at",
+    "issued_at",
+    "raw_metar"
+  ]
+}

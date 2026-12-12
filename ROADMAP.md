@@ -19,10 +19,10 @@ mudanças de pergunta, dados, divisão temporal, métricas ou arquitetura são r
 
 **Critério de aceite:** Fontes, revisão de literatura, contratos de dados e recorte aprovados.
 
-- [ ] README, escopo, licença e ADRs iniciais
+- [x] README, escopo, licença e ADRs iniciais
 - [ ] Matriz de evidências da literatura
-- [ ] Catálogo de fontes com condições de uso
-- [ ] Contratos de dados (modelo canônico) em JSON Schema
+- [x] Catálogo de fontes com condições de uso ([catálogo](docs/data_dictionary/catalogo-de-fontes.md))
+- [x] Contratos de dados (modelo canônico) em JSON Schema ([schemas](src/daedalus/domain/schemas))
 
 ### v0.2 Data Engine · jan – fev 2027
 

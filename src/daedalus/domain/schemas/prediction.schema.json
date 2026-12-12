@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yucavalcante.com/project-daedalus/schemas/v1/prediction.schema.json",
+  "title": "Previsão",
+  "description": "Previsão por quantis feita com dados disponíveis até o cutoff (P10 <= P50 <= P90).",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "prediction_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "flight_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "cutoff": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z$",
+      "description": "Instante em UTC, ISO 8601 terminado em Z."
+    },
+    "horizon_min": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "target": {
+      "enum": [
+        "arrival_delay_min",
+        "departure_delay_min"
+      ]
+    },
+    "quantiles": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "p10",
+        "p50",
+        "p90"
+      ],
+      "properties": {
+        "p10": {
+          "type": "number"
+        },
+        "p50": {
+          "type": "number"
+        },
+        "p90": {
+          "type": "number"
+        }
+      }
+    },
+    "model_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "quality_flags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+$"
+      },
+      "uniqueItems": true,
+      "description": "Códigos de qualidade (ex.: matricula_ausente, horario_2400)."
+    }
+  },
+  "required": [
+    "prediction_id",
+    "flight_id",
+    "cutoff",
+    "horizon_min",
+    "target",
+    "quantiles",
+    "model_id"
+  ]
+}

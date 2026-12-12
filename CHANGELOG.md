@@ -1,5 +1,12 @@
 # Changelog
 
+## Contratos de dados e catálogo de fontes (12/12/2026)
+
+- Modelo canônico em JSON Schema (Draft 2020-12), um arquivo por tabela em `src/daedalus/domain/schemas/`, e
+  `daedalus.domain.contratos.validar` para conferir registros: horários em UTC, cancelado sem chegada, quantis em ordem e
+  `available_at` nunca antes do fato.
+- Catálogo de fontes com papel, acesso e condições de uso (`docs/data_dictionary/catalogo-de-fontes.md`).
+
 ## Treino na GPU do Colab (12/12/2026)
 
 - Notebook `notebooks/colab/treino_gnn.ipynb` com botão "Abrir no Colab": clona o repositório num commit exato, usa o

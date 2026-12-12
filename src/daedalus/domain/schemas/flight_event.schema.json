@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yucavalcante.com/project-daedalus/schemas/v1/flight_event.schema.json",
+  "title": "Evento de voo",
+  "description": "Fato com instante e momento em que ficou disponível (available_at >= event_time).",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "flight_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "type": {
+      "enum": [
+        "off_block",
+        "takeoff",
+        "landing",
+        "on_block",
+        "cancellation",
+        "diversion",
+        "delay_report"
+      ]
+    },
+    "event_time": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z$",
+      "description": "Instante em UTC, ISO 8601 terminado em Z."
+    },
+    "available_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z$",
+      "description": "Instante em UTC, ISO 8601 terminado em Z."
+    },
+    "evidence_type": {
+      "enum": [
+        "observed",
+        "reported",
+        "estimated",
+        "simulated"
+      ]
+    }
+  },
+  "required": [
+    "event_id",
+    "flight_id",
+    "type",
+    "event_time",
+    "available_at",
+    "evidence_type"
+  ]
+}
