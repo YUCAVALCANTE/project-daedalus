@@ -153,7 +153,7 @@ def _metricas(t: pa.Table) -> dict:
         "vies_min": pc.mean(erro).as_py(),
         "correlacao": _correlacao(p, late),
         "late_media_min": pc.mean(late).as_py(),
-        "residual_medio_min": pc.mean(p).as_py(),
+        "residual_herdado_medio_min": pc.mean(p).as_py(),
         "precisao_propagou": vp / n_p if n_p else None,
         "revocacao_propagou": vp / n_l if n_l else None,
     }
@@ -178,7 +178,8 @@ def _linha_md(rotulo: str, m: dict) -> str:
         return f"| {rotulo} | {m['arestas']:,} | 0 | — | — | — | — | — | — | — |"
     return (
         f"| {rotulo} | {m['arestas']:,} | {m['elegiveis']:,} ({_fmt(m['cobertura'], pct=True)}) | {_fmt(m['mae_min'])} | "
-        f"{_fmt(m['vies_min'])} | {_fmt(m['correlacao'], 2)} | {_fmt(m['residual_medio_min'])} | {_fmt(m['late_media_min'])} | "
+        f"{_fmt(m['vies_min'])} | {_fmt(m['correlacao'], 2)} | {_fmt(m['residual_herdado_medio_min'])} | "
+        f"{_fmt(m['late_media_min'])} | "
         f"{_fmt(m['precisao_propagou'], pct=True)} | {_fmt(m['revocacao_propagou'], pct=True)} |"
     )
 

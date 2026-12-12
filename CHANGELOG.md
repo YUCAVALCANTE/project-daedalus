@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.3 Temporal Network concluída (12/12/2026)
+
+- Primeira execução real das rotações e do DPE: 7.424.742 arestas aceitas de 8.068.121 pares (92,0%); DPE contra
+  `LateAircraftDelay` em jul–dez/2024 com MAE 11,4 min, correlação 0,76, precisão 88,0% e revocação 83,8%. Números por
+  companhia no ROADMAP.
+
 ## Auditoria das rotações e DPE baseline (12/12/2026)
 
 - `daedalus auditoria bts`: aceitação, motivos de recusa, margem negativa e quantis de solo por mês, companhia e aeroporto.

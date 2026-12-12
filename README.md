@@ -64,7 +64,7 @@ Desenvolvimento individual em tempo parcial, a partir de **janeiro de 2027**. As
 |---|---|---|
 | jan 2027 | **v0.1 Foundation** | Fontes, revisão de literatura, contratos de dados e recorte aprovados |
 | jan – fev 2027 | **v0.2 Data Engine** ✅ | Pipeline idempotente (BTS 12 meses) e qualidade documentada |
-| fev – mar 2027 | **v0.3 Temporal Network** | Rotações reconstruídas e inconsistências auditáveis |
+| fev – mar 2027 | **v0.3 Temporal Network** ✅ | Rotações reconstruídas e inconsistências auditáveis |
 | fev – mar 2027 | **v0.4 Predictive** | Baselines e divisão temporal reproduzíveis |
 | mar – abr 2027 | **v0.5 Graph Intelligence** | Comparação justa entre GNN e baselines fortes |
 | mar – mai 2027 | **v0.6 Simulation** | Invariantes do simulador e avaliação fora da calibração |

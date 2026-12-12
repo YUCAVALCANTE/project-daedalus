@@ -58,14 +58,31 @@ O bronze de cada mês é a soma da silver com a quarentena. Ainda pendente: vers
 (`data/manifests/bts/`) e publicar o relatório de completude, que por enquanto só existe na máquina onde rodou. Antes de
 usar a silver na v0.3, conferir no relatório os motivos da quarentena e a taxa de matrícula ausente.
 
-### v0.3 Temporal Network · fev – mar 2027
+### v0.3 Temporal Network · fev – mar 2027 · ✅ concluída em 12/12/2026
 
 **Critério de aceite:** Rotações reconstruídas e inconsistências auditáveis.
 
-- [ ] Reconstrução de rotações por matrícula com códigos de motivo (código pronto; falta rodar com os dados reais)
-- [ ] Tabela de arestas com `available_at` e confiança (código pronto; falta rodar com os dados reais)
-- [ ] Auditoria estratificada por companhia, aeroporto e época (código pronto; falta rodar com os dados reais)
-- [ ] Baseline DPE comparado com `LateAircraftDelay` (código pronto; falta rodar com os dados reais)
+- [x] Reconstrução de rotações por matrícula com códigos de motivo
+- [x] Tabela de arestas com `available_at` e confiança
+- [x] Auditoria estratificada por companhia, aeroporto e época
+- [x] Baseline DPE comparado com `LateAircraftDelay`
+
+**Execução com dados reais (observado, 12/12/2026):** BTS de dez/2023 a jan/2025, depois da correção do fuso de PBI (a
+quarentena da silver caiu de 70.469 para 6 linhas).
+
+| Etapa | Resultado |
+|---|---|
+| Etapas elegíveis (com matrícula, não canceladas) | 8.074.261 (114.935 canceladas fora; nenhuma sem matrícula) |
+| Pares candidatos → arestas aceitas | 8.068.121 → **7.424.742 (92,0%)**; entre 89,5% e 93,0% por mês |
+| Recusas | 643.379: solo acima de 12 h 480.746 · destino ≠ origem 139.378 · anterior desviado 19.770 · sobreposição real 2.790 · partida simultânea 695 |
+| Aceitação por companhia | de 84,6% (G4) a 96,1% (WN) |
+| DPE × `LateAircraftDelay` (avaliação jul–dez/2024; `T_min` calibrado em dez/2023–jun/2024) | 631.609 arestas elegíveis (19,2%): MAE 11,4 min, viés −1,2 min, correlação 0,76, precisão 88,0%, revocação 83,8% |
+
+O DPE concorda bem com o campo reportado na maioria das companhias (correlação ≥ 0,84 em 9E, AS, B6, DL, G4, HA, MQ, WN,
+YX), mas destoa em OO (correlação 0,37, viés +13,6 min, precisão 38,7%) e NK (precisão 55,5%), onde o baseline aponta
+propagação que a companhia não reporta, e em AA e UA, que reportam mais atraso da aeronave anterior do que o baseline
+explica (viés −11,2 e −6,8 min). São concordâncias com um proxy, não validação causal; entender essas diferenças é
+pergunta para a v0.4. Relatórios completos ficam em `data/reports/bts/` na máquina onde rodou.
 
 ### v0.4 Predictive · fev – mar 2027
 
