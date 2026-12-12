@@ -6,7 +6,8 @@ import argparse
 import sys
 from pathlib import Path
 
-from daedalus.ingestion import bts
+from daedalus.data_quality import completude
+from daedalus.ingestion import bts, silver_bts
 
 # Recorte de configs/data_sources/bts.yaml: 2024 com um mês vizinho de cada lado para resolver rotações na borda.
 INICIO_PADRAO, FIM_PADRAO = "2023-12", "2025-01"
@@ -18,21 +19,40 @@ def _parser() -> argparse.ArgumentParser:
     ingest = sub.add_parser("ingest", help="baixa uma fonte e grava a camada bronze")
     fontes = ingest.add_subparsers(dest="fonte", required=True)
     b = fontes.add_parser("bts", help="BTS Reporting Carrier On-Time Performance, um ZIP por mês")
-    b.add_argument("--inicio", default=INICIO_PADRAO, help=f"primeiro mês, AAAA-MM (padrão {INICIO_PADRAO})")
-    b.add_argument("--fim", default=FIM_PADRAO, help=f"último mês, AAAA-MM (padrão {FIM_PADRAO})")
-    b.add_argument("--dados", type=Path, default=Path("data"), help="pasta raiz dos dados (padrão data/)")
+    _periodo(b)
     b.add_argument("--offline", action="store_true", help="não baixa nada; usa só os ZIP já presentes")
+    silver = sub.add_parser("silver", help="gera a camada silver (modelo canônico, UTC) e o relatório de completude")
+    fontes_silver = silver.add_subparsers(dest="fonte", required=True)
+    _periodo(fontes_silver.add_parser("bts", help="BTS: bronze → flight_leg em UTC, quarentena e completude"))
     return p
+
+
+def _periodo(p: argparse.ArgumentParser) -> None:
+    p.add_argument("--inicio", default=INICIO_PADRAO, help=f"primeiro mês, AAAA-MM (padrão {INICIO_PADRAO})")
+    p.add_argument("--fim", default=FIM_PADRAO, help=f"último mês, AAAA-MM (padrão {FIM_PADRAO})")
+    p.add_argument("--dados", type=Path, default=Path("data"), help="pasta raiz dos dados (padrão data/)")
+
+
+def _silver_bts(inicio: bts.Mes, fim: bts.Mes, raiz: Path) -> None:
+    pastas, lista = bts.Pastas(raiz), bts.meses(inicio, fim)
+    for m in lista:
+        situacao, stats = silver_bts.silver_mes(m, pastas)
+        q = sum(stats["quarentena"].values())
+        print(f"{m}: silver {situacao}, {stats['linhas_silver']} etapas, {q} em quarentena")
+    print(f"relatório: {completude.gerar(lista, pastas)}")
 
 
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
-    if args.comando == "ingest" and args.fonte == "bts":
-        try:
-            bts.ingerir(bts.Mes.de_texto(args.inicio), bts.Mes.de_texto(args.fim), args.dados, offline=args.offline)
-        except (bts.ErroIngestao, ValueError) as e:
-            print(f"erro: {e}", file=sys.stderr)
-            return 1
+    try:
+        inicio, fim = bts.Mes.de_texto(args.inicio), bts.Mes.de_texto(args.fim)
+        if args.comando == "ingest":
+            bts.ingerir(inicio, fim, args.dados, offline=args.offline)
+        elif args.comando == "silver":
+            _silver_bts(inicio, fim, args.dados)
+    except (bts.ErroIngestao, ValueError, FileNotFoundError) as e:
+        print(f"erro: {e}", file=sys.stderr)
+        return 1
     return 0
 
 

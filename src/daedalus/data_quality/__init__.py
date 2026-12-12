@@ -1,1 +1,1 @@
-"""Validação, quarentena e relatórios de completude. Previsto para a v0.2."""
+"""Validação, quarentena e relatórios de completude. Relatório do BTS em `completude` (v0.2)."""

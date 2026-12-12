@@ -1,5 +1,12 @@
 # Changelog
 
+## Silver do BTS e relatório de completude (12/12/2026)
+
+- `daedalus silver bts`: bronze → `flight_leg` em UTC, com fuso IANA por aeroporto, `2400`, virada de dia e horário de
+  verão tratados; linhas suspeitas vão para a quarentena com motivo, nunca corrigidas em silêncio.
+- Relatório de completude (`data/reports/bts/completude.md` + CSV) com cancelados, desviados, matrícula ausente e outras
+  flags por mês, companhia e aeroporto.
+
 ## Ingestão do BTS (12/12/2026)
 
 - `daedalus ingest bts`: baixa o ZIP mensal do BTS, grava o manifesto (URL, data, SHA-256, tamanho, licença) e uma cópia
