@@ -25,3 +25,19 @@ conectadas automaticamente.
 Cada aresta guarda: tipo, origem, `valid_from`/`valid_to`, `available_at`, regra e confiança. Sem verdade-terreno independente,
 o projeto reporta **consistência e concordância**, não acurácia causal. Na previsão, a matrícula do voo futuro não é tratada como
 conhecida de antemão.
+
+## Regras implementadas (v0.3, `rule_version` 0.1.0)
+
+Código em `src/daedalus/temporal_graph/rotacoes.py`, comando `daedalus rotacoes bts`.
+
+| Passo | Regra |
+|---|---|
+| Elegíveis | Etapas da silver com matrícula e não canceladas |
+| Ordem | Matrícula, partida programada (UTC) e `flight_id` como desempate |
+| Recusa (primeiro motivo que se aplica) | `partida_simultanea` · `anterior_desviado` · `destino_difere_da_origem` · `sobreposicao_real` (partida real antes da chegada real) · `intervalo_longo` (solo programado acima de 12 h) |
+| Aceita com alerta | `margem_programada_negativa` (−0,2 na confiança) · `companhia_diferente` (−0,2) · `sem_horario_real` (−0,1) |
+| `available_at` | Partida real da etapa seguinte; sem ela, a programada |
+| Borda do período | O período inteiro é processado de uma vez; a aresta fica no mês da etapa seguinte |
+
+A confiança é um escore de consistência das evidências, não uma probabilidade calibrada. Pares recusados vão para
+`data/quarantine/rotation_edge/bts/` com o motivo, para a auditoria da v0.3.

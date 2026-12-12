@@ -8,6 +8,7 @@ from pathlib import Path
 
 from daedalus.data_quality import completude
 from daedalus.ingestion import bts, silver_bts
+from daedalus.temporal_graph import rotacoes
 
 # Recorte de configs/data_sources/bts.yaml: 2024 com um mês vizinho de cada lado para resolver rotações na borda.
 INICIO_PADRAO, FIM_PADRAO = "2023-12", "2025-01"
@@ -24,6 +25,9 @@ def _parser() -> argparse.ArgumentParser:
     silver = sub.add_parser("silver", help="gera a camada silver (modelo canônico, UTC) e o relatório de completude")
     fontes_silver = silver.add_subparsers(dest="fonte", required=True)
     _periodo(fontes_silver.add_parser("bts", help="BTS: bronze → flight_leg em UTC, quarentena e completude"))
+    rot = sub.add_parser("rotacoes", help="reconstrói as rotações por matrícula (rotation_edge)")
+    fontes_rot = rot.add_subparsers(dest="fonte", required=True)
+    _periodo(fontes_rot.add_parser("bts", help="BTS: silver → rotation_edge com motivos de recusa"))
     return p
 
 
@@ -42,6 +46,16 @@ def _silver_bts(inicio: bts.Mes, fim: bts.Mes, raiz: Path) -> None:
     print(f"relatório: {completude.gerar(lista, pastas)}")
 
 
+def _rotacoes_bts(inicio: bts.Mes, fim: bts.Mes, raiz: Path) -> None:
+    pastas = bts.Pastas(raiz)
+    situacao, r = rotacoes.gerar(bts.meses(inicio, fim), pastas)
+    recusas = sum(r["recusas"].values())
+    print(f"rotações {situacao}: {r['etapas_elegiveis']} etapas elegíveis, {r['pares_candidatos']} pares candidatos")
+    print(f"  {r['arestas']} arestas aceitas, {recusas} recusadas: " + ", ".join(f"{k} {v}" for k, v in r["recusas"].items()))
+    print(f"  fora: {r['etapas_canceladas']} canceladas, {r['etapas_sem_matricula']} sem matrícula")
+    print(f"resumo: {rotacoes.caminho_resumo(pastas)}")
+
+
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     try:
@@ -50,6 +64,8 @@ def main(argv: list[str] | None = None) -> int:
             bts.ingerir(inicio, fim, args.dados, offline=args.offline)
         elif args.comando == "silver":
             _silver_bts(inicio, fim, args.dados)
+        elif args.comando == "rotacoes":
+            _rotacoes_bts(inicio, fim, args.dados)
     except (bts.ErroIngestao, ValueError, FileNotFoundError) as e:
         print(f"erro: {e}", file=sys.stderr)
         return 1
