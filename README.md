@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/figuras/capa.png" alt="Rede temporal de dependências operacionais" width="100%"></p>
+<p align="center"><img src="docs/figuras/capa.png" alt="Céu azul com um avião branco e seu rastro sobre as nuvens; em traço fino, uma rede de rotas entre aeroportos com um ponto de atraso irradiando para os vizinhos" width="100%"></p>
 
 <h1 align="center">Project Daedalus</h1>
 
