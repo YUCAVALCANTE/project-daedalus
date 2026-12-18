@@ -1,5 +1,14 @@
 # Changelog
 
+## Página do projeto com visual orgânico (18/12/2026)
+
+- Nova cara para a página nos três idiomas: fundo claro, títulos grandes, um céu de alvorada em gradiente sedoso com o
+  avião e o rastro, faixas de vento que derivam devagar (paradas com "reduzir movimento") e modo escuro de entardecer.
+- O exemplo GRU → BSB → REC → SSA virou um quadro sobre o céu, com a coluna do atraso que passa adiante; os motores
+  ganharam destaque para a primeira entrega; fontes de dados aparecem logo abaixo do topo.
+- Continua sem script e sem estilo inline (a CSP não mudou). Entram Inter Tight 500 e JetBrains Mono 400, servidas pelo
+  próprio site, ambas sob a SIL Open Font License.
+
 ## v0.3 Temporal Network concluída (12/12/2026)
 
 - Primeira execução real das rotações e do DPE: 7.424.742 arestas aceitas de 8.068.121 pares (92,0%); DPE contra
