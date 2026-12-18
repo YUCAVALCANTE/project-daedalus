@@ -23,31 +23,15 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{{raiz}}assets/icone.svg" type="image/svg+xml">
-<link rel="preload" href="{{raiz}}fontes/inter-tight-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{raiz}}fontes/inter-tight-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{raiz}}assets/daedalus.css">
 </head>
 <body>
 <a class="pular" href="#conteudo">{{pular}}</a>
 
-<header class="ceu">
-  <svg class="ceu-linhas" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-    <g fill="none" stroke="#fff" stroke-linecap="round">
-      <path d="M-40 200 H250 A170 170 0 0 0 420 30 V-40" stroke-width="2" opacity=".32"/>
-      <path d="M-40 250 H230 A240 240 0 0 0 470 10" stroke-width="1" opacity=".18"/>
-      <path d="M0 470 H1440" stroke-width="1" opacity=".14"/>
-      <path d="M1120 -20 V920" stroke-width="1" opacity=".14"/>
-      <path d="M860 -20 V920" stroke-width="1" opacity=".1"/>
-      <circle cx="1000" cy="600" r="250" stroke-width="1" opacity=".18"/>
-      <circle cx="760" cy="760" r="210" stroke-width="1" opacity=".12"/>
-      <path d="M1180 940 V560 A140 140 0 0 1 1460 560" stroke-width="2.5" opacity=".3"/>
-      <path d="M560 940 V720 A120 120 0 0 1 800 720 V940" stroke-width="1.5" opacity=".16"/>
-      <path d="M1250 120 H1500" stroke-width="1" opacity=".2"/>
-      <path d="M1250 120 A110 110 0 0 1 1360 10 V-30" stroke-width="1.5" opacity=".22"/>
-    </g>
-  </svg>
-
-  <div class="ceu-topo">
-    <a class="voltar" href="https://yucavalcante.com/">← yucavalcante.com</a>
+<div class="wrap">
+  <div class="topo">
+    <a class="marca" href="{{raiz}}"><svg viewBox="0 0 26 26" aria-hidden="true" focusable="false"><rect class="marca-fundo" width="26" height="26" rx="6"/><g class="marca-aviao" transform="translate(13 13.6) scale(.13)"><path d="M0 -82 C4 -82 6 -74 6 -66 L6 -46 L58 -24 L58 -16 L6 -26 L5 -4 L22 6 L22 12 L2 8 L0 14 L-2 8 L-22 12 L-22 6 L-5 -4 L-6 -26 L-58 -16 L-58 -24 L-6 -46 L-6 -66 C-6 -74 -4 -82 0 -82 Z"/></g></svg>Daedalus</a>
     <nav class="secoes" aria-label="{{rotulo_secoes}}">
       <a href="#problema">{{nav_problema}}</a>
       <a href="#motores">{{nav_motores}}</a>
@@ -61,51 +45,69 @@
     </nav>
   </div>
 
-  <div class="ceu-corpo">
+  <p class="selos"><a class="selo" href="https://yucavalcante.com/">← yucavalcante.com</a><a class="selo" href="https://github.com/YUCAVALCANTE/project-daedalus/blob/main/ROADMAP.md">{{selo_status}} · {{selo_inicio}} · {{selo_v1}} ↗</a></p>
+
+  <header class="ceu">
+    <svg class="ceu-fundo" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="ceu-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="t1"/><stop offset=".45" class="t2"/><stop offset=".78" class="t3"/><stop offset="1" class="t4"/></linearGradient>
+        <linearGradient id="faixa" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <linearGradient id="rastro" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <filter id="d40" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="40"/></filter>
+        <filter id="d14" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="14"/></filter>
+        <filter id="d2"><feGaussianBlur stdDeviation="2.2"/></filter>
+        <filter id="grao"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0"/></filter>
+      </defs>
+      <rect width="1200" height="640" fill="url(#ceu-g)"/>
+      <g class="deriva">
+        <ellipse class="f5" cx="980" cy="120" rx="360" ry="120" opacity=".7" filter="url(#d40)"/>
+        <ellipse class="f4" cx="260" cy="560" rx="420" ry="120" opacity=".75" filter="url(#d40)"/>
+      </g>
+      <g class="deriva lenta" fill="none" stroke-linecap="round">
+        <path d="M-80 520 C 220 420, 420 300, 700 330 S 1100 300, 1300 120" stroke="url(#faixa)" stroke-width="90" opacity=".55" filter="url(#d40)"/>
+        <path d="M-60 600 C 260 470, 520 420, 760 440 S 1080 380, 1280 230" stroke="url(#faixa)" stroke-width="26" opacity=".7" filter="url(#d14)"/>
+        <path class="l3" d="M200 700 C 420 560, 640 520, 860 520 S 1140 460, 1300 360" stroke-width="60" opacity=".6" filter="url(#d14)"/>
+        <path class="l5" d="M-40 430 C 240 360, 480 250, 760 250 S 1060 230, 1260 40" stroke-width="14" opacity=".8" filter="url(#d14)"/>
+      </g>
+      <path d="M1030 150 C 900 210, 820 300, 760 420 S 600 640, 420 700" fill="none" stroke="url(#rastro)" stroke-width="5" filter="url(#d2)" opacity=".95"/>
+      <g transform="translate(1040 142) rotate(-58) scale(.5)"><g class="aviao" fill="#fff"><path d="M0 -82 C4 -82 6 -74 6 -66 L6 -46 L58 -24 L58 -16 L6 -26 L5 -4 L22 6 L22 12 L2 8 L0 14 L-2 8 L-22 12 L-22 6 L-5 -4 L-6 -26 L-58 -16 L-58 -24 L-6 -46 L-6 -66 C-6 -74 -4 -82 0 -82 Z"/></g></g>
+      <rect width="1200" height="640" filter="url(#grao)"/>
+    </svg>
+    <svg class="ceu-aviao-celular" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M96 24 C 78 38, 64 54, 52 76" fill="none" stroke="url(#rastro)" stroke-width="2.5"/><g transform="translate(100 20) rotate(-58) scale(.26)" fill="#fff"><path d="M0 -82 C4 -82 6 -74 6 -66 L6 -46 L58 -24 L58 -16 L6 -26 L5 -4 L22 6 L22 12 L2 8 L0 14 L-2 8 L-22 12 L-22 6 L-5 -4 L-6 -26 L-58 -16 L-58 -24 L-6 -46 L-6 -66 C-6 -74 -4 -82 0 -82 Z"/></g></svg>
     <div class="ceu-texto">
-      <p class="selos"><span>{{selo_status}}</span><span>{{selo_inicio}}</span><span>{{selo_v1}}</span></p>
-      <h1>Project Daedalus<small>Open Aviation Network Intelligence &amp; Simulation Engine</small></h1>
+      <p class="sobrenome">Project Daedalus · Open Aviation Network Intelligence &amp; Simulation Engine</p>
+      <h1>{{hero_titulo}}</h1>
       <p class="lede">{{lede}}</p>
       <p class="acoes">
-        <a class="btn primario" href="https://github.com/YUCAVALCANTE/project-daedalus">{{btn_github}}</a>
-        <a class="btn" href="https://github.com/YUCAVALCANTE/project-daedalus/blob/main/ROADMAP.md">{{btn_roadmap}}</a>
-        <a class="btn" href="https://github.com/YUCAVALCANTE/project-daedalus/raw/main/research/proposta/Project_Daedalus_v0.1.docx">{{btn_proposta}}</a>
+        <a class="btn escuro" href="https://github.com/YUCAVALCANTE/project-daedalus">{{btn_github}}</a>
+        <a class="btn claro" href="https://github.com/YUCAVALCANTE/project-daedalus/blob/main/ROADMAP.md">{{btn_roadmap}}</a>
       </p>
     </div>
-    <svg class="ceu-aviao" viewBox="0 0 200 800" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="rastro" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#fff" stop-opacity="0"/>
-          <stop offset=".18" stop-color="#fff" stop-opacity=".9"/>
-          <stop offset="1" stop-color="#fff"/>
-        </linearGradient>
-      </defs>
-      <path d="M99 112 H101 L101.6 610 C103 700 140 760 200 800 H0 C60 760 97 700 98.4 610 Z" fill="url(#rastro)"/>
-      <g class="aviao" fill="#fff">
-        <path d="M100 18 C104 18 106 26 106 34 L106 54 L158 76 L158 84 L106 74 L105 96 L122 106 L122 112 L102 108 L100 114 L98 108 L78 112 L78 106 L95 96 L94 74 L42 84 L42 76 L94 54 L94 34 C94 26 96 18 100 18 Z"/>
-        <rect x="69" y="64" width="7" height="13" rx="3"/>
-        <rect x="124" y="64" width="7" height="13" rx="3"/>
-      </g>
-    </svg>
-  </div>
+    <div class="faixa-escura">
+      <span class="etiqueta">{{faixa_etiqueta}}</span>
+      <a href="https://github.com/YUCAVALCANTE/project-daedalus/raw/main/research/proposta/Project_Daedalus_v0.1.docx">{{btn_proposta}} →</a>
+      <svg class="mosaico" viewBox="0 0 358 52" preserveAspectRatio="xMaxYMid meet" aria-hidden="true" focusable="false"><g fill="#fff"><rect x="90" y="0" width="7" height="7" rx="1" opacity="0.44"/><rect x="117" y="0" width="7" height="7" rx="1" opacity="0.5"/><rect x="234" y="0" width="7" height="7" rx="1" opacity="0.75"/><rect x="261" y="0" width="7" height="7" rx="1" opacity="0.81"/><rect x="279" y="0" width="7" height="7" rx="1" opacity="0.85"/><rect x="288" y="0" width="7" height="7" rx="1" opacity="0.87"/><rect x="297" y="0" width="7" height="7" rx="1" opacity="0.88"/><rect x="306" y="0" width="7" height="7" rx="1" opacity="0.9"/><rect x="315" y="0" width="7" height="7" rx="1" opacity="0.92"/><rect x="324" y="0" width="7" height="7" rx="1" opacity="0.94"/><rect x="333" y="0" width="7" height="7" rx="1" opacity="0.96"/><rect x="342" y="0" width="7" height="7" rx="1" opacity="0.98"/><rect x="351" y="0" width="7" height="7" rx="1" opacity="1.0"/><rect x="90" y="9" width="7" height="7" rx="1" opacity="0.44"/><rect x="162" y="9" width="7" height="7" rx="1" opacity="0.6"/><rect x="171" y="9" width="7" height="7" rx="1" opacity="0.62"/><rect x="180" y="9" width="7" height="7" rx="1" opacity="0.63"/><rect x="189" y="9" width="7" height="7" rx="1" opacity="0.65"/><rect x="225" y="9" width="7" height="7" rx="1" opacity="0.73"/><rect x="243" y="9" width="7" height="7" rx="1" opacity="0.77"/><rect x="261" y="9" width="7" height="7" rx="1" opacity="0.81"/><rect x="270" y="9" width="7" height="7" rx="1" opacity="0.83"/><rect x="279" y="9" width="7" height="7" rx="1" opacity="0.85"/><rect x="288" y="9" width="7" height="7" rx="1" opacity="0.87"/><rect x="297" y="9" width="7" height="7" rx="1" opacity="0.88"/><rect x="306" y="9" width="7" height="7" rx="1" opacity="0.9"/><rect x="315" y="9" width="7" height="7" rx="1" opacity="0.92"/><rect x="324" y="9" width="7" height="7" rx="1" opacity="0.94"/><rect x="333" y="9" width="7" height="7" rx="1" opacity="0.96"/><rect x="342" y="9" width="7" height="7" rx="1" opacity="0.98"/><rect x="351" y="9" width="7" height="7" rx="1" opacity="1.0"/><rect x="99" y="18" width="7" height="7" rx="1" opacity="0.46"/><rect x="144" y="18" width="7" height="7" rx="1" opacity="0.56"/><rect x="198" y="18" width="7" height="7" rx="1" opacity="0.67"/><rect x="207" y="18" width="7" height="7" rx="1" opacity="0.69"/><rect x="225" y="18" width="7" height="7" rx="1" opacity="0.73"/><rect x="234" y="18" width="7" height="7" rx="1" opacity="0.75"/><rect x="252" y="18" width="7" height="7" rx="1" opacity="0.79"/><rect x="261" y="18" width="7" height="7" rx="1" opacity="0.81"/><rect x="279" y="18" width="7" height="7" rx="1" opacity="0.85"/><rect x="288" y="18" width="7" height="7" rx="1" opacity="0.87"/><rect x="297" y="18" width="7" height="7" rx="1" opacity="0.88"/><rect x="306" y="18" width="7" height="7" rx="1" opacity="0.9"/><rect x="315" y="18" width="7" height="7" rx="1" opacity="0.92"/><rect x="324" y="18" width="7" height="7" rx="1" opacity="0.94"/><rect x="333" y="18" width="7" height="7" rx="1" opacity="0.96"/><rect x="342" y="18" width="7" height="7" rx="1" opacity="0.98"/><rect x="351" y="18" width="7" height="7" rx="1" opacity="1.0"/><rect x="117" y="27" width="7" height="7" rx="1" opacity="0.5"/><rect x="126" y="27" width="7" height="7" rx="1" opacity="0.52"/><rect x="198" y="27" width="7" height="7" rx="1" opacity="0.67"/><rect x="225" y="27" width="7" height="7" rx="1" opacity="0.73"/><rect x="243" y="27" width="7" height="7" rx="1" opacity="0.77"/><rect x="261" y="27" width="7" height="7" rx="1" opacity="0.81"/><rect x="288" y="27" width="7" height="7" rx="1" opacity="0.87"/><rect x="297" y="27" width="7" height="7" rx="1" opacity="0.88"/><rect x="306" y="27" width="7" height="7" rx="1" opacity="0.9"/><rect x="315" y="27" width="7" height="7" rx="1" opacity="0.92"/><rect x="324" y="27" width="7" height="7" rx="1" opacity="0.94"/><rect x="333" y="27" width="7" height="7" rx="1" opacity="0.96"/><rect x="342" y="27" width="7" height="7" rx="1" opacity="0.98"/><rect x="351" y="27" width="7" height="7" rx="1" opacity="1.0"/><rect x="72" y="36" width="7" height="7" rx="1" opacity="0.4"/><rect x="207" y="36" width="7" height="7" rx="1" opacity="0.69"/><rect x="225" y="36" width="7" height="7" rx="1" opacity="0.73"/><rect x="234" y="36" width="7" height="7" rx="1" opacity="0.75"/><rect x="243" y="36" width="7" height="7" rx="1" opacity="0.77"/><rect x="252" y="36" width="7" height="7" rx="1" opacity="0.79"/><rect x="261" y="36" width="7" height="7" rx="1" opacity="0.81"/><rect x="279" y="36" width="7" height="7" rx="1" opacity="0.85"/><rect x="288" y="36" width="7" height="7" rx="1" opacity="0.87"/><rect x="297" y="36" width="7" height="7" rx="1" opacity="0.88"/><rect x="306" y="36" width="7" height="7" rx="1" opacity="0.9"/><rect x="315" y="36" width="7" height="7" rx="1" opacity="0.92"/><rect x="324" y="36" width="7" height="7" rx="1" opacity="0.94"/><rect x="333" y="36" width="7" height="7" rx="1" opacity="0.96"/><rect x="342" y="36" width="7" height="7" rx="1" opacity="0.98"/><rect x="351" y="36" width="7" height="7" rx="1" opacity="1.0"/><rect x="81" y="45" width="7" height="7" rx="1" opacity="0.42"/><rect x="162" y="45" width="7" height="7" rx="1" opacity="0.6"/><rect x="171" y="45" width="7" height="7" rx="1" opacity="0.62"/><rect x="180" y="45" width="7" height="7" rx="1" opacity="0.63"/><rect x="198" y="45" width="7" height="7" rx="1" opacity="0.67"/><rect x="207" y="45" width="7" height="7" rx="1" opacity="0.69"/><rect x="216" y="45" width="7" height="7" rx="1" opacity="0.71"/><rect x="225" y="45" width="7" height="7" rx="1" opacity="0.73"/><rect x="234" y="45" width="7" height="7" rx="1" opacity="0.75"/><rect x="243" y="45" width="7" height="7" rx="1" opacity="0.77"/><rect x="270" y="45" width="7" height="7" rx="1" opacity="0.83"/><rect x="288" y="45" width="7" height="7" rx="1" opacity="0.87"/><rect x="297" y="45" width="7" height="7" rx="1" opacity="0.88"/><rect x="306" y="45" width="7" height="7" rx="1" opacity="0.9"/><rect x="315" y="45" width="7" height="7" rx="1" opacity="0.92"/><rect x="324" y="45" width="7" height="7" rx="1" opacity="0.94"/><rect x="333" y="45" width="7" height="7" rx="1" opacity="0.96"/><rect x="342" y="45" width="7" height="7" rx="1" opacity="0.98"/><rect x="351" y="45" width="7" height="7" rx="1" opacity="1.0"/></g></svg>
+    </div>
+  </header>
 
-  <svg class="ceu-nuvens" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <path class="n1" d="M-60 240 L-60 110 A50 50 0 0 1 20 100 A52 52 0 0 1 103 116 A41 41 0 0 1 169 98 A66 66 0 0 1 274 113 A43 43 0 0 1 343 107 A58 58 0 0 1 436 97 A69 69 0 0 1 546 112 A46 46 0 0 1 620 97 A42 42 0 0 1 687 109 A53 53 0 0 1 772 98 A47 47 0 0 1 847 98 A57 57 0 0 1 938 109 A41 41 0 0 1 1004 122 A58 58 0 0 1 1097 99 A70 70 0 0 1 1209 103 A60 60 0 0 1 1305 116 A58 58 0 0 1 1398 97 A58 58 0 0 1 1490 114 L1500 240 Z"/>
-    <path class="n2" d="M-60 240 L-60 150 A41 41 0 0 1 6 137 A51 51 0 0 1 87 163 A38 38 0 0 1 148 145 A47 47 0 0 1 223 140 A51 51 0 0 1 305 139 A52 52 0 0 1 388 145 A51 51 0 0 1 470 162 A55 55 0 0 1 558 141 A37 37 0 0 1 617 154 A52 52 0 0 1 700 156 A40 40 0 0 1 764 147 A37 37 0 0 1 823 153 A56 56 0 0 1 913 138 A52 52 0 0 1 996 137 A53 53 0 0 1 1081 142 A49 49 0 0 1 1159 157 A51 51 0 0 1 1241 149 A58 58 0 0 1 1334 146 A48 48 0 0 1 1410 154 A48 48 0 0 1 1487 147 L1500 240 Z"/>
-    <path class="n3" d="M-60 240 L-60 190 A33 33 0 0 1 -7 198 A52 52 0 0 1 76 183 A30 30 0 0 1 124 194 A37 37 0 0 1 183 192 A43 43 0 0 1 252 204 A38 38 0 0 1 313 199 A42 42 0 0 1 380 185 A47 47 0 0 1 455 178 A31 31 0 0 1 505 192 A41 41 0 0 1 570 181 A52 52 0 0 1 654 186 A32 32 0 0 1 705 191 A41 41 0 0 1 770 177 A49 49 0 0 1 849 178 A52 52 0 0 1 932 193 A46 46 0 0 1 1006 201 A38 38 0 0 1 1066 186 A50 50 0 0 1 1146 187 A47 47 0 0 1 1222 191 A46 46 0 0 1 1295 201 A42 42 0 0 1 1362 178 A30 30 0 0 1 1410 184 A43 43 0 0 1 1479 198 L1500 240 Z"/>
-  </svg>
-</header>
+  <ul class="fontes" aria-label="{{fontes_rotulo}}">
+    <li><b>BTS</b><span>{{fonte_bts}}</span></li>
+    <li><b>ANAC VRA</b><span>{{fonte_vra}}</span></li>
+    <li><b>ANAC RIMA</b><span>{{fonte_rima}}</span></li>
+    <li><b>METAR</b><span>{{fonte_metar}}</span></li>
+  </ul>
+</div>
 
 <main id="conteudo" class="wrap">
   <p class="aviso"><b>{{aviso_titulo}}</b> {{aviso_texto}}</p>
 
   <section id="problema" aria-labelledby="t-problema">
-    <p class="kicker">01</p>
+    <p class="kicker">{{eb_problema}}</p>
     <h2 id="t-problema">{{problema_titulo}}</h2>
     <p class="sec-sub">{{problema_sub}}</p>
     <div class="tiles">
       <div class="tile"><b>{{tile1_num}}</b><span>{{tile1_txt}}</span></div>
-      <div class="tile"><b>{{tile2_num}}</b><span>{{tile2_txt}}</span></div>
+      <div class="tile destaque"><b>{{tile2_num}}</b><span>{{tile2_txt}}</span></div>
       <div class="tile"><b>{{tile3_num}}</b><span>{{tile3_txt}}</span></div>
       <div class="tile"><b>{{tile4_num}}</b><span>{{tile4_txt}}</span></div>
     </div>
@@ -114,47 +116,62 @@
   </section>
 
   <section aria-labelledby="t-pergunta">
-    <p class="kicker">02</p>
-    <h2 id="t-pergunta">{{pergunta_titulo}}</h2>
-    <div class="card destaque">
+    <h2 id="t-pergunta" class="kicker">{{pergunta_titulo}}</h2>
+    <blockquote class="pergunta">
       <p>{{pergunta_texto}}</p>
       <p class="sec-sub">{{pergunta_hipotese}}</p>
+    </blockquote>
+  </section>
+
+  <section aria-labelledby="t-dpe">
+    <div class="dividido">
+      <div class="painel">
+        <svg class="painel-fundo" viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="painel-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="t2"/><stop offset=".55" class="t3"/><stop offset="1" class="t1"/></linearGradient>
+            <filter id="d22" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="22"/></filter>
+          </defs>
+          <rect width="600" height="520" fill="url(#painel-g)"/>
+          <path class="deriva" d="M-40 420 C 120 300, 260 260, 380 180 S 560 40, 680 -20" stroke="#fff" stroke-width="70" opacity=".45" fill="none" filter="url(#d22)"/>
+          <path class="l4" d="M-40 500 C 160 380, 300 380, 460 260 S 620 120, 700 80" stroke-width="40" opacity=".6" fill="none" filter="url(#d22)"/>
+        </svg>
+        <p class="fichas" aria-hidden="true"><span>+ {{ficha1}}</span><span>+ {{ficha2}}</span><span>+ {{ficha3}}</span></p>
+        <div class="quadro"><table>
+          <thead><tr><th scope="col">{{dpe_col1}}</th><th scope="col">{{dpe_col2}}</th><th scope="col">{{dpe_col3}}</th><th scope="col">{{dpe_col4}}</th></tr></thead>
+          <tbody>
+            <tr><td>GRU → BSB</td><td><span class="v quente">60 min</span></td><td><span class="v">15 min</span></td><td class="quente">45 min</td></tr>
+            <tr><td>BSB → REC</td><td><span class="v quente">45 min</span></td><td><span class="v">10 min</span></td><td class="quente">35 min</td></tr>
+            <tr><td>REC → SSA</td><td><span class="v quente">35 min</span></td><td><span class="v">20 min</span></td><td class="quente">15 min</td></tr>
+            <tr><td>SSA → GRU</td><td><span class="v quente">15 min</span></td><td><span class="v">—</span></td><td class="frio">—</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div>
+        <p class="kicker">{{eb_dpe}}</p>
+        <h2 id="t-dpe">{{dpe_titulo}}</h2>
+        <p class="sec-sub">{{dpe_sub}}</p>
+        <p class="dar"><b>{{dpe_dar}}</b><span class="formula">{{dpe_formula}}</span></p>
+        <p class="sec-sub">{{dpe_fecho}}</p>
+      </div>
     </div>
   </section>
 
   <section id="motores" aria-labelledby="t-motores">
-    <p class="kicker">03</p>
+    <p class="kicker">{{eb_motores}}</p>
     <h2 id="t-motores">{{motores_titulo}}</h2>
     <div class="grid">
-      <div class="card motor"><span class="sigla">TAGE</span><span class="nome">Temporal Aviation Graph Engine</span><p>{{motor_tage}}</p></div>
-      <div class="card motor"><span class="sigla">DPE</span><span class="nome">Delay Propagation Engine</span><p>{{motor_dpe}}</p></div>
-      <div class="card motor"><span class="sigla">AGI</span><span class="nome">Aviation Graph Intelligence</span><p>{{motor_agi}}</p></div>
-      <div class="card motor"><span class="sigla">DESE</span><span class="nome">Discrete Event Simulation Engine</span><p>{{motor_dese}}</p></div>
-      <div class="card motor"><span class="sigla">NRAE</span><span class="nome">Network Resilience &amp; Attribution</span><p>{{motor_nrae}}</p></div>
-      <div class="card motor"><span class="sigla">+ IA</span><span class="nome">{{motor_ia_nome}}</span><p>{{motor_ia}}</p></div>
+      <div class="card motor"><p class="sigla">TAGE</p><h3>Temporal Aviation Graph Engine</h3><p>{{motor_tage}}</p></div>
+      <div class="card motor primeiro"><p class="bandeira">{{motor_destaque}}</p><p class="sigla">DPE</p><h3>Delay Propagation Engine</h3><p>{{motor_dpe}}</p></div>
+      <div class="card motor"><p class="sigla">AGI</p><h3>Aviation Graph Intelligence</h3><p>{{motor_agi}}</p></div>
+      <div class="card motor"><p class="sigla">DESE</p><h3>Discrete Event Simulation Engine</h3><p>{{motor_dese}}</p></div>
+      <div class="card motor"><p class="sigla">NRAE</p><h3>Network Resilience &amp; Attribution</h3><p>{{motor_nrae}}</p></div>
+      <div class="card motor"><p class="sigla">+ IA</p><h3>{{motor_ia_nome}}</h3><p>{{motor_ia}}</p></div>
     </div>
     <figure class="fig"><img src="{{raiz}}figuras/arquitetura.png" alt="{{fig_arq_alt}}" width="1574" height="964" loading="lazy"><figcaption>{{fig_arq_legenda}}</figcaption></figure>
   </section>
 
-  <section aria-labelledby="t-dpe">
-    <p class="kicker">04</p>
-    <h2 id="t-dpe">{{dpe_titulo}}</h2>
-    <p class="sec-sub">{{dpe_sub}}</p>
-    <div class="tabela"><table>
-      <thead><tr><th scope="col">{{dpe_col1}}</th><th scope="col">{{dpe_col2}}</th><th scope="col">{{dpe_col3}}</th></tr></thead>
-      <tbody>
-        <tr><td>GRU → BSB</td><td>60 min</td><td>15 min</td></tr>
-        <tr><td>BSB → REC</td><td>45 min</td><td>10 min</td></tr>
-        <tr><td>REC → SSA</td><td>35 min</td><td>20 min</td></tr>
-        <tr><td>SSA → GRU</td><td>15 min</td><td>—</td></tr>
-      </tbody>
-    </table></div>
-    <span class="formula">{{dpe_formula}}</span>
-    <p class="sec-sub">{{dpe_fecho}}</p>
-  </section>
-
   <section id="roadmap" aria-labelledby="t-roadmap">
-    <p class="kicker">05</p>
+    <p class="kicker">{{eb_roadmap}}</p>
     <h2 id="t-roadmap">{{roadmap_titulo}}</h2>
     <p class="sec-sub">{{roadmap_sub}}</p>
     <div class="gantt" role="table" aria-label="{{roadmap_rotulo}}">
@@ -172,7 +189,7 @@
   </section>
 
   <section aria-labelledby="t-sprint">
-    <p class="kicker">06</p>
+    <p class="kicker">{{eb_sprint}}</p>
     <h2 id="t-sprint">{{sprint_titulo}}</h2>
     <div class="card destaque">
       <p><b>{{sprint_pergunta}}</b></p>
@@ -181,9 +198,9 @@
   </section>
 
   <section aria-labelledby="t-principios">
-    <p class="kicker">07</p>
+    <p class="kicker">{{eb_principios}}</p>
     <h2 id="t-principios">{{principios_titulo}}</h2>
-    <div class="grid dois">
+    <div class="grid quatro">
       <div class="card"><h3>{{p1_titulo}}</h3><p class="sec-sub">{{p1_texto}}</p></div>
       <div class="card"><h3>{{p2_titulo}}</h3><p class="sec-sub">{{p2_texto}}</p></div>
       <div class="card"><h3>{{p3_titulo}}</h3><p class="sec-sub">{{p3_texto}}</p></div>
@@ -192,7 +209,7 @@
   </section>
 
   <section aria-labelledby="t-stack">
-    <p class="kicker">08</p>
+    <p class="kicker">{{eb_stack}}</p>
     <h2 id="t-stack">{{stack_titulo}}</h2>
     <ul class="pills">
       <li>Python</li><li>Polars</li><li>DuckDB</li><li>Parquet</li><li>Pandera</li><li>NetworkX</li><li>PyTorch Geometric</li><li>XGBoost</li><li>LightGBM</li><li>PyTorch</li><li>SimPy</li><li>MLflow</li><li>Optuna</li><li>FastAPI</li><li>React</li><li>MapLibre</li><li>deck.gl</li><li>MCP</li><li>Docker</li><li>GitHub Actions</li>
@@ -201,13 +218,21 @@
 </main>
 
 <footer class="rodape">
-  <svg class="rodape-nuvens" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <path class="r1" transform="translate(-40 22)" d="M-60 0 H1500 V40 A50 50 0 0 1 1420 58 A60 60 0 0 1 1320 46 A44 44 0 0 1 1250 62 A70 70 0 0 1 1130 50 A48 48 0 0 1 1050 64 A62 62 0 0 1 950 48 A40 40 0 0 1 885 60 A66 66 0 0 1 775 52 A52 52 0 0 1 690 66 A58 58 0 0 1 595 50 A46 46 0 0 1 520 62 A64 64 0 0 1 415 48 A42 42 0 0 1 345 60 A60 60 0 0 1 245 52 A50 50 0 0 1 165 64 A56 56 0 0 1 75 48 A44 44 0 0 1 0 58 A40 40 0 0 1 -60 44 Z"/>
-    <path class="r2" d="M-60 0 H1500 V40 A50 50 0 0 1 1420 58 A60 60 0 0 1 1320 46 A44 44 0 0 1 1250 62 A70 70 0 0 1 1130 50 A48 48 0 0 1 1050 64 A62 62 0 0 1 950 48 A40 40 0 0 1 885 60 A66 66 0 0 1 775 52 A52 52 0 0 1 690 66 A58 58 0 0 1 595 50 A46 46 0 0 1 520 62 A64 64 0 0 1 415 48 A42 42 0 0 1 345 60 A60 60 0 0 1 245 52 A50 50 0 0 1 165 64 A56 56 0 0 1 75 48 A44 44 0 0 1 0 58 A40 40 0 0 1 -60 44 Z"/>
+  <svg class="rodape-fundo" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="rodape-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="t4"/><stop offset=".4" class="t3"/><stop offset=".75" class="t2"/><stop offset="1" class="t1"/></linearGradient>
+      <filter id="d30" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="30"/></filter>
+    </defs>
+    <rect width="1440" height="520" fill="url(#rodape-g)"/>
+    <path class="deriva" d="M-100 380 C 300 260, 700 420, 1000 300 S 1400 160, 1600 220" stroke="#fff" stroke-width="80" opacity=".45" fill="none" filter="url(#d30)"/>
+    <path d="M1500 60 C 1200 120, 1000 200, 760 210 S 300 180, -60 260" stroke="#fff" stroke-width="3" opacity=".8" fill="none"/>
   </svg>
-  <div class="rodape-corpo">
-    <svg class="rodape-aviao" viewBox="0 0 200 130" aria-hidden="true" focusable="false"><path fill="#fff" d="M100 18 C104 18 106 26 106 34 L106 54 L158 76 L158 84 L106 74 L105 96 L122 106 L122 112 L102 108 L100 114 L98 108 L78 112 L78 106 L95 96 L94 74 L42 84 L42 76 L94 54 L94 34 C94 26 96 18 100 18 Z"/></svg>
+  <div class="wrap rodape-corpo">
     <p class="lema">Keep moving forward.</p>
+    <p class="acoes">
+      <a class="btn escuro" href="https://github.com/YUCAVALCANTE/project-daedalus">{{btn_github}}</a>
+      <a class="btn claro" href="https://github.com/YUCAVALCANTE/project-daedalus/raw/main/research/proposta/Project_Daedalus_v0.1.docx">{{btn_proposta}}</a>
+    </p>
     <p class="rodape-links">
       <span>Project Daedalus · Apache 2.0 · Yury Cavalcante</span>
       <span><a href="https://yucavalcante.com/">yucavalcante.com</a> · <a href="https://github.com/YUCAVALCANTE/project-daedalus">GitHub</a> · <a href="https://www.linkedin.com/in/yucavalcante/">LinkedIn</a></span>
