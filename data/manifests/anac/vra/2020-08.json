@@ -1,0 +1,10 @@
+{
+  "adquirido_em": "2026-12-25T20:25:44Z",
+  "fonte": "anac_vra",
+  "licenca": "Dados abertos do governo federal (Decreto 8.777/2016); o portal não publica licença por conjunto",
+  "periodo": "2020-08",
+  "publicado_em": "2026-11-28",
+  "sha256": "5e632e1d23f1f97ffaf5c061c0333e4194a1997f51430ecce93ac945be537182",
+  "tamanho_bytes": 3472623,
+  "url": "https://sistemas.anac.gov.br/dadosabertos/Voos%20e%20opera%C3%A7%C3%B5es%20a%C3%A9reas/Voo%20Regular%20Ativo%20%28VRA%29/2020/08%20-%20Agosto/VRA_20208.csv"
+}

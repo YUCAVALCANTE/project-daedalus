@@ -1,0 +1,10 @@
+{
+  "adquirido_em": "2026-12-25T20:23:23Z",
+  "fonte": "anac_vra",
+  "licenca": "Dados abertos do governo federal (Decreto 8.777/2016); o portal não publica licença por conjunto",
+  "periodo": "2019-07",
+  "publicado_em": "2026-05-12",
+  "sha256": "775db842a384302aa7fc6325e68d020db100825fead430a2ad64d892c19d6531",
+  "tamanho_bytes": 12091844,
+  "url": "https://sistemas.anac.gov.br/dadosabertos/Voos%20e%20opera%C3%A7%C3%B5es%20a%C3%A9reas/Voo%20Regular%20Ativo%20%28VRA%29/2019/07%20-%20Julho/VRA_20197.csv"
+}

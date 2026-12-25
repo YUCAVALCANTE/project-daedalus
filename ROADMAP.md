@@ -106,21 +106,22 @@ pergunta para a v0.4. Relatórios completos ficam em `data/reports/bts/` na máq
 
 **Critério de aceite:** Cobertura de matrícula medida, rotações brasileiras auditáveis e resposta à RQ08, mesmo que negativa.
 
-**O que já se sabe (observado em outubro/2024, medição exploratória de 25/12/2026, [detalhes](docs/data_dictionary/viabilidade-anac.md)):**
+**O que já se sabe (observado, execução de 25/12/2026, [detalhes](docs/data_dictionary/viabilidade-anac.md)):**
 
 - O **VRA** tem horários previstos e reais e cancelamentos, mas **não tem matrícula**. Sozinho, não permite reconstruir rotações.
 - A **Movimentação Aeroportuária** (dados do RIMA) tem um registro por pouso ou decolagem, com **matrícula**
-  (`NR_AERONAVE_MARCAS`), número do voo, horário previsto, calço e toque ([metadados](https://www.anac.gov.br/acesso-a-informacao/dados-abertos/areas-de-atuacao/operador-aeroportuario/dados-de-movimentacao-aeroportuaria/60-dados-de-movimentacao-aeroportuaria)). Cobre 60
-  aeroportos, então parte das etapas aparece em uma ponta só.
-- Juntando as duas bases, **99,5%** dos 67.937 voos domésticos realizados têm matrícula. Em voos seguidos da mesma aeronave, o
-  destino bate com a origem seguinte em 98,9% dos pares. Falta repetir em outros meses.
+  (`NR_AERONAVE_MARCAS`), número do voo, horário previsto, calço e toque ([metadados](https://www.anac.gov.br/acesso-a-informacao/dados-abertos/areas-de-atuacao/operador-aeroportuario/dados-de-movimentacao-aeroportuaria/60-dados-de-movimentacao-aeroportuaria)). Cobre 45 a 60
+  aeroportos no recorte, então parte das etapas aparece em uma ponta só.
+- Juntando as duas bases, **98,4%** dos 2.164.856 voos domésticos de abr/2022 a dez/2024 têm matrícula (99,3% em 2024). Os 33
+  meses passam nos limites do [ADR 0009](docs/adr/0009-cobertura-minima-anac.md); antes disso há falhas demais.
+- **Decisão: seguir com o recorte de abr/2022 a dez/2024.** O treino brasileiro fica com abr/2022 a dez/2023 e a validação, com 2024.
 
-**Etapa 1 · Viabilidade** (não depende da v0.4 nem da v0.5; pode ser antecipada)
+**Etapa 1 · Viabilidade** · ✅ concluída em 25/12/2026
 
-- [ ] Confirmar licença, período disponível e fuso dos horários de cada conjunto, e registrar no catálogo
+- [x] Conferir condições de uso, período disponível e fuso dos horários de cada conjunto, e registrar no catálogo
 - [x] Medir em um mês de 2024 a matrícula ausente e a junção Movimentação × VRA
-- [ ] Fixar em ADR o limite mínimo de cobertura, por companhia e aeroporto, antes de medir os outros meses
-- [ ] Repetir a medição nos outros meses e decidir entre seguir, restringir o recorte ou parar
+- [x] Fixar em ADR o limite mínimo de cobertura, por companhia e aeroporto, antes de medir os outros meses
+- [x] Repetir a medição nos outros meses e decidir entre seguir, restringir o recorte ou parar
 
 **Etapa 2 · Dados e rotações**
 
@@ -135,8 +136,8 @@ pergunta para a v0.4. Relatórios completos ficam em `data/reports/bts/` na máq
 - [ ] Relatório EUA × Brasil com intervalo de confiança e as diferenças de cobertura entre as fontes
 
 **Limitação conhecida:** o Brasil não tem um campo equivalente ao `LateAircraftDelay` identificado até aqui, então a comparação
-feita na v0.3 não se repete. A divisão temporal é a mesma dos EUA, com **2025 bloqueado** também no Brasil. Se a etapa 1
-reprovar a cobertura, a fase termina com o relatório de viabilidade.
+feita na v0.3 não se repete. A validação é a mesma dos EUA (2024), com **2025 bloqueado** também no Brasil, mas o
+treino é mais curto e não tem período anterior à pandemia. A comparação precisa usar a mesma janela nos dois países.
 
 ### v0.6 Simulation · mar – mai 2027
 

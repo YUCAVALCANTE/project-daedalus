@@ -70,3 +70,18 @@ daedalus dpe bts --calibracao 2024-01:2024-03 --avaliacao 2024-04:2024-06
 | `data/reports/bts/dpe/tmin.csv` e `parametros_e_resultado.json` | `T_min` calibrado por grupo e parâmetros da execução |
 
 Meses de 2025 são recusados pelo `dpe` (teste final bloqueado).
+
+## Viabilidade da ANAC (v0.5.1)
+
+```bash
+daedalus viabilidade anac                 # 2019-03 a 2024-12: baixa, mede e aplica o ADR 0009
+daedalus viabilidade anac --descartar     # apaga cada CSV depois de medir
+```
+
+| Caminho | Conteúdo | No Git? |
+|---|---|---|
+| `data/bronze/anac/{vra,movimentacao}/AAAA-MM.csv` | CSV original da ANAC, byte a byte | Não |
+| `data/manifests/anac/{vra,movimentacao}/AAAA-MM.json` | URL, datas, SHA-256, tamanho e condições de uso | **Sim** |
+| `data/reports/anac/viabilidade/*.csv` | Cobertura por mês, e por companhia e origem em 2024 | Não |
+
+Meses de 2025 são recusados. Resultado em [viabilidade-anac.md](../docs/data_dictionary/viabilidade-anac.md).

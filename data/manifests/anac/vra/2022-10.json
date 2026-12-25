@@ -1,0 +1,10 @@
+{
+  "adquirido_em": "2026-12-25T20:29:55Z",
+  "fonte": "anac_vra",
+  "licenca": "Dados abertos do governo federal (Decreto 8.777/2016); o portal não publica licença por conjunto",
+  "periodo": "2022-10",
+  "publicado_em": "2026-11-28",
+  "sha256": "c846a6cf67723bb9987a210890823dca39a1dc76ea816f40655e736c93b3765b",
+  "tamanho_bytes": 10889884,
+  "url": "https://sistemas.anac.gov.br/dadosabertos/Voos%20e%20opera%C3%A7%C3%B5es%20a%C3%A9reas/Voo%20Regular%20Ativo%20%28VRA%29/2022/10%20-%20Outubro/VRA_202210.csv"
+}

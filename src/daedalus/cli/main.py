@@ -6,8 +6,8 @@ import argparse
 import sys
 from pathlib import Path
 
-from daedalus.data_quality import completude
-from daedalus.ingestion import bts, silver_bts
+from daedalus.data_quality import completude, viabilidade_anac
+from daedalus.ingestion import anac, bts, silver_bts
 from daedalus.propagation import dpe
 from daedalus.temporal_graph import auditoria, rotacoes
 
@@ -36,6 +36,10 @@ def _parser() -> argparse.ArgumentParser:
     b.add_argument("--calibracao", default=":".join(dpe.CALIBRACAO_PADRAO), help="meses de calibração, AAAA-MM:AAAA-MM")
     b.add_argument("--avaliacao", default=":".join(dpe.AVALIACAO_PADRAO), help="meses de avaliação, AAAA-MM:AAAA-MM")
     b.add_argument("--dados", type=Path, default=Path("data"), help="pasta raiz dos dados (padrão data/)")
+    v = sub.add_parser("viabilidade", help="mede se a matrícula pode ser recuperada voo a voo (ADR 0009)")
+    a = v.add_subparsers(dest="fonte", required=True).add_parser("anac", help="ANAC: VRA × Movimentação Aeroportuária")
+    _periodo(a, str(anac.PRIMEIRO_MES), str(anac.ULTIMO_MES))
+    a.add_argument("--descartar", action="store_true", help="apaga cada CSV depois de medir; o manifesto fica")
     return p
 
 
@@ -44,9 +48,9 @@ def _intervalo(texto: str) -> list[bts.Mes]:
     return bts.meses(bts.Mes.de_texto(inicio), bts.Mes.de_texto(fim or inicio))
 
 
-def _periodo(p: argparse.ArgumentParser) -> None:
-    p.add_argument("--inicio", default=INICIO_PADRAO, help=f"primeiro mês, AAAA-MM (padrão {INICIO_PADRAO})")
-    p.add_argument("--fim", default=FIM_PADRAO, help=f"último mês, AAAA-MM (padrão {FIM_PADRAO})")
+def _periodo(p: argparse.ArgumentParser, padrao_inicio: str = INICIO_PADRAO, padrao_fim: str = FIM_PADRAO) -> None:
+    p.add_argument("--inicio", default=padrao_inicio, help=f"primeiro mês, AAAA-MM (padrão {padrao_inicio})")
+    p.add_argument("--fim", default=padrao_fim, help=f"último mês, AAAA-MM (padrão {padrao_fim})")
     p.add_argument("--dados", type=Path, default=Path("data"), help="pasta raiz dos dados (padrão data/)")
 
 
@@ -84,6 +88,9 @@ def main(argv: list[str] | None = None) -> int:
             _rotacoes_bts(inicio, fim, args.dados)
         elif args.comando == "auditoria":
             print(f"relatório: {auditoria.gerar(bts.meses(inicio, fim), bts.Pastas(args.dados))}")
+        elif args.comando == "viabilidade":
+            decisao = viabilidade_anac.gerar(bts.meses(inicio, fim), args.dados, descartar=args.descartar)
+            print(f"decisão (ADR 0009): {decisao}")
     except (bts.ErroIngestao, ValueError, FileNotFoundError) as e:
         print(f"erro: {e}", file=sys.stderr)
         return 1
