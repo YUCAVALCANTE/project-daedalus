@@ -110,7 +110,7 @@ def test_configuracao_recusa_erros(tmp_path):
         ("[30, 60, 120, 180]", "[45]"),
         ('"todos"]', '"2025"]'),
         ('"2023-07"', '"2024-07"'),
-        ("eta = 0.1", ""),
+        ("eta = 0.2", ""),
     ):
         ruim = tmp_path / "ruim.toml"
         ruim.write_text(CONFIG.read_text(encoding="utf-8").replace(de, para), encoding="utf-8")
@@ -131,7 +131,7 @@ def test_ponta_a_ponta(tmp_path, monkeypatch):
     proibido.write_bytes(b"nao leia")
     monkeypatch.setattr(baselines_partida, "_commit", lambda: "a" * 40)
     config = tmp_path / "c.toml"
-    texto = CONFIG.read_text(encoding="utf-8").replace("[30, 60, 120, 180]", "[60]").replace("= 1000", "= 40")
+    texto = CONFIG.read_text(encoding="utf-8").replace("[30, 60, 120, 180]", "[60]").replace("= 300", "= 40")
     config.write_text(texto.replace("min_child_weight = 50", "min_child_weight = 5"), encoding="utf-8")
     md = baselines_partida.executar(config, pastas, avisar=lambda _: None)
     r = json.loads((md.parent / "metricas.json").read_text(encoding="utf-8"))

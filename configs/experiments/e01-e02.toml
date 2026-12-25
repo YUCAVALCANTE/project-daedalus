@@ -13,12 +13,13 @@ penalidade = 1.0
 
 [xgboost]
 max_depth = 8
-eta = 0.1
+eta = 0.2
 min_child_weight = 50
 subsample = 0.8
 colsample_bytree = 0.8
-rodadas_maximas = 1000
-paciencia = 30
+# Medido só no 2º semestre de 2023 (parte do treino): com eta 0,1, passar de 200 para 400 rodadas baixa o MAE em 0,03 min.
+rodadas_maximas = 300
+paciencia = 20
 # Meses do fim do treino usados só para decidir quando parar; depois o modelo é refeito com o treino inteiro.
 parada_inicio = "2023-07"
 
