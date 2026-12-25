@@ -1,5 +1,10 @@
 # Changelog
 
+## Fase do Brasil no roadmap (25/12/2026)
+
+- Nova fase **v0.5.1 Brazil Transfer**: viabilidade, dados e rotações, e transferência EUA–Brasil (RQ08). O VRA não traz
+  matrícula; ela vem da Movimentação Aeroportuária (RIMA). Preenchimento e cobertura ainda não foram medidos.
+
 ## v0.3 Temporal Network concluída (12/12/2026)
 
 - Primeira execução real das rotações e do DPE: 7.424.742 arestas aceitas de 8.068.121 pares (92,0%); DPE contra
