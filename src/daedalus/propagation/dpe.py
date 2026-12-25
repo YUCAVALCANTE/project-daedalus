@@ -23,6 +23,7 @@ import pyarrow.compute as pc
 import pyarrow.csv as pacsv
 import pyarrow.parquet as pq
 
+from daedalus.evaluation.particoes import PeriodoBloqueado, exigir_desbloqueado
 from daedalus.ingestion.bts import Mes, Pastas
 from daedalus.storage.arquivos import escrita_atomica, gravar_json
 from daedalus.temporal_graph.rotacoes import _contar, caminho_arestas
@@ -30,7 +31,6 @@ from daedalus.temporal_graph.rotacoes import _contar, caminho_arestas
 VERSAO = "0.1.0"
 QUANTIL_TMIN = 0.05
 MINIMO_OBSERVACOES = 50
-ANO_BLOQUEADO = 2025
 CALIBRACAO_PADRAO = ("2023-12", "2024-06")
 AVALIACAO_PADRAO = ("2024-07", "2024-12")
 COLUNAS = [
@@ -43,16 +43,6 @@ COLUNAS = [
     "predecessor_arrival_delay_min",
     "successor_late_aircraft_min",
 ]
-
-
-class PeriodoBloqueado(ValueError):
-    """Tentativa de usar meses do teste final."""
-
-
-def _conferir(meses: list[Mes], papel: str) -> None:
-    proibidos = [str(m) for m in meses if m.ano >= ANO_BLOQUEADO]
-    if proibidos:
-        raise PeriodoBloqueado(f"{papel} inclui meses do teste final bloqueado ({', '.join(proibidos)})")
 
 
 def _ler(meses: list[Mes], pastas: Pastas) -> pa.Table:
@@ -191,8 +181,8 @@ CABECALHO = (
 
 
 def gerar(calibracao: list[Mes], avaliacao: list[Mes], pastas: Pastas, quantil: float = QUANTIL_TMIN) -> Path:
-    _conferir(calibracao, "calibração")
-    _conferir(avaliacao, "avaliação")
+    exigir_desbloqueado(calibracao, "calibração")
+    exigir_desbloqueado(avaliacao, "avaliação")
     if set(map(str, calibracao)) & set(map(str, avaliacao)):
         raise ValueError("calibração e avaliação não podem compartilhar meses")
     pasta = pastas.raiz / "reports" / "bts" / "dpe"

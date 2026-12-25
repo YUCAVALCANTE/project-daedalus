@@ -1,1 +1,1 @@
-"""Divisão temporal, métricas, benchmarks e intervalos de confiança. Previsto para a v0.4."""
+"""Divisão temporal, métricas, benchmarks e intervalos de confiança. A divisão temporal está pronta (v0.4)."""
