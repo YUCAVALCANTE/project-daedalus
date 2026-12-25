@@ -192,7 +192,7 @@ def relatorio(linhas: list[dict], extras: dict, execucao: dict) -> str:
                 f"{_n(r['rmse_min'])} | {_n(r['vies_min'])} | {_n(r['pr_auc'], 3)} | {_ic(r['pr_auc_ic95'], 3)} |"
             )
         md += [
-            "", "Diferença pareada, nas mesmas semanas reamostradas (MAE negativo e PR-AUC positiva favorecem o segundo modelo):", "",
+            "", "Diferença pareada nas mesmas semanas (MAE negativo e PR-AUC positiva favorecem o segundo modelo):", "",
             "| Benchmark | Horizonte | Diferença de MAE | IC 95% | Diferença de PR-AUC | IC 95% |", "|---|---|---:|---|---:|---|",
         ]  # fmt: skip
         for e, _, _ in COMPARACOES:
@@ -205,10 +205,9 @@ def relatorio(linhas: list[dict], extras: dict, execucao: dict) -> str:
         md.append("")
     base = {r["horizonte_min"]: r for r in linhas}
     md += ["## Voos avaliados", "", "| Horizonte | Voos em 2024 | Com atraso ≥ 15 min |", "|---|---:|---:|"]
-    md += [
-        f"| {h} min | {r['voos_validacao']:,} | {_n(100 * r['taxa_atrasados'], 1)}% |".replace(",", ".", 2)
-        for h, r in base.items()
-    ]
+    for h, r in base.items():
+        voos = f"{r['voos_validacao']:,}".replace(",", ".")
+        md.append(f"| {h} min | {voos} | {_n(100 * r['taxa_atrasados'], 1)}% |")
     return "\n".join(md) + "\n"
 
 
