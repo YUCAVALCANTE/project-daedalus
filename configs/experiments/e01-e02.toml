@@ -1,0 +1,26 @@
+# E01 (mediana histórica × regressão) e E02 (regressão × XGBoost). Protocolo no ADR 0010; a divisão temporal não é configurável.
+semente = 42
+horizontes = [30, 60, 120, 180]
+# "sem_pandemia" é o treino principal; "todos" é a análise de sensibilidade.
+treinos = ["sem_pandemia", "todos"]
+
+[mediana]
+minimo_observacoes = 100
+
+[regressao]
+iteracoes = 25
+penalidade = 1.0
+
+[xgboost]
+max_depth = 8
+eta = 0.1
+min_child_weight = 50
+subsample = 0.8
+colsample_bytree = 0.8
+rodadas_maximas = 1000
+paciencia = 30
+# Meses do fim do treino usados só para decidir quando parar; depois o modelo é refeito com o treino inteiro.
+parada_inicio = "2023-07"
+
+[bootstrap]
+reamostras = 2000
