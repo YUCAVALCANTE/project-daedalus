@@ -106,19 +106,21 @@ pergunta para a v0.4. Relatórios completos ficam em `data/reports/bts/` na máq
 
 **Critério de aceite:** Cobertura de matrícula medida, rotações brasileiras auditáveis e resposta à RQ08, mesmo que negativa.
 
-**O que já se sabe (consulta de 25/12/2026, só documentação; nenhum arquivo da ANAC foi processado):**
+**O que já se sabe (observado em outubro/2024, medição exploratória de 25/12/2026, [detalhes](docs/data_dictionary/viabilidade-anac.md)):**
 
 - O **VRA** tem horários previstos e reais e cancelamentos, mas **não tem matrícula**. Sozinho, não permite reconstruir rotações.
 - A **Movimentação Aeroportuária** (dados do RIMA) tem um registro por pouso ou decolagem, com **matrícula**
-  (`NR_AERONAVE_MARCAS`), número do voo, horário previsto, calço e toque ([metadados](https://www.anac.gov.br/acesso-a-informacao/dados-abertos/areas-de-atuacao/operador-aeroportuario/dados-de-movimentacao-aeroportuaria/60-dados-de-movimentacao-aeroportuaria)). Cobre só os aeroportos
-  concedidos e os da Infraero com movimento relevante, então parte das etapas aparece em uma ponta só.
-- Falta medir quantas linhas vêm com matrícula preenchida. As etapas 2 e 3 dependem desse número.
+  (`NR_AERONAVE_MARCAS`), número do voo, horário previsto, calço e toque ([metadados](https://www.anac.gov.br/acesso-a-informacao/dados-abertos/areas-de-atuacao/operador-aeroportuario/dados-de-movimentacao-aeroportuaria/60-dados-de-movimentacao-aeroportuaria)). Cobre 60
+  aeroportos, então parte das etapas aparece em uma ponta só.
+- Juntando as duas bases, **99,5%** dos 67.937 voos domésticos realizados têm matrícula. Em voos seguidos da mesma aeronave, o
+  destino bate com a origem seguinte em 98,9% dos pares. Falta repetir em outros meses.
 
 **Etapa 1 · Viabilidade** (não depende da v0.4 nem da v0.5; pode ser antecipada)
 
 - [ ] Confirmar licença, período disponível e fuso dos horários de cada conjunto, e registrar no catálogo
-- [ ] Fixar em ADR, antes de medir, o limite mínimo de cobertura para seguir
-- [ ] Medir em um mês de 2024 a matrícula ausente e a junção Movimentação × VRA, por companhia e aeroporto; decidir entre seguir, restringir o recorte ou parar
+- [x] Medir em um mês de 2024 a matrícula ausente e a junção Movimentação × VRA
+- [ ] Fixar em ADR o limite mínimo de cobertura, por companhia e aeroporto, antes de medir os outros meses
+- [ ] Repetir a medição nos outros meses e decidir entre seguir, restringir o recorte ou parar
 
 **Etapa 2 · Dados e rotações**
 

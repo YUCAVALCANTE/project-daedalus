@@ -3,7 +3,8 @@
 ## Fase do Brasil no roadmap (25/12/2026)
 
 - Nova fase **v0.5.1 Brazil Transfer**: viabilidade, dados e rotações, e transferência EUA–Brasil (RQ08). O VRA não traz
-  matrícula; ela vem da Movimentação Aeroportuária (RIMA). Preenchimento e cobertura ainda não foram medidos.
+  matrícula; ela vem da Movimentação Aeroportuária (RIMA). Medição exploratória em out/2024:
+  99,5% dos voos domésticos realizados têm matrícula ([detalhes](docs/data_dictionary/viabilidade-anac.md)).
 
 ## v0.3 Temporal Network concluída (12/12/2026)
 
