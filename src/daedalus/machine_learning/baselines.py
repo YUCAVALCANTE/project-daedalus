@@ -16,7 +16,8 @@ import pyarrow.compute as pc
 from daedalus.machine_learning.features import ATRASO_LIMITE, CATEGORICAS, colunas_de_entrada
 
 ALVO = "atraso_partida_min"
-BLOCO = 250_000
+BLOCO = 50_000  # cabe no cache e mantém pequena a soma em precisão simples
+TOLERANCIA = 1e-3  # variação típica da previsão entre duas voltas, em minutos ou em log-chances
 
 
 def alvo(t: pa.Table) -> np.ndarray:
@@ -93,15 +94,18 @@ def _minimos_quadrados(x: np.ndarray, passo: Callable, iteracoes: int, penalidad
     for k in range(iteracoes):
         a, b = reg.copy(), np.zeros(x.shape[1])
         for i in range(0, len(x), BLOCO):
-            xb = x[i : i + BLOCO].astype(np.float64)
+            xb = x[i : i + BLOCO]
             w, z = passo(xb @ beta, slice(i, i + BLOCO), k)
-            xw = xb * w[:, None]
-            a += xw.T @ xb
-            b += xw.T @ z
+            # Precisão simples dentro do bloco, dupla na soma entre blocos.
+            raiz = np.sqrt(w)
+            xw = xb * raiz.astype(np.float32)[:, None]
+            a += xw.T @ xw
+            b += (raiz * z).astype(np.float32) @ xw
         novo = np.linalg.solve(a + np.eye(len(b)) * 1e-6, b)
-        if np.max(np.abs(novo - beta)) < 1e-4:
-            return novo
+        mudanca = novo - beta
         beta = novo
+        if np.sqrt(mudanca @ a @ mudanca / a[0, 0]) < TOLERANCIA:  # a[0, 0] é a soma dos pesos
+            break
     return beta
 
 
