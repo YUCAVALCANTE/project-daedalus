@@ -84,14 +84,27 @@ propagação que a companhia não reporta, e em AA e UA, que reportam mais atras
 explica (viés −11,2 e −6,8 min). São concordâncias com um proxy, não validação causal; entender essas diferenças é
 pergunta para a v0.4. Relatórios completos ficam em `data/reports/bts/` na máquina onde rodou.
 
-### v0.4 Predictive · fev – mar 2027
+### v0.4 Predictive · fev – mar 2027 · ✅ concluída em 25/12/2026
 
 **Critério de aceite:** Baselines e divisão temporal reproduzíveis.
 
 - [x] Divisão 2019–2023 / 2024 / 2025 bloqueado ([ADR 0010](docs/adr/0010-divisao-temporal-e-corte.md))
 - [x] Features point-in-time com as-of joins
-- [ ] Baselines E01–E02 (mediana, regressão, XGBoost)
+- [x] Baselines E01–E02 (mediana, regressão, XGBoost)
 - [x] Testes de vazamento temporal
+
+**Execução com dados reais (observado, 25/12/2026):** 73 meses do BTS, de dez/2018 a dez/2024. Das 39.355.715 linhas do bronze,
+39.354.087 etapas foram para a silver e 1.628 ficaram em quarentena (1.390 delas por aeroporto sem fuso conhecido, até out/2019).
+A conferência de vazamento passou em quatro meses reais, com cerca de 1,2 milhão de comparações.
+
+| Previsão 60 min antes, medida em 2024 | MAE (min) | PR-AUC ≥ 15 min |
+|---|---:|---:|
+| Mediana histórica | 18,65 | 0,321 |
+| Regressão linear | 17,85 | 0,501 |
+| XGBoost | 17,06 | 0,545 |
+
+O XGBoost vence nos quatro horizontes e é o baseline a bater na v0.5. Tabela completa, intervalos e limites em
+[`benchmarks/`](benchmarks/README.md). As diferenças de OO, NK, AA e UA no DPE (v0.3) continuam em aberto.
 
 ### v0.5 Graph Intelligence · mar – abr 2027
 

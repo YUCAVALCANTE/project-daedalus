@@ -14,7 +14,7 @@ Infraestrutura aberta para reconstruir, prever e simular a propagação de atras
 
 <p align="center"><a href="https://yucavalcante.com/project-daedalus/"><b>Página do projeto</b></a> · <a href="ROADMAP.md">Roadmap</a> · <a href="ARCHITECTURE.md">Arquitetura</a> · <a href="research/proposta/Project_Daedalus_v0.1.docx">Proposta técnica (v0.1)</a></p>
 
-> **Status: proposta de pesquisa (v0.1, 5/12/2026).** Este repositório guarda a concepção, a arquitetura e o plano. Ainda não há modelo treinado, benchmark executado nem resultado de desempenho; nada aqui deve ser lido como evidência empírica. O desenvolvimento começa em **janeiro de 2027**.
+> **Status: proposta de pesquisa (v0.1, 5/12/2026).** O pipeline de dados, as rotações e os primeiros baselines de previsão já rodaram com dados reais do BTS; os resultados estão no [roadmap](ROADMAP.md) e em [benchmarks](benchmarks/README.md), medidos em 2024. Grafos, simulação e resiliência ainda são plano, e o teste final (2025) segue bloqueado.
 
 ---
 
@@ -65,7 +65,7 @@ Desenvolvimento individual em tempo parcial, a partir de **janeiro de 2027**. As
 | jan 2027 | **v0.1 Foundation** | Fontes, revisão de literatura, contratos de dados e recorte aprovados |
 | jan – fev 2027 | **v0.2 Data Engine** ✅ | Pipeline idempotente (BTS 12 meses) e qualidade documentada |
 | fev – mar 2027 | **v0.3 Temporal Network** ✅ | Rotações reconstruídas e inconsistências auditáveis |
-| fev – mar 2027 | **v0.4 Predictive** | Baselines e divisão temporal reproduzíveis |
+| fev – mar 2027 | **v0.4 Predictive** ✅ | Baselines e divisão temporal reproduzíveis |
 | mar – abr 2027 | **v0.5 Graph Intelligence** | Comparação justa entre GNN e baselines fortes |
 | mar – mai 2027 | **v0.6 Simulation** | Invariantes do simulador e avaliação fora da calibração |
 | abr – jun 2027 | **v0.7 Resilience** | Métricas de resiliência sem dupla contagem |

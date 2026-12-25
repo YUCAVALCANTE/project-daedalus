@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.4 Predictive concluída: E01 e E02 (25/12/2026)
+
+- `daedalus experimento e01-e02`: mediana histórica, regressão linear e XGBoost para o atraso de partida, com intervalos por
+  reamostragem de semanas e registro no contrato `experiment_run`.
+- Resultado em 2024, 60 minutos antes da partida: MAE de 18,65, 17,85 e 17,06 min; PR-AUC de 0,321, 0,501 e 0,545.
+- Manifestos dos 73 meses do BTS (dez/2018 a dez/2024) versionados em `data/manifests/bts/`.
+
 ## Divisão temporal e features point-in-time (25/12/2026)
 
 - Divisão do protocolo em código (`daedalus.evaluation.particoes`): treino 2019–2023, validação 2024, 2025 recusado. A
