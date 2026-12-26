@@ -18,7 +18,7 @@
   "btn_roadmap": "Roadmap completo",
   "btn_proposta": "Proposta técnica (v0.1)",
   "aviso_titulo": "Status: pesquisa em andamento.",
-  "aviso_texto": "As fases v0.2 a v0.4 já rodaram sobre dados reais do BTS (resultados no roadmap); as redes em grafo, a simulação e a fase do Brasil vêm a seguir. Os números abaixo são estatísticas oficiais do BTS, não resultados do Daedalus.",
+  "aviso_texto": "As fases v0.2 a v0.5 já rodaram sobre dados reais do BTS (resultados no roadmap); a simulação e a fase do Brasil vêm a seguir. Os números abaixo são estatísticas oficiais do BTS, não resultados do Daedalus.",
   "problema_titulo": "Um voo atrasado raramente atrasa sozinho",
   "problema_sub": "A mesma aeronave faz a etapa seguinte. Se o tempo de solo não absorve o atraso, ele passa adiante e pode se acumular ao longo do dia. Prever um voo isolado é diferente de entender essa cascata. Nos EUA, jan–set de 2026:",
   "tile1_num": "5,30 mi",

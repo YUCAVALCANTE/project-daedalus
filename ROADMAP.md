@@ -106,14 +106,28 @@ A conferência de vazamento passou em quatro meses reais, com cerca de 1,2 milh�
 O XGBoost vence nos quatro horizontes e é o baseline a bater na v0.5. Tabela completa, intervalos e limites em
 [`benchmarks/`](benchmarks/README.md). As diferenças de OO, NK, AA e UA no DPE (v0.3) continuam em aberto.
 
-### v0.5 Graph Intelligence · mar – abr 2027
+### v0.5 Graph Intelligence · mar – abr 2027 · ✅ concluída em 26/12/2026
 
 **Critério de aceite:** Comparação justa entre GNN e baselines fortes.
 
-- [ ] Features de grafo para modelos tabulares
-- [ ] GCN, GraphSAGE, GAT e modelo temporal
-- [ ] Previsão por quantis (P10/P50/P90) e cobertura
-- [ ] Benchmarks E03–E05 e E08 com intervalo de confiança
+- [x] Features de grafo para modelos tabulares
+- [x] GCN, GraphSAGE, GAT e modelo temporal
+- [x] Previsão por quantis (P10/P50/P90) e cobertura
+- [x] Benchmarks E03–E05 e E08 com intervalo de confiança
+
+**Execução com dados reais (observado, 26/12/2026):** mesmos voos da v0.4, com protocolo fixado antes no
+[ADR 0011](docs/adr/0011-comparacao-gnn-baselines.md).
+
+| Previsão 60 min antes, medida em 2024 | MAE (min) | PR-AUC ≥ 15 min |
+|---|---:|---:|
+| XGBoost (v0.4), com mais rodadas | 17,04 | 0,548 |
+| XGBoost com vizinhos e rotação inferida | 15,56 | 0,641 |
+| Rede em grafo com atenção (GAT) | 15,36 | 0,645 |
+| *Teto: GAT com a rotação real, só conhecida na partida* | *13,01* | *0,753* |
+
+A GAT vence o XGBoost nos quatro horizontes, mas por pouco (0,19 a 0,27 min): a maior parte do ganho vem da informação do grafo,
+sobretudo do voo anterior da aeronave. O tempo de cada evento não ajudou (E05). O caminho com mais espaço é inferir melhor a rotação,
+que hoje acerta 56,9% dos voos. Detalhes e limites em [`benchmarks/`](benchmarks/README.md).
 
 ### v0.5.1 Brazil Transfer · abr – mai 2027
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.5 Graph Intelligence concluída: E03, E04, E05 e E08 (26/12/2026)
+
+- `daedalus malha bts`: grafo de voos com o estado de cada vizinho no instante da previsão e o voo anterior da aeronave, inferido
+  do histórico com 24 horas de antecedência. `--conferir` repete o teste de vazamento em dados reais.
+- `daedalus experimento e03-e08`: XGBoost com e sem grafo, MLP, LSTM, GCN, GraphSAGE, GAT e GAT temporal, com quantis e retomada.
+- Resultado em 2024, 60 minutos antes da partida: MAE de 17,04 min no XGBoost da v0.4, 15,56 no XGBoost com grafo e 15,36 na GAT.
+- ADR 0011 fixa o protocolo da comparação. As redes couberam na CPU; o Colab fica para redes maiores.
+
 ## Dados e rotações do Brasil (26/12/2026)
 
 - `daedalus ingest anac`, `silver anac`, `rotacoes anac` e `auditoria anac`: VRA e RIMA viram `flight_leg` em UTC, com

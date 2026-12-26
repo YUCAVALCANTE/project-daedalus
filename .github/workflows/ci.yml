@@ -29,7 +29,7 @@ jobs:
       - run: pytest -q
 
   gnn:
-    # Treino da GNN na CPU com dados sintéticos: garante que o notebook do Colab vai encontrar o código funcionando.
+    # Redes na CPU com dados artificiais: testa a v0.5 e garante que o notebook do Colab vai encontrar o código funcionando.
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -41,7 +41,7 @@ jobs:
           python-version: "3.12"
       - name: PyTorch CPU (índice oficial, versão fixa)
         run: pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
-      - run: pip install -r ferramentas/colab/requirements-ci.txt -e ".[dev]"
-      - run: pytest -q tests/test_treino_gnn.py
+      - run: pip install -r ferramentas/colab/requirements-ci.txt -e ".[dev,ml]"
+      - run: pytest -q tests/test_treino_gnn.py tests/test_redes.py tests/test_comparacao_grafo.py
       - name: Treino de ponta a ponta
         run: python -m daedalus.machine_learning.treino --config configs/models/gnn-graphsage.toml --saida artefatos/ci

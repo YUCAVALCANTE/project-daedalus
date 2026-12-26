@@ -88,6 +88,23 @@ daedalus features bts --inicio 2024-07 --fim 2024-07 --conferir   # refaz as con
 Regras do corte no [ADR 0010](../docs/adr/0010-divisao-temporal-e-corte.md). As janelas de 3 horas e de 21 dias usam todos os
 voos, mesmo quando a saída é uma amostra. Meses de 2025 são recusados.
 
+## Grafo de voos (v0.5)
+
+```bash
+daedalus malha bts                                   # dez/2018 a dez/2024; precisa da silver
+daedalus malha bts --inicio 2023-10 --fim 2023-11 --conferir   # refaz as contas com o futuro adulterado
+daedalus experimento e03-e08                         # retoma de onde parou se for interrompido
+```
+
+| Caminho | Conteúdo |
+|---|---|
+| `data/gold/malha/fonte=bts/*.npy` | Todas as etapas em vetores de inteiros: horários, aeroportos, companhia, número e voo anterior observado |
+| `data/gold/malha/fonte=bts/resumo.json` | Etapas por mês e acerto da rotação inferida |
+| `data/reports/experimentos/e03-e08-*/` | Previsões, métricas, relatório e proveniência |
+
+A malha leva poucos minutos e cerca de 5 GB de memória. O experimento usa até 30 GB de disco temporário em `data/tmp/`, apagados ao
+fim de cada horizonte. Regras no [ADR 0011](../docs/adr/0011-comparacao-gnn-baselines.md).
+
 ## Viabilidade da ANAC (v0.5.1)
 
 ```bash

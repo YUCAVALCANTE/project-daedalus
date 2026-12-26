@@ -18,7 +18,7 @@
   "btn_roadmap": "Full roadmap",
   "btn_proposta": "Technical proposal (v0.1, PT)",
   "aviso_titulo": "Status: research in progress.",
-  "aviso_texto": "Phases v0.2 to v0.4 have already run on real BTS data (results in the roadmap); graph networks, simulation and the Brazil phase come next. The figures below are official BTS statistics, not Daedalus results.",
+  "aviso_texto": "Phases v0.2 to v0.5 have already run on real BTS data (results in the roadmap); simulation and the Brazil phase come next. The figures below are official BTS statistics, not Daedalus results.",
   "problema_titulo": "A delayed flight is rarely delayed alone",
   "problema_sub": "The same aircraft flies the next leg. If the turnaround time does not absorb the delay, it is passed on and can build up throughout the day. Forecasting a single flight is not the same as understanding that cascade. In the US, Jan–Sep 2026:",
   "tile1_num": "5.30 M",

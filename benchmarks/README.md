@@ -34,3 +34,44 @@ e mês e a proveniência da execução. Para refazer, com os dados de [`data/REA
 pip install -e ".[ml]"
 daedalus experimento e01-e02
 ```
+
+## E03, E04, E05 e E08: redes em grafo, tempo e rotação (v0.5)
+
+Resultado **observado** em 2024, nos mesmos voos de E01 e E02. Protocolo escrito antes no
+[ADR 0011](../docs/adr/0011-comparacao-gnn-baselines.md); o teste final (2025) não foi lido. MAE em minutos e PR-AUC do evento
+"atraso ≥ 15 min":
+
+| Horizonte | XGBoost (v0.4) | XGBoost com grafo | GAT |
+|---|---|---|---|
+| 30 min | 16,73 · 0,576 | 15,03 · 0,676 | **14,84 · 0,680** |
+| 60 min | 17,04 · 0,548 | 15,56 · 0,641 | **15,36 · 0,645** |
+| 120 min | 17,54 · 0,505 | 16,37 · 0,598 | **16,11 · 0,605** |
+| 180 min | 17,92 · 0,470 | 17,19 · 0,537 | **16,92 · 0,544** |
+
+- **E04, grafo:** com a mesma informação, a rede com atenção (GAT) erra menos que o XGBoost nos quatro horizontes, por 0,19 a
+  0,27 min, e nenhum intervalo de 95% inclui zero. É uma vantagem pequena: a 60 minutos, quase 90% do ganho sobre a v0.4 aparece
+  também no XGBoost quando ele recebe os vizinhos em colunas. A 60 minutos, a GAT empata ou
+  ganha em todas as 15 companhias e nos 12 meses. GCN e GraphSAGE ganham no MAE por 0,05 e 0,10 min e perdem na PR-AUC.
+- **E08, rotação:** saber qual voo a aeronave fez antes é o que mais ajuda. A 60 minutos, a rotação inferida baixa o MAE do
+  XGBoost em 1,13 min e o da GAT em 0,50. É evidência a favor da hipótese H1.
+- **Teto da rotação:** com a ligação real, que só se confirma na partida, o MAE cairia para cerca de 13 min e a PR-AUC subiria
+  para 0,75. A rotação inferida acerta 56,9% dos voos em 2024; quem conhecer a escala de aeronaves tem até 2,4 min a ganhar.
+- **E05, tempo:** informar à rede quando cada evento ocorreu não ajudou (MAE 0,02 min pior, com mais 7% de memória).
+- **E03, sequência:** a LSTM supera o XGBoost da v0.4 em 0,17 a 0,25 min de MAE, sem ganho relevante na PR-AUC. A rede sem
+  vizinhos (MLP) chega quase ao mesmo resultado, então a vantagem vem da rede, não da sequência de partidas.
+- **Quantis:** o intervalo P10–P90, nominal de 80%, cobre de 76,8% a 77,8% dos voos. Todos os modelos são um pouco
+  confiantes demais e precisariam de recalibração antes de qualquer uso.
+
+**Limites.** As redes são pequenas (64 unidades, 4 épocas) e o ajuste testou poucas combinações; o resultado não diz o que redes
+maiores fariam. Só o horizonte de 60 minutos tem três sementes. A rotação observada pode embutir trocas de aeronave feitas por
+causa do próprio atraso, por isso é teto e não desempenho. Continuam valendo os limites de E01 e E02: amostra de 20% no treino,
+latência suposta de 5 minutos e intervalos que cobrem a variação entre semanas de 2024, não entre anos. São voos domésticos dos EUA.
+
+Arquivos em [`resultados/e03-e08/`](resultados/e03-e08/). Para refazer, com os dados de [`data/README.md`](../data/README.md)
+(cerca de 11 horas em 4 núcleos, sem GPU):
+
+```bash
+pip install -e ".[ml,gnn]"
+daedalus malha bts
+daedalus experimento e03-e08
+```

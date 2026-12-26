@@ -14,7 +14,7 @@ Infraestrutura aberta para reconstruir, prever e simular a propagação de atras
 
 <p align="center"><a href="https://yucavalcante.com/project-daedalus/"><b>Página do projeto</b></a> · <a href="ROADMAP.md">Roadmap</a> · <a href="ARCHITECTURE.md">Arquitetura</a> · <a href="research/proposta/Project_Daedalus_v0.1.docx">Proposta técnica (v0.1)</a></p>
 
-> **Status: proposta de pesquisa (v0.1, 5/12/2026).** O pipeline de dados, as rotações e os primeiros baselines de previsão já rodaram com dados reais do BTS; os resultados estão no [roadmap](ROADMAP.md) e em [benchmarks](benchmarks/README.md), medidos em 2024. Grafos, simulação e resiliência ainda são plano, e o teste final (2025) segue bloqueado.
+> **Status: proposta de pesquisa (v0.1, 5/12/2026).** O pipeline de dados, as rotações e os primeiros baselines de previsão já rodaram com dados reais do BTS; os resultados estão no [roadmap](ROADMAP.md) e em [benchmarks](benchmarks/README.md), medidos em 2024. As redes em grafo já foram comparadas com o XGBoost (v0.5). Simulação e resiliência ainda são plano, e o teste final (2025) segue bloqueado.
 
 ---
 
@@ -66,7 +66,7 @@ Desenvolvimento individual em tempo parcial, a partir de **janeiro de 2027**. As
 | jan – fev 2027 | **v0.2 Data Engine** ✅ | Pipeline idempotente (BTS 12 meses) e qualidade documentada |
 | fev – mar 2027 | **v0.3 Temporal Network** ✅ | Rotações reconstruídas e inconsistências auditáveis |
 | fev – mar 2027 | **v0.4 Predictive** ✅ | Baselines e divisão temporal reproduzíveis |
-| mar – abr 2027 | **v0.5 Graph Intelligence** | Comparação justa entre GNN e baselines fortes |
+| mar – abr 2027 | **v0.5 Graph Intelligence** ✅ | Comparação justa entre GNN e baselines fortes |
 | abr – mai 2027 | **v0.5.1 Brazil Transfer** | Cobertura de matrícula medida, rotações brasileiras auditáveis e RQ08 respondida |
 | mar – mai 2027 | **v0.6 Simulation** | Invariantes do simulador e avaliação fora da calibração |
 | abr – jun 2027 | **v0.7 Resilience** | Métricas de resiliência sem dupla contagem |
@@ -85,10 +85,10 @@ Uma biblioteca de ingestão, normalização, reconstrução de rotações e cál
 
 [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YUCAVALCANTE/project-daedalus/blob/main/notebooks/colab/treino_gnn.ipynb)
 
-As GNN da v0.5 treinam na GPU gratuita do Google Colab, pelo botão acima ou do terminal com a CLI oficial do Colab
-(`python ferramentas/colab/disparar_treino.py`). Sem segredo no repositório, sempre num commit exato e com manifesto SHA-256
-dos artefatos. Até a v0.3, o treino usa um grafo sintético que só valida o caminho. Veja [notebooks/](notebooks/README.md) e o
-[ADR 0007](docs/adr/0007-treino-gnn-na-gpu-do-colab.md).
+As redes da v0.5 couberam na CPU: `daedalus experimento e03-e08` roda inteiro num computador de 4 núcleos e 16 GB, e usa a GPU se
+houver uma. O caminho pela GPU gratuita do Google Colab, pelo botão acima ou do terminal
+(`python ferramentas/colab/disparar_treino.py`), continua pronto para redes maiores, ainda com um grafo sintético que só valida o
+caminho. Veja [notebooks/](notebooks/README.md) e o [ADR 0007](docs/adr/0007-treino-gnn-na-gpu-do-colab.md).
 
 ## Dados
 
