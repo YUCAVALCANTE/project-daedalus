@@ -70,10 +70,10 @@
         <path class="l5" d="M-40 430 C 240 360, 480 250, 760 250 S 1060 230, 1260 40" stroke-width="14" opacity=".8" filter="url(#d14)"/>
       </g>
       <path d="M1030 150 C 900 210, 820 300, 760 420 S 600 640, 420 700" fill="none" stroke="url(#rastro)" stroke-width="5" filter="url(#d2)" opacity=".95"/>
-      <g transform="translate(1040 142) rotate(-58) scale(.5)"><g class="aviao" fill="#fff"><path d="M0 -82 C4 -82 6 -74 6 -66 L6 -46 L58 -24 L58 -16 L6 -26 L5 -4 L22 6 L22 12 L2 8 L0 14 L-2 8 L-22 12 L-22 6 L-5 -4 L-6 -26 L-58 -16 L-58 -24 L-6 -46 L-6 -66 C-6 -74 -4 -82 0 -82 Z"/></g></g>
+      <g transform="translate(1036 147) rotate(65) scale(.5)"><g class="aviao" fill="#fff"><path d="M0 -82 C4 -82 6 -74 6 -66 L6 -46 L58 -24 L58 -16 L6 -26 L5 -4 L22 6 L22 12 L2 8 L0 14 L-2 8 L-22 12 L-22 6 L-5 -4 L-6 -26 L-58 -16 L-58 -24 L-6 -46 L-6 -66 C-6 -74 -4 -82 0 -82 Z"/></g></g>
       <rect width="1200" height="640" filter="url(#grao)"/>
     </svg>
-    <svg class="ceu-aviao-celular" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M96 24 C 78 38, 64 54, 52 76" fill="none" stroke="url(#rastro)" stroke-width="2.5"/><g transform="translate(100 20) rotate(-58) scale(.26)" fill="#fff"><path d="M0 -82 C4 -82 6 -74 6 -66 L6 -46 L58 -24 L58 -16 L6 -26 L5 -4 L22 6 L22 12 L2 8 L0 14 L-2 8 L-22 12 L-22 6 L-5 -4 L-6 -26 L-58 -16 L-58 -24 L-6 -46 L-6 -66 C-6 -74 -4 -82 0 -82 Z"/></g></svg>
+    <svg class="ceu-aviao-celular" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M96 24 C 78 38, 64 54, 52 76" fill="none" stroke="url(#rastro)" stroke-width="2.5"/><g transform="translate(99 22) rotate(52) scale(.26)" fill="#fff"><path d="M0 -82 C4 -82 6 -74 6 -66 L6 -46 L58 -24 L58 -16 L6 -26 L5 -4 L22 6 L22 12 L2 8 L0 14 L-2 8 L-22 12 L-22 6 L-5 -4 L-6 -26 L-58 -16 L-58 -24 L-6 -46 L-6 -66 C-6 -74 -4 -82 0 -82 Z"/></g></svg>
     <div class="ceu-texto">
       <p class="sobrenome">Project Daedalus · Open Aviation Network Intelligence &amp; Simulation Engine</p>
       <h1>{{hero_titulo}}</h1>
@@ -177,10 +177,11 @@
     <div class="gantt" role="table" aria-label="{{roadmap_rotulo}}">
       <div class="g-meses" aria-hidden="true"><span></span><div><span>{{m_jan}}</span><span>{{m_fev}}</span><span>{{m_mar}}</span><span>{{m_abr}}</span><span>{{m_mai}}</span><span>{{m_jun}}</span></div></div>
       <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.1 Foundation</b><span>{{r01}}</span></div><div class="g-trilho" role="cell"><div class="g-barra c1 g1-3">{{m_jan}}</div></div></div>
-      <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.2 Data Engine</b><span>{{r02}}</span></div><div class="g-trilho" role="cell"><div class="g-barra c2 g1-4">{{m_jan}}–{{m_fev}}</div></div></div>
-      <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.3 Temporal Network</b><span>{{r03}}</span></div><div class="g-trilho" role="cell"><div class="g-barra c3 g3-6">{{m_fev}}–{{m_mar}}</div></div></div>
-      <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.4 Predictive</b><span>{{r04}}</span></div><div class="g-trilho" role="cell"><div class="g-barra c1 g4-7">{{m_fev}}–{{m_mar}}</div></div></div>
+      <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.2 Data Engine <span class="g-ok">{{concluida}}</span></b><span>{{r02}}</span></div><div class="g-trilho" role="cell"><div class="g-barra c2 g1-4">{{m_jan}}–{{m_fev}}</div></div></div>
+      <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.3 Temporal Network <span class="g-ok">{{concluida}}</span></b><span>{{r03}}</span></div><div class="g-trilho" role="cell"><div class="g-barra c3 g3-6">{{m_fev}}–{{m_mar}}</div></div></div>
+      <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.4 Predictive <span class="g-ok">{{concluida}}</span></b><span>{{r04}}</span></div><div class="g-trilho" role="cell"><div class="g-barra c1 g4-7">{{m_fev}}–{{m_mar}}</div></div></div>
       <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.5 Graph Intelligence</b><span>{{r05}}</span></div><div class="g-trilho" role="cell"><div class="g-barra c2 g5-9">{{m_mar}}–{{m_abr}}</div></div></div>
+      <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.5.1 Brazil Transfer</b><span>{{r051}}</span></div><div class="g-trilho" role="cell"><div class="g-barra c1 g7-11">{{m_abr}}–{{m_mai}}</div></div></div>
       <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.6 Simulation</b><span>{{r06}}</span></div><div class="g-trilho" role="cell"><div class="g-barra c3 g6-10">{{m_mar}}–{{m_mai}}</div></div></div>
       <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.7 Resilience</b><span>{{r07}}</span></div><div class="g-trilho" role="cell"><div class="g-barra c1 g8-12">{{m_abr}}–{{m_jun}}</div></div></div>
       <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.8–0.9 Platform</b><span>{{r08}}</span></div><div class="g-trilho" role="cell"><div class="g-barra c2 g9-12">{{m_mai}}–{{m_jun}}</div></div></div>

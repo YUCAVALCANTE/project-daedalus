@@ -1,6 +1,6 @@
 # Changelog
 
-## Página do projeto com visual orgânico (18/12/2026)
+## Página do projeto com visual orgânico (26/12/2026)
 
 - Nova cara para a página nos três idiomas: fundo claro, títulos grandes, um céu de alvorada em gradiente sedoso com o
   avião e o rastro, faixas de vento que derivam devagar (paradas com "reduzir movimento") e modo escuro de entardecer.
@@ -8,6 +8,36 @@
   ganharam destaque para a primeira entrega; fontes de dados aparecem logo abaixo do topo.
 - Continua sem script e sem estilo inline (a CSP não mudou). Entram Inter Tight 500 e JetBrains Mono 400, servidas pelo
   próprio site, ambas sob a SIL Open Font License.
+- O roadmap da página ganha a fase v0.5.1 Brazil Transfer e marca v0.2, v0.3 e v0.4 como concluídas; o aviso de status
+  passa a dizer que a pesquisa está em andamento.
+
+## v0.4 Predictive concluída: E01 e E02 (25/12/2026)
+
+- `daedalus experimento e01-e02`: mediana histórica, regressão linear e XGBoost para o atraso de partida, com intervalos por
+  reamostragem de semanas e registro no contrato `experiment_run`.
+- Resultado em 2024, 60 minutos antes da partida: MAE de 18,65, 17,85 e 17,06 min; PR-AUC de 0,321, 0,501 e 0,545.
+- Manifestos dos 73 meses do BTS (dez/2018 a dez/2024) versionados em `data/manifests/bts/`.
+
+## Divisão temporal e features point-in-time (25/12/2026)
+
+- Divisão do protocolo em código (`daedalus.evaluation.particoes`): treino 2019–2023, validação 2024, 2025 recusado. A
+  pandemia (mar/2020 a dez/2021) é um regime à parte (ADR 0010).
+- `daedalus features bts`: features conhecidas 30, 60, 120 e 180 minutos antes da partida, com as-of joins por horário de
+  disponibilidade. Causas de atraso, matrícula e rotação do voo previsto não entram.
+- Testes de vazamento: o futuro é trocado por ruído e nenhuma feature pode mudar. A mesma conferência roda nos dados reais com
+  `--conferir`.
+
+## Viabilidade dos dados da ANAC (25/12/2026)
+
+- `daedalus viabilidade anac`: baixa VRA e Movimentação Aeroportuária com manifesto, junta voo a voo e aplica os limites do
+  ADR 0009. Resultado: seguir com o recorte de abr/2022 a dez/2024, em que 98,4% dos voos domésticos têm matrícula.
+- Correção no download, que vale também para o BTS: uma conexão cortada no meio agora é recusada, em vez de virar arquivo e
+  manifesto incompletos.
+
+## Fase do Brasil no roadmap (25/12/2026)
+
+- Nova fase **v0.5.1 Brazil Transfer**: viabilidade, dados e rotações, e transferência EUA–Brasil (RQ08). O VRA não traz
+  matrícula; ela vem da Movimentação Aeroportuária (RIMA).
 
 ## v0.3 Temporal Network concluída (12/12/2026)
 

@@ -6,8 +6,10 @@ import argparse
 import sys
 from pathlib import Path
 
-from daedalus.data_quality import completude
-from daedalus.ingestion import bts, silver_bts
+from daedalus.data_quality import completude, viabilidade_anac
+from daedalus.evaluation import baselines_partida, particoes
+from daedalus.ingestion import anac, bts, silver_bts
+from daedalus.machine_learning import features
 from daedalus.propagation import dpe
 from daedalus.temporal_graph import auditoria, rotacoes
 
@@ -36,6 +38,23 @@ def _parser() -> argparse.ArgumentParser:
     b.add_argument("--calibracao", default=":".join(dpe.CALIBRACAO_PADRAO), help="meses de calibração, AAAA-MM:AAAA-MM")
     b.add_argument("--avaliacao", default=":".join(dpe.AVALIACAO_PADRAO), help="meses de avaliação, AAAA-MM:AAAA-MM")
     b.add_argument("--dados", type=Path, default=Path("data"), help="pasta raiz dos dados (padrão data/)")
+    f = sub.add_parser("features", help="features point-in-time para prever o atraso de partida (ADR 0010)")
+    b = f.add_subparsers(dest="fonte", required=True).add_parser("bts", help="BTS: silver → gold, um arquivo por horizonte e mês")
+    b.add_argument("--inicio", default=str(particoes.TREINO[0]), help="primeiro mês, AAAA-MM")
+    b.add_argument("--fim", default=str(particoes.VALIDACAO[1]), help="último mês, AAAA-MM")
+    b.add_argument(
+        "--fracao-treino", type=float, default=0.2, help="amostra dos voos de treino (padrão 0,2); validação é completa"
+    )
+    b.add_argument("--conferir", action="store_true", help="só refaz as contas com o futuro adulterado; não grava nada")
+    b.add_argument("--dados", type=Path, default=Path("data"), help="pasta raiz dos dados (padrão data/)")
+    e = sub.add_parser("experimento", help="treina e avalia um benchmark; a validação é 2024 e 2025 fica bloqueado")
+    b = e.add_subparsers(dest="benchmark", required=True).add_parser("e01-e02", help="mediana × regressão × XGBoost")
+    b.add_argument("--config", type=Path, default=baselines_partida.CONFIG_PADRAO, help="arquivo TOML do experimento")
+    b.add_argument("--dados", type=Path, default=Path("data"), help="pasta raiz dos dados (padrão data/)")
+    v = sub.add_parser("viabilidade", help="mede se a matrícula pode ser recuperada voo a voo (ADR 0009)")
+    a = v.add_subparsers(dest="fonte", required=True).add_parser("anac", help="ANAC: VRA × Movimentação Aeroportuária")
+    _periodo(a, str(anac.PRIMEIRO_MES), str(anac.ULTIMO_MES))
+    a.add_argument("--descartar", action="store_true", help="apaga cada CSV depois de medir; o manifesto fica")
     return p
 
 
@@ -44,9 +63,9 @@ def _intervalo(texto: str) -> list[bts.Mes]:
     return bts.meses(bts.Mes.de_texto(inicio), bts.Mes.de_texto(fim or inicio))
 
 
-def _periodo(p: argparse.ArgumentParser) -> None:
-    p.add_argument("--inicio", default=INICIO_PADRAO, help=f"primeiro mês, AAAA-MM (padrão {INICIO_PADRAO})")
-    p.add_argument("--fim", default=FIM_PADRAO, help=f"último mês, AAAA-MM (padrão {FIM_PADRAO})")
+def _periodo(p: argparse.ArgumentParser, padrao_inicio: str = INICIO_PADRAO, padrao_fim: str = FIM_PADRAO) -> None:
+    p.add_argument("--inicio", default=padrao_inicio, help=f"primeiro mês, AAAA-MM (padrão {padrao_inicio})")
+    p.add_argument("--fim", default=padrao_fim, help=f"último mês, AAAA-MM (padrão {padrao_fim})")
     p.add_argument("--dados", type=Path, default=Path("data"), help="pasta raiz dos dados (padrão data/)")
 
 
@@ -69,11 +88,26 @@ def _rotacoes_bts(inicio: bts.Mes, fim: bts.Mes, raiz: Path) -> None:
     print(f"resumo: {rotacoes.caminho_resumo(pastas)}")
 
 
+def _features_bts(lista: list[bts.Mes], raiz: Path, fracao: float, conferir: bool) -> None:
+    pastas = bts.Pastas(raiz)
+    particoes.exigir_desbloqueado(lista, "features")
+    for m in lista:
+        if conferir:
+            print(f"{m}: sem vazamento em {features.conferir_mes(m, pastas)} linhas comparadas")
+            continue
+        situacao, r = features.gerar_mes(m, pastas, fracao)
+        gravadas = ", ".join(f"{h} min {c['gravadas']}" for h, c in r["por_horizonte"].items())
+        print(f"{m} ({r['particao']}): features {situacao}; {r['etapas']} etapas; gravadas: {gravadas}")
+
+
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     try:
         if args.comando == "dpe":
             print(f"relatório: {dpe.gerar(_intervalo(args.calibracao), _intervalo(args.avaliacao), bts.Pastas(args.dados))}")
+            return 0
+        if args.comando == "experimento":
+            print(f"relatório: {baselines_partida.executar(args.config, bts.Pastas(args.dados))}")
             return 0
         inicio, fim = bts.Mes.de_texto(args.inicio), bts.Mes.de_texto(args.fim)
         if args.comando == "ingest":
@@ -82,8 +116,13 @@ def main(argv: list[str] | None = None) -> int:
             _silver_bts(inicio, fim, args.dados)
         elif args.comando == "rotacoes":
             _rotacoes_bts(inicio, fim, args.dados)
+        elif args.comando == "features":
+            _features_bts(bts.meses(inicio, fim), args.dados, args.fracao_treino, args.conferir)
         elif args.comando == "auditoria":
             print(f"relatório: {auditoria.gerar(bts.meses(inicio, fim), bts.Pastas(args.dados))}")
+        elif args.comando == "viabilidade":
+            decisao = viabilidade_anac.gerar(bts.meses(inicio, fim), args.dados, descartar=args.descartar)
+            print(f"decisão (ADR 0009): {decisao}")
     except (bts.ErroIngestao, ValueError, FileNotFoundError) as e:
         print(f"erro: {e}", file=sys.stderr)
         return 1

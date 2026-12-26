@@ -70,3 +70,35 @@ daedalus dpe bts --calibracao 2024-01:2024-03 --avaliacao 2024-04:2024-06
 | `data/reports/bts/dpe/tmin.csv` e `parametros_e_resultado.json` | `T_min` calibrado por grupo e parâmetros da execução |
 
 Meses de 2025 são recusados pelo `dpe` (teste final bloqueado).
+
+## Features point-in-time (v0.4)
+
+```bash
+daedalus ingest bts --inicio 2018-12 --fim 2024-12   # dez/2018 só alimenta as janelas de jan/2019
+daedalus silver bts --inicio 2018-12 --fim 2024-12
+daedalus features bts                                # 2019-01 a 2024-12: amostra de 20% no treino, 2024 completo
+daedalus features bts --inicio 2024-07 --fim 2024-07 --conferir   # refaz as contas com o futuro adulterado
+```
+
+| Caminho | Conteúdo |
+|---|---|
+| `data/gold/features_partida/fonte=bts/horizonte=HHH/ano=AAAA/mes=MM/parte.parquet` | Uma linha por voo com alvo, no corte `partida programada − HHH` |
+| `data/reports/bts/features/AAAA-MM.json` | Contagens: etapas, sem partida real, já partidos no corte, elegíveis e gravadas |
+
+Regras do corte no [ADR 0010](../docs/adr/0010-divisao-temporal-e-corte.md). As janelas de 3 horas e de 21 dias usam todos os
+voos, mesmo quando a saída é uma amostra. Meses de 2025 são recusados.
+
+## Viabilidade da ANAC (v0.5.1)
+
+```bash
+daedalus viabilidade anac                 # 2019-03 a 2024-12: baixa, mede e aplica o ADR 0009
+daedalus viabilidade anac --descartar     # apaga cada CSV depois de medir
+```
+
+| Caminho | Conteúdo | No Git? |
+|---|---|---|
+| `data/bronze/anac/{vra,movimentacao}/AAAA-MM.csv` | CSV original da ANAC, byte a byte | Não |
+| `data/manifests/anac/{vra,movimentacao}/AAAA-MM.json` | URL, datas, SHA-256, tamanho e condições de uso | **Sim** |
+| `data/reports/anac/viabilidade/*.csv` | Cobertura por mês, e por companhia e origem em 2024 | Não |
+
+Meses de 2025 são recusados. Resultado em [viabilidade-anac.md](../docs/data_dictionary/viabilidade-anac.md).

@@ -45,7 +45,7 @@
     </nav>
   </div>
 
-  <p class="selos"><a class="selo" href="https://yucavalcante.com/">← yucavalcante.com</a><a class="selo" href="https://github.com/YUCAVALCANTE/project-daedalus/blob/main/ROADMAP.md">Open source · in planning · Starts Jan 2027 · v1.0 expected Jun 2027 ↗</a></p>
+  <p class="selos"><a class="selo" href="https://yucavalcante.com/">← yucavalcante.com</a><a class="selo" href="https://github.com/YUCAVALCANTE/project-daedalus/blob/main/ROADMAP.md">Open source · in development · Starts Jan 2027 · v1.0 expected Jun 2027 ↗</a></p>
 
   <header class="ceu">
     <svg class="ceu-fundo" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
@@ -70,10 +70,10 @@
         <path class="l5" d="M-40 430 C 240 360, 480 250, 760 250 S 1060 230, 1260 40" stroke-width="14" opacity=".8" filter="url(#d14)"/>
       </g>
       <path d="M1030 150 C 900 210, 820 300, 760 420 S 600 640, 420 700" fill="none" stroke="url(#rastro)" stroke-width="5" filter="url(#d2)" opacity=".95"/>
-      <g transform="translate(1040 142) rotate(-58) scale(.5)"><g class="aviao" fill="#fff"><path d="M0 -82 C4 -82 6 -74 6 -66 L6 -46 L58 -24 L58 -16 L6 -26 L5 -4 L22 6 L22 12 L2 8 L0 14 L-2 8 L-22 12 L-22 6 L-5 -4 L-6 -26 L-58 -16 L-58 -24 L-6 -46 L-6 -66 C-6 -74 -4 -82 0 -82 Z"/></g></g>
+      <g transform="translate(1036 147) rotate(65) scale(.5)"><g class="aviao" fill="#fff"><path d="M0 -82 C4 -82 6 -74 6 -66 L6 -46 L58 -24 L58 -16 L6 -26 L5 -4 L22 6 L22 12 L2 8 L0 14 L-2 8 L-22 12 L-22 6 L-5 -4 L-6 -26 L-58 -16 L-58 -24 L-6 -46 L-6 -66 C-6 -74 -4 -82 0 -82 Z"/></g></g>
       <rect width="1200" height="640" filter="url(#grao)"/>
     </svg>
-    <svg class="ceu-aviao-celular" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M96 24 C 78 38, 64 54, 52 76" fill="none" stroke="url(#rastro)" stroke-width="2.5"/><g transform="translate(100 20) rotate(-58) scale(.26)" fill="#fff"><path d="M0 -82 C4 -82 6 -74 6 -66 L6 -46 L58 -24 L58 -16 L6 -26 L5 -4 L22 6 L22 12 L2 8 L0 14 L-2 8 L-22 12 L-22 6 L-5 -4 L-6 -26 L-58 -16 L-58 -24 L-6 -46 L-6 -66 C-6 -74 -4 -82 0 -82 Z"/></g></svg>
+    <svg class="ceu-aviao-celular" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M96 24 C 78 38, 64 54, 52 76" fill="none" stroke="url(#rastro)" stroke-width="2.5"/><g transform="translate(99 22) rotate(52) scale(.26)" fill="#fff"><path d="M0 -82 C4 -82 6 -74 6 -66 L6 -46 L58 -24 L58 -16 L6 -26 L5 -4 L22 6 L22 12 L2 8 L0 14 L-2 8 L-22 12 L-22 6 L-5 -4 L-6 -26 L-58 -16 L-58 -24 L-6 -46 L-6 -66 C-6 -74 -4 -82 0 -82 Z"/></g></svg>
     <div class="ceu-texto">
       <p class="sobrenome">Project Daedalus · Open Aviation Network Intelligence &amp; Simulation Engine</p>
       <h1>Delays travel by plane. Let’s measure how far they go.</h1>
@@ -99,7 +99,7 @@
 </div>
 
 <main id="conteudo" class="wrap">
-  <p class="aviso"><b>Status: research proposal.</b> This page describes what will be built and when. There is no trained model, benchmark or performance result yet; the figures below are official BTS statistics, not Daedalus results.</p>
+  <p class="aviso"><b>Status: research in progress.</b> Phases v0.2 to v0.4 have already run on real BTS data (results in the roadmap); graph networks, simulation and the Brazil phase come next. The figures below are official BTS statistics, not Daedalus results.</p>
 
   <section id="problema" aria-labelledby="t-problema">
     <p class="kicker">The problem</p>
@@ -161,7 +161,7 @@
     <h2 id="t-motores">Five engines, one platform</h2>
     <div class="grid">
       <div class="card motor"><p class="sigla">TAGE</p><h3>Temporal Aviation Graph Engine</h3><p>Rebuilds the graph of flights, aircraft, airports and weather over time. Every link records when it became valid and when the information became available.</p></div>
-      <div class="card motor primeiro"><p class="bandeira">First delivery · Jan 2027</p><p class="sigla">DPE</p><h3>Delay Propagation Engine</h3><p>The minimal transmission rule: ground buffer <code>B = S<sub>dep</sub>(j) − S<sub>arr</sub>(i) − T<sub>min</sub></code> and residual delay <code>P = max(0, D − B)</code>.</p></div>
+      <div class="card motor primeiro"><p class="bandeira">Running since v0.3</p><p class="sigla">DPE</p><h3>Delay Propagation Engine</h3><p>The minimal transmission rule: ground buffer <code>B = S<sub>dep</sub>(j) − S<sub>arr</sub>(i) − T<sub>min</sub></code> and residual delay <code>P = max(0, D − B)</code>.</p></div>
       <div class="card motor"><p class="sigla">AGI</p><h3>Aviation Graph Intelligence</h3><p>Compares baselines, XGBoost, LightGBM, LSTM and graph neural networks, with quantile forecasts (P10, P50, P90) and measured coverage.</p></div>
       <div class="card motor"><p class="sigla">DESE</p><h3>Discrete Event Simulation Engine</h3><p>Discrete event simulator: historical replay, predictive simulation and counterfactual scenarios, with invariants tested on every run.</p></div>
       <div class="card motor"><p class="sigla">NRAE</p><h3>Network Resilience &amp; Attribution</h3><p>Resilience metrics: reactionary delay, <i>Delay Amplification Ratio</i>, recovery time and cascade size, with no double counting.</p></div>
@@ -177,10 +177,11 @@
     <div class="gantt" role="table" aria-label="Release schedule, Jan–Jun 2027">
       <div class="g-meses" aria-hidden="true"><span></span><div><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span></div></div>
       <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.1 Foundation</b><span>sources, literature, contracts</span></div><div class="g-trilho" role="cell"><div class="g-barra c1 g1-3">Jan</div></div></div>
-      <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.2 Data Engine</b><span>12-month BTS pipeline</span></div><div class="g-trilho" role="cell"><div class="g-barra c2 g1-4">Jan–Feb</div></div></div>
-      <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.3 Temporal Network</b><span>rebuilt aircraft rotations</span></div><div class="g-trilho" role="cell"><div class="g-barra c3 g3-6">Feb–Mar</div></div></div>
-      <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.4 Predictive</b><span>reproducible baselines</span></div><div class="g-trilho" role="cell"><div class="g-barra c1 g4-7">Feb–Mar</div></div></div>
+      <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.2 Data Engine <span class="g-ok">✓ done</span></b><span>12-month BTS pipeline</span></div><div class="g-trilho" role="cell"><div class="g-barra c2 g1-4">Jan–Feb</div></div></div>
+      <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.3 Temporal Network <span class="g-ok">✓ done</span></b><span>rebuilt aircraft rotations</span></div><div class="g-trilho" role="cell"><div class="g-barra c3 g3-6">Feb–Mar</div></div></div>
+      <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.4 Predictive <span class="g-ok">✓ done</span></b><span>reproducible baselines</span></div><div class="g-trilho" role="cell"><div class="g-barra c1 g4-7">Feb–Mar</div></div></div>
       <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.5 Graph Intelligence</b><span>GNN × baselines</span></div><div class="g-trilho" role="cell"><div class="g-barra c2 g5-9">Mar–Apr</div></div></div>
+      <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.5.1 Brazil Transfer</b><span>US–Brazil transfer (ANAC)</span></div><div class="g-trilho" role="cell"><div class="g-barra c1 g7-11">Apr–May</div></div></div>
       <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.6 Simulation</b><span>calibrated simulator</span></div><div class="g-trilho" role="cell"><div class="g-barra c3 g6-10">Mar–May</div></div></div>
       <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.7 Resilience</b><span>cascade metrics</span></div><div class="g-trilho" role="cell"><div class="g-barra c1 g8-12">Apr–Jun</div></div></div>
       <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.8–0.9 Platform</b><span>API, SDK, interface</span></div><div class="g-trilho" role="cell"><div class="g-barra c2 g9-12">May–Jun</div></div></div>

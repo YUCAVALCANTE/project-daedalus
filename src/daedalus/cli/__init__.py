@@ -1,1 +1,1 @@
-"""Linha de comando: `daedalus ingest`, `silver`, `rotacoes`, `auditoria` e `dpe` (v0.2–v0.3)."""
+"""Linha de comando `daedalus`: dados, rotações, DPE, previsão, experimentos e viabilidade da ANAC."""
