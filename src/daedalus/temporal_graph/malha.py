@@ -24,6 +24,7 @@ import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
 from daedalus.evaluation.particoes import exigir_desbloqueado
+from daedalus.ingestion import etapas
 from daedalus.ingestion.bts import Mes, Pastas
 from daedalus.ingestion.silver_bts import caminho_silver
 from daedalus.machine_learning.features import LATENCIA_MIN, _minutos
@@ -271,7 +272,7 @@ def _origem(meses: list[Mes], pastas: Pastas) -> str:
     for m in meses:
         caminho = caminho_silver(pastas, m)
         if not caminho.exists():
-            raise FileNotFoundError(f"{caminho} não existe; rode `daedalus silver bts` antes")
+            raise FileNotFoundError(f"{caminho} não existe; rode `daedalus silver {pastas.fonte}` antes")
         meta = pq.read_schema(caminho).metadata or {}
         h.update(json.dumps({k.decode(): v.decode() for k, v in sorted(meta.items())}, sort_keys=True).encode())
     return h.hexdigest()
@@ -284,7 +285,7 @@ def gerar(meses: list[Mes], pastas: Pastas) -> tuple[str, dict]:
     resumo = ler_json(pasta / "resumo.json")
     if resumo and resumo["origem"] == origem:
         return "em_dia", resumo
-    malha, ids = montar(pq.read_table(caminho_silver(pastas, m), columns=COLUNAS, partitioning=None) for m in meses)
+    malha, ids = montar(etapas.ler(pastas, m, COLUNAS) for m in meses)
     pasta.mkdir(parents=True, exist_ok=True)
     (pasta / "resumo.json").unlink(missing_ok=True)  # uma gravação interrompida não passa por completa
     for nome in VETORES:
@@ -306,7 +307,7 @@ def carregar(pastas: Pastas) -> tuple[Malha, dict]:
     pasta = caminho_malha(pastas)
     resumo = ler_json(pasta / "resumo.json")
     if resumo is None:
-        raise FileNotFoundError(f"{pasta} incompleta; rode `daedalus malha bts` antes")
+        raise FileNotFoundError(f"{pasta} incompleta; rode `daedalus malha {pastas.fonte}` antes")
     return Malha({c: np.load(pasta / f"{c}.npy") for c in VETORES}, resumo["aeroportos"]), resumo
 
 

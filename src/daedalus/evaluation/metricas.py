@@ -34,6 +34,14 @@ def pr_auc(rotulo: np.ndarray, escore: np.ndarray) -> float:
     return float(_precisao_media(np.cumsum(r)[fim], (fim + 1).astype(np.float64)))
 
 
+def roc_auc(rotulo: np.ndarray, escore: np.ndarray) -> float:
+    """Chance de um caso positivo ter escore maior que um negativo. Não depende da parcela de positivos."""
+    _, inverso, n = np.unique(escore, return_inverse=True, return_counts=True)
+    posto = (np.cumsum(n) - (n - 1) / 2)[inverso]  # empates recebem o posto médio
+    p = int(rotulo.sum())
+    return float((posto[rotulo.astype(bool)].sum() - p * (p + 1) / 2) / (p * (len(rotulo) - p)))
+
+
 def _precisao_media(positivos: np.ndarray, total: np.ndarray) -> np.ndarray:
     """Acumulados do maior escore para o menor, na última dimensão."""
     if np.any(positivos[..., -1] == 0):

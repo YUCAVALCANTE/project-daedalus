@@ -9,11 +9,10 @@ from __future__ import annotations
 
 import numpy as np
 import pyarrow as pa
-import pyarrow.parquet as pq
 
 from daedalus.evaluation.particoes import exigir_desbloqueado
+from daedalus.ingestion import etapas
 from daedalus.ingestion.bts import Mes, Pastas
-from daedalus.ingestion.silver_bts import caminho_silver
 from daedalus.machine_learning.features import HORIZONTES, _minutos, adulterar_futuro
 from daedalus.temporal_graph.malha import COLUNAS, SOLO_MINIMO_MIN, Malha
 from daedalus.temporal_graph.malha import montar as montar_malha
@@ -134,7 +133,7 @@ def conferir_vazamento(original: Malha, adulteradas: list[tuple[int, Malha]], ho
 def conferir_meses(meses: list[Mes], pastas: Pastas) -> int:
     """`conferir_vazamento` com dados reais, em três instantes do último mês. Pede ao menos dois meses, pelo histórico."""
     exigir_desbloqueado(meses, "a conferência")
-    tabelas = [pq.read_table(caminho_silver(pastas, m), columns=COLUNAS, partitioning=None) for m in meses]
+    tabelas = [etapas.ler(pastas, m, COLUNAS) for m in meses]
     inteira, cortes = pa.concat_tables(tabelas), np.cumsum([0, *(t.num_rows for t in tabelas)])
     partidas = _minutos(tabelas[-1]["scheduled_dep_utc"])
     adulteradas = []

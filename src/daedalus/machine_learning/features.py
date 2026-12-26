@@ -24,8 +24,9 @@ import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
 from daedalus.evaluation.particoes import exigir_desbloqueado, particao
+from daedalus.ingestion import etapas
 from daedalus.ingestion.bts import Mes, Pastas
-from daedalus.ingestion.silver_bts import caminho_silver, fusos
+from daedalus.ingestion.silver_bts import caminho_silver
 from daedalus.storage.arquivos import escrita_atomica, gravar_json, ler_json
 
 VERSAO = "0.1.0"
@@ -89,9 +90,9 @@ def _media(soma: np.ndarray, n: np.ndarray) -> np.ndarray:
 
 
 def _hora_local(t: pa.Table) -> np.ndarray:
-    horas, tabela = np.full(t.num_rows, -1, dtype=np.int64), fusos()
+    horas = np.full(t.num_rows, -1, dtype=np.int64)
     codigos = pa.concat_arrays(t["origin_iata"].chunks or [pa.array([], pa.string())]).dictionary_encode()
-    zonas = np.array([tabela[c] for c in codigos.dictionary.to_pylist()], dtype=object)[codigos.indices.to_numpy()]
+    zonas = np.array([etapas.fuso(c) for c in codigos.dictionary.to_pylist()], dtype=object)[codigos.indices.to_numpy()]
     partida = t["scheduled_dep_utc"]
     for zona in set(zonas.tolist()):
         linhas = np.flatnonzero(zonas == zona)
@@ -292,12 +293,12 @@ def conferir_vazamento(silver: pa.Table, instantes: list[int], horizontes=HORIZO
 
 
 def caminho_features(pastas: Pastas, m: Mes, horizonte: int) -> Path:
-    base = pastas.raiz / "gold" / "features_partida" / "fonte=bts" / f"horizonte={horizonte:03d}"
+    base = pastas.raiz / "gold" / "features_partida" / f"fonte={pastas.fonte}" / f"horizonte={horizonte:03d}"
     return base / f"ano={m.ano}" / f"mes={m.mes:02d}" / "parte.parquet"
 
 
 def caminho_contagens(pastas: Pastas, m: Mes) -> Path:
-    return pastas.raiz / "reports" / "bts" / "features" / f"{m}.json"
+    return pastas.raiz / "reports" / pastas.fonte / "features" / f"{m}.json"
 
 
 def ler_silver(m: Mes, pastas: Pastas) -> tuple[pa.Table, str]:
@@ -307,10 +308,10 @@ def ler_silver(m: Mes, pastas: Pastas) -> tuple[pa.Table, str]:
     for mes in (anterior, m):
         caminho = caminho_silver(pastas, mes)
         if not caminho.exists():
-            raise FileNotFoundError(f"{caminho} não existe; rode `daedalus silver bts` antes")
+            raise FileNotFoundError(f"{caminho} não existe; rode `daedalus silver {pastas.fonte}` antes")
         meta = pq.read_schema(caminho).metadata or {}
         h.update(json.dumps({k.decode(): v.decode() for k, v in sorted(meta.items())}, sort_keys=True).encode())
-        partes.append(pq.read_table(caminho, columns=COLUNAS_SILVER, partitioning=None))
+        partes.append(etapas.ler(pastas, mes, COLUNAS_SILVER))
     return pa.concat_tables(partes), h.hexdigest()
 
 

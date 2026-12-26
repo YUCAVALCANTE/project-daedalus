@@ -176,8 +176,11 @@ class XGBoost:
         }
         return xgb.QuantileDMatrix(x, ref=ref, **opcoes)
 
-    def treinar(self, t: pa.Table, parada: np.ndarray, extra: np.ndarray | None = None) -> XGBoost:
-        """`parada` marca as linhas do fim do treino que só decidem o número de rodadas."""
+    def treinar(self, t: pa.Table, parada: np.ndarray, extra: np.ndarray | None = None, base: XGBoost | None = None) -> XGBoost:
+        """`parada` marca as linhas do fim do treino que só decidem o número de rodadas.
+
+        Com `base`, as árvores novas somam-se às de um modelo já treinado (ajuste), e `rodadas` conta só as novas.
+        """
         import xgboost as xgb
 
         self.companhias = sorted(pc.unique(t["operator_code"]).to_pylist())
@@ -191,16 +194,16 @@ class XGBoost:
             alvos["quantis"] = (y, objetivo)
         self.modelos, self.rodadas = {}, {}
         for nome, (rotulo, objetivo) in alvos.items():
-            parametros = {**self.parametros, **objetivo}
+            parametros, inicio = {**self.parametros, **objetivo}, None if base is None else base.modelos[nome]
             ajuste = self._dados(x[~parada], rotulo[~parada])
             conferencia = self._dados(x[parada], rotulo[parada], ref=ajuste)
             teste = xgb.train(
                 parametros, ajuste, self.rodadas_maximas, evals=[(conferencia, "parada")],
-                early_stopping_rounds=self.paciencia, verbose_eval=False,
+                early_stopping_rounds=self.paciencia, verbose_eval=False, xgb_model=inicio,
             )  # fmt: skip
-            self.rodadas[nome] = teste.best_iteration + 1
+            self.rodadas[nome] = teste.best_iteration + 1 - (0 if inicio is None else inicio.num_boosted_rounds())
             del ajuste, conferencia
-            self.modelos[nome] = xgb.train(parametros, self._dados(x, rotulo), self.rodadas[nome])
+            self.modelos[nome] = xgb.train(parametros, self._dados(x, rotulo), self.rodadas[nome], xgb_model=inicio)
         return self
 
     def prever(self, t: pa.Table, extra: np.ndarray | None = None) -> tuple[np.ndarray, ...]:
