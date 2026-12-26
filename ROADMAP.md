@@ -88,10 +88,10 @@ pergunta para a v0.4. Relatórios completos ficam em `data/reports/bts/` na máq
 
 **Critério de aceite:** Baselines e divisão temporal reproduzíveis.
 
-- [ ] Divisão 2019–2023 / 2024 / 2025 bloqueado
-- [ ] Features point-in-time com as-of joins
+- [x] Divisão 2019–2023 / 2024 / 2025 bloqueado ([ADR 0010](docs/adr/0010-divisao-temporal-e-corte.md))
+- [x] Features point-in-time com as-of joins
 - [ ] Baselines E01–E02 (mediana, regressão, XGBoost)
-- [ ] Testes de vazamento temporal
+- [x] Testes de vazamento temporal
 
 ### v0.5 Graph Intelligence · mar – abr 2027
 

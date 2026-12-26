@@ -1,5 +1,14 @@
 # Changelog
 
+## Divisão temporal e features point-in-time (25/12/2026)
+
+- Divisão do protocolo em código (`daedalus.evaluation.particoes`): treino 2019–2023, validação 2024, 2025 recusado. A
+  pandemia (mar/2020 a dez/2021) é um regime à parte (ADR 0010).
+- `daedalus features bts`: features conhecidas 30, 60, 120 e 180 minutos antes da partida, com as-of joins por horário de
+  disponibilidade. Causas de atraso, matrícula e rotação do voo previsto não entram.
+- Testes de vazamento: o futuro é trocado por ruído e nenhuma feature pode mudar. A mesma conferência roda nos dados reais com
+  `--conferir`.
+
 ## Viabilidade dos dados da ANAC (25/12/2026)
 
 - `daedalus viabilidade anac`: baixa VRA e Movimentação Aeroportuária com manifesto, junta voo a voo e aplica os limites do
