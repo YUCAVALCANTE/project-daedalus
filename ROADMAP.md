@@ -136,11 +136,15 @@ O XGBoost vence nos quatro horizontes e é o baseline a bater na v0.5. Tabela co
 - [x] Fixar em ADR o limite mínimo de cobertura, por companhia e aeroporto, antes de medir os outros meses
 - [x] Repetir a medição nos outros meses e decidir entre seguir, restringir o recorte ou parar
 
-**Etapa 2 · Dados e rotações**
+**Etapa 2 · Dados e rotações** · ✅ concluída em 26/12/2026
 
-- [ ] `daedalus ingest anac` com manifesto e SHA-256
-- [ ] Silver no mesmo contrato `flight_leg`: decolagem e pouso unidos em uma etapa, horários em UTC, quarentena com motivo
-- [ ] Rotações por matrícula com as regras da v0.3 e auditoria comparável à dos EUA
+- [x] `daedalus ingest anac` com manifesto e SHA-256
+- [x] Silver no mesmo contrato `flight_leg`: decolagem e pouso unidos em uma etapa, horários em UTC, quarentena com motivo
+- [x] Rotações por matrícula com as regras da v0.3 e auditoria comparável à dos EUA
+
+**Execução com dados reais (observado):** 2.188.289 arestas aceitas de 2.404.573 pares (91,0%; 95,3% só nos domésticos), contra
+92,0% nos EUA. Azul, LATAM e Gol ficam entre 95,3% e 96,9%. Números, regras e cuidados em
+[anac.md](docs/data_dictionary/anac.md).
 
 **Etapa 3 · Transferência (RQ08)**
 

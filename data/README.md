@@ -102,3 +102,15 @@ daedalus viabilidade anac --descartar     # apaga cada CSV depois de medir
 | `data/reports/anac/viabilidade/*.csv` | Cobertura por mês, e por companhia e origem em 2024 | Não |
 
 Meses de 2025 são recusados. Resultado em [viabilidade-anac.md](../docs/data_dictionary/viabilidade-anac.md).
+
+## Brasil: silver e rotações (v0.5.1)
+
+```bash
+daedalus ingest anac                      # VRA e RIMA, 2022-04 a 2024-12 (~1,3 GB)
+daedalus silver anac                      # flight_leg em UTC, quarentena e completude
+daedalus rotacoes anac                    # mesmas regras do BTS
+daedalus auditoria anac
+```
+
+Os caminhos são os do BTS, com `anac` no lugar de `bts` (`data/silver/flight_leg/fonte=anac/`, `data/reports/anac/` e assim por
+diante). A silver leva cerca de 7 segundos por mês. Regras e resultados em [anac.md](../docs/data_dictionary/anac.md).

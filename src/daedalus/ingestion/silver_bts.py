@@ -219,15 +219,15 @@ def transformar_linha(r: dict) -> dict:
 
 
 def caminho_silver(pastas: Pastas, m: Mes):
-    return pastas.raiz / "silver" / "flight_leg" / "fonte=bts" / f"ano={m.ano}" / f"mes={m.mes:02d}" / "parte.parquet"
+    return pastas.raiz / "silver" / "flight_leg" / f"fonte={pastas.fonte}" / f"ano={m.ano}" / f"mes={m.mes:02d}" / "parte.parquet"
 
 
 def caminho_quarentena(pastas: Pastas, m: Mes):
-    return pastas.raiz / "quarantine" / "bts" / f"{m}.parquet"
+    return pastas.raiz / "quarantine" / pastas.fonte / f"{m}.parquet"
 
 
 def caminho_estatisticas(pastas: Pastas, m: Mes):
-    return pastas.raiz / "reports" / "bts" / "silver" / f"{m}.json"
+    return pastas.raiz / "reports" / pastas.fonte / "silver" / f"{m}.json"
 
 
 def silver_mes(m: Mes, pastas: Pastas) -> tuple[str, dict]:

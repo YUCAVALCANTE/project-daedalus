@@ -28,7 +28,7 @@ def _ler(meses: list[Mes], pastas: Pastas) -> pa.Table:
     for m in meses:
         for caminho in (caminho_arestas(pastas, m), caminho_recusas(pastas, m)):
             if not caminho.exists():
-                raise FileNotFoundError(f"{caminho} não existe; rode `daedalus rotacoes bts` antes")
+                raise FileNotFoundError(f"{caminho} não existe; rode `daedalus rotacoes {pastas.fonte}` antes")
         aceitas = pq.read_table(
             caminho_arestas(pastas, m),
             columns=["mes", "operator_code", "airport_iata", "scheduled_ground_min", "actual_ground_min"],
@@ -109,10 +109,10 @@ def _tabela_md(g: pa.Table, chave: str, titulo: str, limite: int | None = None) 
 
 def gerar(meses: list[Mes], pastas: Pastas, aeroportos_no_md: int = 30) -> Path:
     t = _ler(meses, pastas)
-    pasta = pastas.raiz / "reports" / "bts" / "rotacoes"
+    pasta = pastas.raiz / "reports" / pastas.fonte / "rotacoes"
     total, aceitas = t.num_rows, pc.sum(t["aceita"]).as_py() or 0
     md = [
-        "# Auditoria das rotações (BTS)",
+        f"# Auditoria das rotações ({pastas.fonte.upper()})",
         "",
         f"Período: {meses[0]} a {meses[-1]} · {total:,} pares candidatos · {aceitas:,} arestas aceitas ({_pct(aceitas, total)}).",
         "Percentuais de motivos sobre os pares; margem negativa sobre as aceitas; solo em minutos, só nas aceitas.",

@@ -8,7 +8,7 @@ from pathlib import Path
 
 from daedalus.data_quality import completude, viabilidade_anac
 from daedalus.evaluation import baselines_partida, particoes
-from daedalus.ingestion import anac, bts, silver_bts
+from daedalus.ingestion import anac, bts, silver_anac, silver_bts
 from daedalus.machine_learning import features
 from daedalus.propagation import dpe
 from daedalus.temporal_graph import auditoria, rotacoes
@@ -25,14 +25,19 @@ def _parser() -> argparse.ArgumentParser:
     b = fontes.add_parser("bts", help="BTS Reporting Carrier On-Time Performance, um ZIP por mês")
     _periodo(b)
     b.add_argument("--offline", action="store_true", help="não baixa nada; usa só os ZIP já presentes")
+    _periodo_anac(fontes.add_parser("anac", help="ANAC: VRA e Movimentação Aeroportuária, dois CSV por mês"))
     silver = sub.add_parser("silver", help="gera a camada silver (modelo canônico, UTC) e o relatório de completude")
     fontes_silver = silver.add_subparsers(dest="fonte", required=True)
     _periodo(fontes_silver.add_parser("bts", help="BTS: bronze → flight_leg em UTC, quarentena e completude"))
+    _periodo_anac(fontes_silver.add_parser("anac", help="ANAC: VRA + RIMA → flight_leg em UTC, quarentena e completude"))
     rot = sub.add_parser("rotacoes", help="reconstrói as rotações por matrícula (rotation_edge)")
     fontes_rot = rot.add_subparsers(dest="fonte", required=True)
     _periodo(fontes_rot.add_parser("bts", help="BTS: silver → rotation_edge com motivos de recusa"))
+    _periodo_anac(fontes_rot.add_parser("anac", help="ANAC: silver → rotation_edge com as mesmas regras"))
     aud = sub.add_parser("auditoria", help="auditoria estratificada das rotações (mês, companhia, aeroporto)")
-    _periodo(aud.add_subparsers(dest="fonte", required=True).add_parser("bts", help="BTS: relatório de consistência"))
+    fontes_aud = aud.add_subparsers(dest="fonte", required=True)
+    _periodo(fontes_aud.add_parser("bts", help="BTS: relatório de consistência"))
+    _periodo_anac(fontes_aud.add_parser("anac", help="ANAC: relatório de consistência"))
     d = sub.add_parser("dpe", help="DPE baseline (margem de solo, atraso residual) comparado com LateAircraftDelay")
     b = d.add_subparsers(dest="fonte", required=True).add_parser("bts", help="BTS: calibra T_min e compara")
     b.add_argument("--calibracao", default=":".join(dpe.CALIBRACAO_PADRAO), help="meses de calibração, AAAA-MM:AAAA-MM")
@@ -69,17 +74,20 @@ def _periodo(p: argparse.ArgumentParser, padrao_inicio: str = INICIO_PADRAO, pad
     p.add_argument("--dados", type=Path, default=Path("data"), help="pasta raiz dos dados (padrão data/)")
 
 
-def _silver_bts(inicio: bts.Mes, fim: bts.Mes, raiz: Path) -> None:
-    pastas, lista = bts.Pastas(raiz), bts.meses(inicio, fim)
+def _periodo_anac(p: argparse.ArgumentParser) -> None:
+    _periodo(p, *map(str, silver_anac.RECORTE))
+
+
+def _silver(inicio: bts.Mes, fim: bts.Mes, pastas: bts.Pastas) -> None:
+    lista, modulo = bts.meses(inicio, fim), silver_anac if pastas.fonte == "anac" else silver_bts
     for m in lista:
-        situacao, stats = silver_bts.silver_mes(m, pastas)
+        situacao, stats = modulo.silver_mes(m, pastas)
         q = sum(stats["quarentena"].values())
         print(f"{m}: silver {situacao}, {stats['linhas_silver']} etapas, {q} em quarentena")
     print(f"relatório: {completude.gerar(lista, pastas)}")
 
 
-def _rotacoes_bts(inicio: bts.Mes, fim: bts.Mes, raiz: Path) -> None:
-    pastas = bts.Pastas(raiz)
+def _rotacoes(inicio: bts.Mes, fim: bts.Mes, pastas: bts.Pastas) -> None:
     situacao, r = rotacoes.gerar(bts.meses(inicio, fim), pastas)
     recusas = sum(r["recusas"].values())
     print(f"rotações {situacao}: {r['etapas_elegiveis']} etapas elegíveis, {r['pares_candidatos']} pares candidatos")
@@ -110,16 +118,19 @@ def main(argv: list[str] | None = None) -> int:
             print(f"relatório: {baselines_partida.executar(args.config, bts.Pastas(args.dados))}")
             return 0
         inicio, fim = bts.Mes.de_texto(args.inicio), bts.Mes.de_texto(args.fim)
-        if args.comando == "ingest":
+        pastas = bts.Pastas(args.dados, args.fonte)
+        if args.comando == "ingest" and args.fonte == "anac":
+            anac.ingerir(bts.meses(inicio, fim), args.dados)
+        elif args.comando == "ingest":
             bts.ingerir(inicio, fim, args.dados, offline=args.offline)
         elif args.comando == "silver":
-            _silver_bts(inicio, fim, args.dados)
+            _silver(inicio, fim, pastas)
         elif args.comando == "rotacoes":
-            _rotacoes_bts(inicio, fim, args.dados)
+            _rotacoes(inicio, fim, pastas)
         elif args.comando == "features":
             _features_bts(bts.meses(inicio, fim), args.dados, args.fracao_treino, args.conferir)
         elif args.comando == "auditoria":
-            print(f"relatório: {auditoria.gerar(bts.meses(inicio, fim), bts.Pastas(args.dados))}")
+            print(f"relatório: {auditoria.gerar(bts.meses(inicio, fim), pastas)}")
         elif args.comando == "viabilidade":
             decisao = viabilidade_anac.gerar(bts.meses(inicio, fim), args.dados, descartar=args.descartar)
             print(f"decisão (ADR 0009): {decisao}")
