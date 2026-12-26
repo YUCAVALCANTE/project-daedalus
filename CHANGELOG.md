@@ -1,5 +1,16 @@
 # Changelog
 
+## Página do projeto com visual orgânico (26/12/2026)
+
+- Nova cara para a página nos três idiomas: fundo claro, títulos grandes, um céu de alvorada em gradiente sedoso com o
+  avião e o rastro, faixas de vento que derivam devagar (paradas com "reduzir movimento") e modo escuro de entardecer.
+- O exemplo GRU → BSB → REC → SSA virou um quadro sobre o céu, com a coluna do atraso que passa adiante; os motores
+  ganharam destaque para a primeira entrega; fontes de dados aparecem logo abaixo do topo.
+- Continua sem script e sem estilo inline (a CSP não mudou). Entram Inter Tight 500 e JetBrains Mono 400, servidas pelo
+  próprio site, ambas sob a SIL Open Font License.
+- O roadmap da página ganha a fase v0.5.1 Brazil Transfer e marca v0.2, v0.3 e v0.4 como concluídas; o aviso de status
+  passa a dizer que a pesquisa está em andamento.
+
 ## v0.4 Predictive concluída: E01 e E02 (25/12/2026)
 
 - `daedalus experimento e01-e02`: mediana histórica, regressão linear e XGBoost para o atraso de partida, com intervalos por
