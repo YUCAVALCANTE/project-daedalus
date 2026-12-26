@@ -143,6 +143,10 @@ def baixar_https(url: str, destino: Path) -> None:
             if lidos > TAMANHO_MAXIMO_ZIP:
                 raise ErroIngestao(f"arquivo maior que {TAMANHO_MAXIMO_ZIP} bytes: {url}")
             f.write(bloco)
+        # `read(n)` não acusa conexão cortada: sem esta conferência, um arquivo pela metade viraria manifesto.
+        esperado = resp.headers.get("Content-Length")
+        if esperado is not None and lidos != int(esperado):
+            raise ErroIngestao(f"download incompleto: {lidos} de {esperado} bytes em {url}")
 
 
 def _agora() -> str:
