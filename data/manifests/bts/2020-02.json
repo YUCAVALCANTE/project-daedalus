@@ -1,0 +1,10 @@
+{
+  "adquirido_em": "2026-12-25T20:51:33Z",
+  "fonte": "bts_reporting_carrier_on_time",
+  "licenca": "Domínio público (obra do governo federal dos EUA, 17 U.S.C. § 105)",
+  "periodo": "2020-02",
+  "sha256": "6596cd3c1ff9cb9cfd51dbe60012b79167d89c72ba20918ded71b8b830608853",
+  "tamanho_bytes": 29495988,
+  "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2020_2.zip",
+  "versao_schema_bronze": "1"
+}

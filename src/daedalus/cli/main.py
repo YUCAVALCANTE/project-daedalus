@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 from daedalus.data_quality import completude, viabilidade_anac
-from daedalus.evaluation import particoes
+from daedalus.evaluation import baselines_partida, particoes
 from daedalus.ingestion import anac, bts, silver_bts
 from daedalus.machine_learning import features
 from daedalus.propagation import dpe
@@ -46,6 +46,10 @@ def _parser() -> argparse.ArgumentParser:
         "--fracao-treino", type=float, default=0.2, help="amostra dos voos de treino (padrão 0,2); validação é completa"
     )
     b.add_argument("--conferir", action="store_true", help="só refaz as contas com o futuro adulterado; não grava nada")
+    b.add_argument("--dados", type=Path, default=Path("data"), help="pasta raiz dos dados (padrão data/)")
+    e = sub.add_parser("experimento", help="treina e avalia um benchmark; a validação é 2024 e 2025 fica bloqueado")
+    b = e.add_subparsers(dest="benchmark", required=True).add_parser("e01-e02", help="mediana × regressão × XGBoost")
+    b.add_argument("--config", type=Path, default=baselines_partida.CONFIG_PADRAO, help="arquivo TOML do experimento")
     b.add_argument("--dados", type=Path, default=Path("data"), help="pasta raiz dos dados (padrão data/)")
     v = sub.add_parser("viabilidade", help="mede se a matrícula pode ser recuperada voo a voo (ADR 0009)")
     a = v.add_subparsers(dest="fonte", required=True).add_parser("anac", help="ANAC: VRA × Movimentação Aeroportuária")
@@ -101,6 +105,9 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.comando == "dpe":
             print(f"relatório: {dpe.gerar(_intervalo(args.calibracao), _intervalo(args.avaliacao), bts.Pastas(args.dados))}")
+            return 0
+        if args.comando == "experimento":
+            print(f"relatório: {baselines_partida.executar(args.config, bts.Pastas(args.dados))}")
             return 0
         inicio, fim = bts.Mes.de_texto(args.inicio), bts.Mes.de_texto(args.fim)
         if args.comando == "ingest":
