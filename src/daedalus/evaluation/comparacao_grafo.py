@@ -41,6 +41,7 @@ ARVORES = {
     "xgboost_grafo": (True, "inferida"),
     "xgboost_teto": (True, "observada"),
 }
+COM_QUANTIS = ("xgboost", "xgboost_grafo")  # só no horizonte principal: é o alvo mais caro de treinar nas árvores
 CANDIDATAS = ("gcn", "graphsage", "gat")
 NOMES = {
     "xgboost": "XGBoost (v0.4)",
@@ -119,7 +120,13 @@ class Dados:
         self._rede = None
 
     def grafo(self, parte: str, rotacao: str | None) -> tuple[list[str], np.ndarray]:
-        return features_grafo.montar(self.malha, self.linhas[parte], self.h, rotacao)
+        nomes, x = features_grafo.montar(self.malha, self.linhas[parte], self.h, rotacao)
+        self.malha.liberar_indices()
+        return nomes, x
+
+    def liberar_entradas(self) -> None:
+        """Solta as entradas das redes antes de treinar árvores, para os dois não disputarem a memória."""
+        self._rede = None
 
     def simbolos(self, parte: str, rotacao: str) -> np.ndarray:
         from daedalus.machine_learning import redes
@@ -134,6 +141,7 @@ class Dados:
                     saida[i : i + 500_000] = redes.simbolos(self.malha, linhas[i : i + 500_000], self.h, rotacao)
                 saida.flush()
                 del saida
+            self.malha.liberar_indices()
         return np.load(caminho, mmap_mode="r")
 
     def entradas(self, parte: str) -> tuple[np.ndarray, np.ndarray]:
@@ -156,17 +164,18 @@ class Dados:
         return len(self._rede[0].companhias)
 
 
-def _arvore(modelo: str, d: Dados, config: dict) -> tuple[np.ndarray, dict]:
+def _arvore(modelo: str, d: Dados, config: dict, quantis: bool) -> tuple[np.ndarray, dict]:
     from daedalus.machine_learning.gnn import QUANTIS
 
+    d.liberar_entradas()
     com_grafo, rotacao = ARVORES[modelo]
     nomes, extra = d.grafo("treino", rotacao) if com_grafo else ((), None)
-    x = XGBoost(semente=config["sementes"][0], nomes_extra=nomes, quantis=QUANTIS, **config["xgboost"])
+    x = XGBoost(semente=config["sementes"][0], nomes_extra=nomes, quantis=QUANTIS if quantis else (), **config["xgboost"])
     x.treinar(d.tabela["treino"], d.parada, extra)
     del extra
-    atraso, prob, quantis = x.prever(d.tabela["valida"], d.grafo("valida", rotacao)[1] if com_grafo else None)
+    p = x.prever(d.tabela["valida"], d.grafo("valida", rotacao)[1] if com_grafo else None)
     info = {"rodadas": x.rodadas, "importancia": x.importancia()}
-    return np.column_stack([atraso, prob, quantis]).astype(np.float32), info
+    return np.column_stack(p).astype(np.float32), info
 
 
 def _numeros_sem_fonte(numeros: np.ndarray, rotacao: str) -> np.ndarray:
@@ -209,7 +218,7 @@ def _rede(modelo: str, semente: int, d: Dados, config: dict, selecao: bool = Fal
 
 
 class Previsoes:
-    """Previsões de 2024 por (horizonte, modelo, semente): atraso, probabilidade, P10, P50 e P90."""
+    """Previsões de 2024 por (horizonte, modelo, semente): atraso, probabilidade e, se houver, P10, P50 e P90."""
 
     def __init__(self, pasta: Path):
         self.pasta = pasta
@@ -246,7 +255,9 @@ def _escolher(d: Dados, config: dict, pasta: Path, avisar) -> dict:
 
 def _avaliar(p: np.ndarray, y: np.ndarray, atrasado: np.ndarray, bloco: np.ndarray, pesos: np.ndarray) -> tuple[dict, dict]:
     atraso, prob, quantis = p[:, 0].astype(np.float64), p[:, 1].astype(np.float64), p[:, 2:].astype(np.float64)
-    r = metricas.erros(y, atraso) | {"pr_auc": metricas.pr_auc(atrasado, prob)} | metricas.dos_quantis(y, quantis)
+    r = metricas.erros(y, atraso) | {"pr_auc": metricas.pr_auc(atrasado, prob)}
+    if quantis.shape[1]:
+        r |= metricas.dos_quantis(y, quantis)
     amostras = {
         "mae": metricas.mae_reamostrado(y, atraso, bloco, pesos),
         "pr_auc": metricas.pr_auc_reamostrada(atrasado, prob, bloco, pesos),
@@ -265,7 +276,11 @@ def _horizonte(h: int, principal: bool, representante: str, d: Dados, config: di
         sementes = config["sementes"][:1] if arvore or not principal else config["sementes"]
         por_semente, reamostras, infos = [], [], []
         for s in sementes:
-            treinar = (lambda m=modelo: _arvore(m, d, config)) if arvore else (lambda m=modelo, s=s: _rede(m, s, d, config))
+            treinar = (
+                (lambda m=modelo: _arvore(m, d, config, principal and m in COM_QUANTIS))
+                if arvore
+                else (lambda m=modelo, s=s: _rede(m, s, d, config))
+            )
             p, info = previsoes.obter(h, modelo, s, treinar, avisar)
             r, a = _avaliar(p, y, atrasado, bloco, pesos)
             por_semente.append(r)
@@ -327,11 +342,13 @@ def relatorio(r: dict, execucao: dict) -> str:
         ]  # fmt: skip
         for x in bloco["resultados"]:
             s = x["mae_por_semente"]
+            intervalo = "— | — | —"
+            if "pinball_min" in x:
+                intervalo = f"{_n(x['pinball_min'])} | {_n(100 * x['cobertura'], 1)}% | {_n(x['largura_min'], 1)}"
             faixa = f"{_n(min(s), 3)} a {_n(max(s), 3)}" if len(s) > 1 else "uma só"
             md.append(
                 f"| {nome_legivel(x['modelo'])} | {_n(x['mae_min'])} | {_ic(x['mae_ic95'])} | {faixa} | {_n(x['pr_auc'], 3)} | "
-                f"{_ic(x['pr_auc_ic95'], 3)} | {_n(x['pinball_min'])} | {_n(100 * x['cobertura'], 1)}% | "
-                f"{_n(x['largura_min'], 1)} |"
+                f"{_ic(x['pr_auc_ic95'], 3)} | {intervalo} |"
             )
         md += [
             "", "Diferença pareada nas mesmas semanas (MAE negativo e PR-AUC positiva favorecem o segundo modelo):", "",

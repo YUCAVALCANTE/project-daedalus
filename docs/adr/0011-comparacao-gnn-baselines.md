@@ -34,8 +34,8 @@ alvo, o corte, os voos avaliados e o bootstrap por semanas continuam os do [ADR 
    XGBoost mantém a parada antecipada da v0.4, com teto de rodadas maior, porque na v0.4 ele parava perto do teto.
 7. **Sementes.** Cada rede é treinada com três sementes no horizonte principal, de 60 minutos. O erro de cada voo é a média dos
    erros das sementes (desempenho esperado de um treino, não de um conjunto de modelos).
-8. **Quantis.** Redes e XGBoost preveem P10, P50 e P90 com perda pinball. Publicam-se a perda, a cobertura e a largura do
-   intervalo de 80%, medidas em 2024 sem recalibrar.
+8. **Quantis.** As redes, e no horizonte principal também o XGBoost com e sem grafo, preveem P10, P50 e P90 com perda
+   pinball. Publicam-se a perda, a cobertura e a largura do intervalo de 80%, medidas em 2024 sem recalibrar.
 
 ## Consequências
 

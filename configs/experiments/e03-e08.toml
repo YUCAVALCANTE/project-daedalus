@@ -9,7 +9,8 @@ selecao_inicio = "2023-07"
 
 [xgboost]
 max_depth = 8
-eta = 0.2
+# Medido no 2º semestre de 2023, com grafo: MAE de 14,39 com eta 0,1 (603 rodadas) e 14,40 com 0,2 (393 rodadas).
+eta = 0.1
 min_child_weight = 50
 subsample = 0.8
 colsample_bytree = 0.8
@@ -17,11 +18,13 @@ rodadas_maximas = 1000
 paciencia = 20
 
 [rede]
+# Medido no 2º semestre de 2023 com o GraphSAGE (MAE): 64 unidades, taxa 3e-3 e 4 épocas 14,35; 8 épocas 14,28; taxa 1e-2 e
+# 4 épocas 14,28; 128 unidades, taxa 3e-3 e 4 épocas 14,26 com o dobro do tempo. A MLP fica entre 15,68 e 15,76.
 oculta = 64
 dropout = 0.1
 epocas = 4
 lote = 4096
-taxa = 3e-3
+taxa = 1e-2
 decaimento = 1e-4
 
 [bootstrap]

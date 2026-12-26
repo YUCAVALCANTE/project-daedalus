@@ -162,6 +162,10 @@ class Malha:
             self._indices[nome] = i
         return self._indices[nome]
 
+    def liberar_indices(self) -> None:
+        """Os índices ocupam mais de 1 GB no período inteiro e são refeitos em segundos quando preciso."""
+        self._indices.clear()
+
     def vizinhos(self, linhas: np.ndarray, horizonte: int) -> dict[str, np.ndarray]:
         """Índices dos vizinhos (−1 onde não há), do mais próximo ao mais distante no tempo."""
         partida = self.partida_prog[linhas]

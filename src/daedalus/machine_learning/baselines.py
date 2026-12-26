@@ -205,8 +205,12 @@ class XGBoost:
 
     def prever(self, t: pa.Table, extra: np.ndarray | None = None) -> tuple[np.ndarray, ...]:
         """Atraso, probabilidade e, se pedidos, os quantis [voos, quantis] em ordem crescente."""
-        x = self._matriz(t, extra)
-        p = [self.modelos[n].inplace_predict(x, validate_features=False).astype(np.float64) for n in self.modelos]
+        partes = []
+        for i in range(0, t.num_rows, 1_000_000):  # em blocos, para a matriz de 2024 não precisar caber inteira
+            s = slice(i, i + 1_000_000)
+            x = self._matriz(t.slice(i, 1_000_000), None if extra is None else extra[s])
+            partes.append([m.inplace_predict(x, validate_features=False).astype(np.float64) for m in self.modelos.values()])
+        p = [np.concatenate(q) for q in zip(*partes, strict=True)]
         return (*p[:2], *(np.sort(q, axis=1) for q in p[2:]))
 
     def importancia(self, nome: str = "atraso") -> dict[str, float]:

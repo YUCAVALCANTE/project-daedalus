@@ -85,9 +85,12 @@ class Entrada:
         return np.sign(v) * np.log1p(np.abs(v))
 
     def numeros(self, t: pa.Table, fonte: np.ndarray) -> np.ndarray:
-        """Numéricas, ausências e a fonte da rotação (duas marcas: repetida e última chegada)."""
+        """Numéricas, ausências e a fonte da rotação (duas marcas: repetida e última chegada).
+
+        Meia precisão basta para valores padronizados e corta a memória pela metade.
+        """
         n = len(self.numericas)
-        x = np.empty((t.num_rows, 2 * n + 2), np.float32)
+        x = np.empty((t.num_rows, 2 * n + 2), np.float16)
         for k, c in enumerate(self.numericas):
             media, desvio = self.estat[c]
             v = self._log(t[c].to_numpy())
@@ -224,7 +227,7 @@ class Rede(nn.Module):
     def forward(self, numeros: torch.Tensor, categorias: torch.Tensor, simbolos: torch.Tensor | None) -> torch.Tensor:
         """[voos, 4]: P10 ≤ P50 ≤ P90 em minutos e o logito de atraso ≥ 15 min."""
         c = [e(categorias[:, k].long()) for k, e in enumerate(self.embutidos)]
-        h = torch.relu(self.tabular(torch.cat([numeros, *c], 1)))
+        h = torch.relu(self.tabular(torch.cat([numeros.float(), *c], 1)))
         if self.tipo == "lstm":
             h = torch.cat([h, self._sequencia(simbolos)], 1)
         elif self.tipo != "mlp":
