@@ -1,0 +1,10 @@
+{
+  "adquirido_em": "2026-12-25T20:26:01Z",
+  "fonte": "anac_movimentacao",
+  "licenca": "Dados abertos do governo federal (Decreto 8.777/2016); o portal não publica licença por conjunto",
+  "periodo": "2020-08",
+  "publicado_em": "2021-10-05",
+  "sha256": "58c56d34add133a4d65b38fbb1f24881c6a32844154ee3fb3bd9fad7f962ae92",
+  "tamanho_bytes": 9664933,
+  "url": "https://sistemas.anac.gov.br/dadosabertos/Operador%20Aeroportu%C3%A1rio/Dados%20de%20Movimenta%C3%A7%C3%A3o%20Aeroportu%C3%A1rias/2020/Movimentacoes_Aeroportuarias_202008.csv"
+}

@@ -67,6 +67,7 @@ Desenvolvimento individual em tempo parcial, a partir de **janeiro de 2027**. As
 | fev – mar 2027 | **v0.3 Temporal Network** ✅ | Rotações reconstruídas e inconsistências auditáveis |
 | fev – mar 2027 | **v0.4 Predictive** | Baselines e divisão temporal reproduzíveis |
 | mar – abr 2027 | **v0.5 Graph Intelligence** | Comparação justa entre GNN e baselines fortes |
+| abr – mai 2027 | **v0.5.1 Brazil Transfer** | Cobertura de matrícula medida, rotações brasileiras auditáveis e RQ08 respondida |
 | mar – mai 2027 | **v0.6 Simulation** | Invariantes do simulador e avaliação fora da calibração |
 | abr – jun 2027 | **v0.7 Resilience** | Métricas de resiliência sem dupla contagem |
 | mai – jun 2027 | **v0.8–0.9 Platform** | API, SDK, CLI e interface com evidências |
@@ -94,7 +95,7 @@ dos artefatos. Até a v0.3, o treino usa um grafo sintético que só valida o ca
 | Fonte | Papel |
 |---|---|
 | [BTS Reporting Carrier On-Time Performance](https://www.transtats.bts.gov/Fields.asp?gnoyr_VQ=FGJ) | Base primária: etapas de voo, **matrícula da aeronave**, horários e causas de atraso |
-| [ANAC VRA](https://www.anac.gov.br/acesso-a-informacao/dados-abertos/areas-de-atuacao/voos-e-operacoes-aereas/voo-regular-ativo-vra/62-voo-regular-ativo-vra) e RIMA | Transferência para o Brasil, depois de medir a cobertura de matrícula |
+| [ANAC VRA](https://www.anac.gov.br/acesso-a-informacao/dados-abertos/areas-de-atuacao/voos-e-operacoes-aereas/voo-regular-ativo-vra/62-voo-regular-ativo-vra) e [Movimentação Aeroportuária](https://www.anac.gov.br/acesso-a-informacao/dados-abertos/areas-de-atuacao/operador-aeroportuario/dados-de-movimentacao-aeroportuaria/60-dados-de-movimentacao-aeroportuaria) (RIMA) | Transferência para o Brasil (v0.5.1): o VRA traz horários e cancelamentos; a matrícula vem do RIMA, com [cobertura medida de 2019 a 2024](docs/data_dictionary/viabilidade-anac.md) |
 | [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/request/download.phtml) (METAR) e DECEA REDEMET | Meteorologia observada e prevista |
 
 O projeto começa pelos EUA porque o BTS identifica a aeronave em cada voo, o que permite reconstruir as rotações. **Só dados reais contam como evidência**: dados artificiais aparecem apenas em testes e na validação do caminho de treino, sempre identificados. Dicionário de dados em [docs/data_dictionary/](docs/data_dictionary).
