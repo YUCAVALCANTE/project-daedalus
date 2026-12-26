@@ -116,6 +116,15 @@ def baixar(raiz: Path, conjunto: str, m: Mes, baixador: Baixador = baixar_https)
     return manifesto
 
 
+def ingerir(lista: list[Mes], raiz: Path, baixador: Baixador = baixar_https, avisar=print) -> None:
+    """Garante os dois arquivos e os manifestos de cada mês. O CSV original já é a camada bronze."""
+    for m in lista:
+        conferir_periodo(m)
+    for m in lista:
+        shas = {c: baixar(raiz, c, m, baixador)["sha256"][:12] for c in (VRA, MOVIMENTACAO)}
+        avisar(f"{m}: " + ", ".join(f"{c} sha256 {sha}…" for c, sha in shas.items()))
+
+
 def _cabecalho(caminho: Path, conjunto: str) -> tuple[str | None, int, list[str]]:
     """Devolve (data de publicação, linhas a pular, colunas). A primeira linha costuma ser `Atualizado em: AAAA-MM-DD`."""
     with open(caminho, encoding="utf-8-sig", errors="replace", newline="") as f:
@@ -130,10 +139,13 @@ def _cabecalho(caminho: Path, conjunto: str) -> tuple[str | None, int, list[str]
     return publicado, pular, colunas
 
 
-def ler(caminho: Path, conjunto: str) -> Iterator[dict[str, str]]:
+def ler(caminho: Path, conjunto: str, usadas: tuple[str, ...] | None = None) -> Iterator[dict[str, str]]:
     """Linhas do CSV como dicionário, só com as colunas usadas. `null` da fonte vira texto vazio."""
+    usadas = usadas or COLUNAS[conjunto]
     _, pular, colunas = _cabecalho(caminho, conjunto)
-    indices = [(c, colunas.index(c)) for c in COLUNAS[conjunto]]
+    if faltando := [c for c in usadas if c not in colunas]:
+        raise ErroIngestao(f"colunas ausentes em {conjunto} ({caminho.name}): {faltando}")
+    indices = [(c, colunas.index(c)) for c in usadas]
     with open(caminho, encoding="utf-8-sig", newline="") as f:
         leitor = csv.reader(f, delimiter=";")
         for _ in range(pular + 1):

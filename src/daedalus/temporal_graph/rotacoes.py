@@ -63,15 +63,17 @@ COLUNAS_SILVER = [
 
 
 def caminho_arestas(pastas: Pastas, m: Mes) -> Path:
-    return pastas.raiz / "silver" / "rotation_edge" / "fonte=bts" / f"ano={m.ano}" / f"mes={m.mes:02d}" / "parte.parquet"
+    return (
+        pastas.raiz / "silver" / "rotation_edge" / f"fonte={pastas.fonte}" / f"ano={m.ano}" / f"mes={m.mes:02d}" / "parte.parquet"
+    )
 
 
 def caminho_recusas(pastas: Pastas, m: Mes) -> Path:
-    return pastas.raiz / "quarantine" / "rotation_edge" / "bts" / f"{m}.parquet"
+    return pastas.raiz / "quarantine" / "rotation_edge" / pastas.fonte / f"{m}.parquet"
 
 
 def caminho_resumo(pastas: Pastas) -> Path:
-    return pastas.raiz / "reports" / "bts" / "rotacoes" / "resumo.json"
+    return pastas.raiz / "reports" / pastas.fonte / "rotacoes" / "resumo.json"
 
 
 def _minutos(fim: pa.ChunkedArray, inicio: pa.ChunkedArray) -> pa.ChunkedArray:
@@ -187,7 +189,7 @@ def _pares(a: pa.Table, b: pa.Table, intervalo_maximo_min: float) -> pa.Table:
             # contexto para auditoria e DPE (fora do contrato canônico)
             "mes": _mes_numero(b["operation_date_local"]),
             "operator_code": b["operator_code"],
-            "airport_iata": b["origin_iata"],
+            "airport_iata": pc.coalesce(b["origin_iata"], b["origin_airport_id"]),  # ICAO se não houver IATA
             "predecessor_operator_code": a["operator_code"],
             "actual_ground_min": solo_real,
             "predecessor_scheduled_arr_utc": a["scheduled_arr_utc"],
@@ -211,7 +213,7 @@ def _chave(meses: list[Mes], pastas: Pastas, intervalo_maximo_min: float) -> dic
     for m in meses:
         caminho = caminho_silver(pastas, m)
         if not caminho.exists():
-            raise FileNotFoundError(f"{caminho} não existe; rode `daedalus silver bts` antes")
+            raise FileNotFoundError(f"{caminho} não existe; rode `daedalus silver {pastas.fonte}` antes")
         meta = pq.read_schema(caminho).metadata or {}
         h.update(json.dumps({k.decode(): v.decode() for k, v in sorted(meta.items())}, sort_keys=True).encode())
     return {

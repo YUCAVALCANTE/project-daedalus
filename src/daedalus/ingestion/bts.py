@@ -110,9 +110,10 @@ def meses(inicio: Mes, fim: Mes) -> list[Mes]:
 
 @dataclass(frozen=True)
 class Pastas:
-    """Layout dos dados a partir de uma raiz (por padrão `data/`)."""
+    """Layout dos dados a partir de uma raiz (por padrão `data/`). `fonte` separa silver, rotações e relatórios por país."""
 
     raiz: Path
+    fonte: str = "bts"
 
     def zip(self, m: Mes) -> Path:
         return self.raiz / "bronze" / "bts" / "zip" / f"{m}.zip"

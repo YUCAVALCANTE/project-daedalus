@@ -1,5 +1,11 @@
 # Changelog
 
+## Dados e rotações do Brasil (26/12/2026)
+
+- `daedalus ingest anac`, `silver anac`, `rotacoes anac` e `auditoria anac`: VRA e RIMA viram `flight_leg` em UTC, com
+  quarentena por motivo, e passam pelas mesmas regras de rotação dos EUA.
+- Primeira execução, de abr/2022 a dez/2024: 2.188.289 arestas aceitas de 2.404.573 pares (91,0%; 95,3% nos domésticos).
+
 ## Página do projeto com visual orgânico (26/12/2026)
 
 - Nova cara para a página nos três idiomas: fundo claro, títulos grandes, um céu de alvorada em gradiente sedoso com o
