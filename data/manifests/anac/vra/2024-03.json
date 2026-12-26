@@ -1,0 +1,10 @@
+{
+  "adquirido_em": "2026-12-25T20:34:25Z",
+  "fonte": "anac_vra",
+  "licenca": "Dados abertos do governo federal (Decreto 8.777/2016); o portal não publica licença por conjunto",
+  "periodo": "2024-03",
+  "publicado_em": "2026-11-28",
+  "sha256": "c21ff60d6085e66e1d7c20841e3bb63f8c7f88c2710047d76070fdf6b62190c2",
+  "tamanho_bytes": 11379526,
+  "url": "https://sistemas.anac.gov.br/dadosabertos/Voos%20e%20opera%C3%A7%C3%B5es%20a%C3%A9reas/Voo%20Regular%20Ativo%20%28VRA%29/2024/03%20-%20Mar%C3%A7o/VRA_20243.csv"
+}

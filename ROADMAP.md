@@ -115,6 +115,43 @@ O XGBoost vence nos quatro horizontes e é o baseline a bater na v0.5. Tabela co
 - [ ] Previsão por quantis (P10/P50/P90) e cobertura
 - [ ] Benchmarks E03–E05 e E08 com intervalo de confiança
 
+### v0.5.1 Brazil Transfer · abr – mai 2027
+
+**Critério de aceite:** Cobertura de matrícula medida, rotações brasileiras auditáveis e resposta à RQ08, mesmo que negativa.
+
+**O que já se sabe (observado, execução de 25/12/2026, [detalhes](docs/data_dictionary/viabilidade-anac.md)):**
+
+- O **VRA** tem horários previstos e reais e cancelamentos, mas **não tem matrícula**. Sozinho, não permite reconstruir rotações.
+- A **Movimentação Aeroportuária** (dados do RIMA) tem um registro por pouso ou decolagem, com **matrícula**
+  (`NR_AERONAVE_MARCAS`), número do voo, horário previsto, calço e toque ([metadados](https://www.anac.gov.br/acesso-a-informacao/dados-abertos/areas-de-atuacao/operador-aeroportuario/dados-de-movimentacao-aeroportuaria/60-dados-de-movimentacao-aeroportuaria)). Cobre 45 a 60
+  aeroportos no recorte, então parte das etapas aparece em uma ponta só.
+- Juntando as duas bases, **98,4%** dos 2.164.856 voos domésticos de abr/2022 a dez/2024 têm matrícula (99,3% em 2024). Os 33
+  meses passam nos limites do [ADR 0009](docs/adr/0009-cobertura-minima-anac.md); antes disso há falhas demais.
+- **Decisão: seguir com o recorte de abr/2022 a dez/2024.** O treino brasileiro fica com abr/2022 a dez/2023 e a validação, com 2024.
+
+**Etapa 1 · Viabilidade** · ✅ concluída em 25/12/2026
+
+- [x] Conferir condições de uso, período disponível e fuso dos horários de cada conjunto, e registrar no catálogo
+- [x] Medir em um mês de 2024 a matrícula ausente e a junção Movimentação × VRA
+- [x] Fixar em ADR o limite mínimo de cobertura, por companhia e aeroporto, antes de medir os outros meses
+- [x] Repetir a medição nos outros meses e decidir entre seguir, restringir o recorte ou parar
+
+**Etapa 2 · Dados e rotações**
+
+- [ ] `daedalus ingest anac` com manifesto e SHA-256
+- [ ] Silver no mesmo contrato `flight_leg`: decolagem e pouso unidos em uma etapa, horários em UTC, quarentena com motivo
+- [ ] Rotações por matrícula com as regras da v0.3 e auditoria comparável à dos EUA
+
+**Etapa 3 · Transferência (RQ08)**
+
+- [ ] DPE calibrado no Brasil e avaliado contra o atraso observado na etapa seguinte
+- [ ] Modelos da v0.4 e v0.5 em três versões: treinados nos EUA, ajustados com dados brasileiros e treinados só no Brasil
+- [ ] Relatório EUA × Brasil com intervalo de confiança e as diferenças de cobertura entre as fontes
+
+**Limitação conhecida:** o Brasil não tem um campo equivalente ao `LateAircraftDelay` identificado até aqui, então a comparação
+feita na v0.3 não se repete. A validação é a mesma dos EUA (2024), com **2025 bloqueado** também no Brasil, mas o
+treino é mais curto e não tem período anterior à pandemia. A comparação precisa usar a mesma janela nos dois países.
+
 ### v0.6 Simulation · mar – mai 2027
 
 **Critério de aceite:** Invariantes do simulador e avaliação fora da calibração.
@@ -181,7 +218,7 @@ discretos · previsão probabilística · engenharia de contexto (RAG e MCP) · 
 
 | Risco | Prob. / impacto | Mitigação |
 |---|---|---|
-| Cobertura insuficiente de VRA/RIMA | alta / alto | Começar pelo BTS; medir a junção antes de expandir |
+| Cobertura insuficiente de matrícula no Brasil (VRA/RIMA) | alta / alto | Começar pelo BTS; medir a junção antes de expandir (v0.5.1, etapa 1) |
 | Matrículas ausentes e trocas de aeronave | média / alto | Flags, validade e abstenção |
 | Vazamento temporal | alta / crítico | Cutoffs, as-of joins, testes e protocolo bloqueado |
 | GNN não supera o baseline | média / médio | Publicar o resultado e manter o modelo simples |

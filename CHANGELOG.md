@@ -16,6 +16,18 @@
 - Testes de vazamento: o futuro é trocado por ruído e nenhuma feature pode mudar. A mesma conferência roda nos dados reais com
   `--conferir`.
 
+## Viabilidade dos dados da ANAC (25/12/2026)
+
+- `daedalus viabilidade anac`: baixa VRA e Movimentação Aeroportuária com manifesto, junta voo a voo e aplica os limites do
+  ADR 0009. Resultado: seguir com o recorte de abr/2022 a dez/2024, em que 98,4% dos voos domésticos têm matrícula.
+- Correção no download, que vale também para o BTS: uma conexão cortada no meio agora é recusada, em vez de virar arquivo e
+  manifesto incompletos.
+
+## Fase do Brasil no roadmap (25/12/2026)
+
+- Nova fase **v0.5.1 Brazil Transfer**: viabilidade, dados e rotações, e transferência EUA–Brasil (RQ08). O VRA não traz
+  matrícula; ela vem da Movimentação Aeroportuária (RIMA).
+
 ## v0.3 Temporal Network concluída (12/12/2026)
 
 - Primeira execução real das rotações e do DPE: 7.424.742 arestas aceitas de 8.068.121 pares (92,0%); DPE contra

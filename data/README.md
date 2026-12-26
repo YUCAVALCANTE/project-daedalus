@@ -87,3 +87,18 @@ daedalus features bts --inicio 2024-07 --fim 2024-07 --conferir   # refaz as con
 
 Regras do corte no [ADR 0010](../docs/adr/0010-divisao-temporal-e-corte.md). As janelas de 3 horas e de 21 dias usam todos os
 voos, mesmo quando a saída é uma amostra. Meses de 2025 são recusados.
+
+## Viabilidade da ANAC (v0.5.1)
+
+```bash
+daedalus viabilidade anac                 # 2019-03 a 2024-12: baixa, mede e aplica o ADR 0009
+daedalus viabilidade anac --descartar     # apaga cada CSV depois de medir
+```
+
+| Caminho | Conteúdo | No Git? |
+|---|---|---|
+| `data/bronze/anac/{vra,movimentacao}/AAAA-MM.csv` | CSV original da ANAC, byte a byte | Não |
+| `data/manifests/anac/{vra,movimentacao}/AAAA-MM.json` | URL, datas, SHA-256, tamanho e condições de uso | **Sim** |
+| `data/reports/anac/viabilidade/*.csv` | Cobertura por mês, e por companhia e origem em 2024 | Não |
+
+Meses de 2025 são recusados. Resultado em [viabilidade-anac.md](../docs/data_dictionary/viabilidade-anac.md).
