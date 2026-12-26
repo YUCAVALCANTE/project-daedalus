@@ -7,11 +7,11 @@ import sys
 from pathlib import Path
 
 from daedalus.data_quality import completude, viabilidade_anac
-from daedalus.evaluation import baselines_partida, particoes
+from daedalus.evaluation import baselines_partida, comparacao_grafo, particoes
 from daedalus.ingestion import anac, bts, silver_anac, silver_bts
-from daedalus.machine_learning import features
+from daedalus.machine_learning import features, features_grafo
 from daedalus.propagation import dpe
-from daedalus.temporal_graph import auditoria, rotacoes
+from daedalus.temporal_graph import auditoria, malha, rotacoes
 
 # Recorte de configs/data_sources/bts.yaml: 2024 com um mês vizinho de cada lado para resolver rotações na borda.
 INICIO_PADRAO, FIM_PADRAO = "2023-12", "2025-01"
@@ -52,10 +52,20 @@ def _parser() -> argparse.ArgumentParser:
     )
     b.add_argument("--conferir", action="store_true", help="só refaz as contas com o futuro adulterado; não grava nada")
     b.add_argument("--dados", type=Path, default=Path("data"), help="pasta raiz dos dados (padrão data/)")
+    g = sub.add_parser("malha", help="grafo de voos da v0.5: rotação observada e inferida, vizinhos de cada voo (ADR 0011)")
+    b = g.add_subparsers(dest="fonte", required=True).add_parser("bts", help="BTS: silver → vetores da malha")
+    _periodo(b, "2018-12", str(particoes.VALIDACAO[1]))
+    b.add_argument("--conferir", action="store_true", help="só refaz as contas com o futuro adulterado; não grava nada")
     e = sub.add_parser("experimento", help="treina e avalia um benchmark; a validação é 2024 e 2025 fica bloqueado")
-    b = e.add_subparsers(dest="benchmark", required=True).add_parser("e01-e02", help="mediana × regressão × XGBoost")
-    b.add_argument("--config", type=Path, default=baselines_partida.CONFIG_PADRAO, help="arquivo TOML do experimento")
-    b.add_argument("--dados", type=Path, default=Path("data"), help="pasta raiz dos dados (padrão data/)")
+    benchmarks = e.add_subparsers(dest="benchmark", required=True)
+    for nome, modulo, ajuda in (
+        ("e01-e02", baselines_partida, "mediana × regressão × XGBoost"),
+        ("e03-e08", comparacao_grafo, "XGBoost × LSTM e redes em grafo, com e sem rotação (E03, E04, E05 e E08)"),
+    ):
+        b = benchmarks.add_parser(nome, help=ajuda)
+        b.add_argument("--config", type=Path, default=modulo.CONFIG_PADRAO, help="arquivo TOML do experimento")
+        b.add_argument("--dados", type=Path, default=Path("data"), help="pasta raiz dos dados (padrão data/)")
+        b.set_defaults(modulo=modulo)
     v = sub.add_parser("viabilidade", help="mede se a matrícula pode ser recuperada voo a voo (ADR 0009)")
     a = v.add_subparsers(dest="fonte", required=True).add_parser("anac", help="ANAC: VRA × Movimentação Aeroportuária")
     _periodo(a, str(anac.PRIMEIRO_MES), str(anac.ULTIMO_MES))
@@ -108,6 +118,17 @@ def _features_bts(lista: list[bts.Mes], raiz: Path, fracao: float, conferir: boo
         print(f"{m} ({r['particao']}): features {situacao}; {r['etapas']} etapas; gravadas: {gravadas}")
 
 
+def _malha_bts(lista: list[bts.Mes], pastas: bts.Pastas, conferir: bool) -> None:
+    if conferir:
+        print(f"sem vazamento em {features_grafo.conferir_meses(lista, pastas)} linhas comparadas")
+        return
+    situacao, r = malha.gerar(lista, pastas)
+    print(f"malha {situacao}: {r['etapas']} etapas")
+    for m, c in r["por_mes"].items():
+        if "acerto" in c:
+            print(f"{m}: rotação inferida acerta {100 * c['acerto']:.1f}% de {c['voos_com_rotacao']} voos")
+
+
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     try:
@@ -115,7 +136,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"relatório: {dpe.gerar(_intervalo(args.calibracao), _intervalo(args.avaliacao), bts.Pastas(args.dados))}")
             return 0
         if args.comando == "experimento":
-            print(f"relatório: {baselines_partida.executar(args.config, bts.Pastas(args.dados))}")
+            print(f"relatório: {args.modulo.executar(args.config, bts.Pastas(args.dados))}")
             return 0
         inicio, fim = bts.Mes.de_texto(args.inicio), bts.Mes.de_texto(args.fim)
         pastas = bts.Pastas(args.dados, args.fonte)
@@ -129,6 +150,8 @@ def main(argv: list[str] | None = None) -> int:
             _rotacoes(inicio, fim, pastas)
         elif args.comando == "features":
             _features_bts(bts.meses(inicio, fim), args.dados, args.fracao_treino, args.conferir)
+        elif args.comando == "malha":
+            _malha_bts(bts.meses(inicio, fim), pastas, args.conferir)
         elif args.comando == "auditoria":
             print(f"relatório: {auditoria.gerar(bts.meses(inicio, fim), pastas)}")
         elif args.comando == "viabilidade":

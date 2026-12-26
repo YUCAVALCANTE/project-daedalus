@@ -142,44 +142,53 @@ class Regressao:
 
 
 class XGBoost:
-    """Árvores com boosting. A rodada de parada sai do fim do treino; o modelo final usa o treino inteiro."""
+    """Árvores com boosting. A rodada de parada sai do fim do treino; o modelo final usa o treino inteiro.
 
-    def __init__(self, rodadas_maximas: int, paciencia: int, semente: int, **parametros):
-        self.rodadas_maximas, self.paciencia = rodadas_maximas, paciencia
+    `extra` são colunas a mais, na ordem de `nomes_extra` (v0.5: features de grafo). Com `quantis`, um terceiro modelo prevê P10,
+    P50 e P90.
+    """
+
+    def __init__(self, rodadas_maximas: int, paciencia: int, semente: int, nomes_extra=(), quantis=(), **parametros):
+        self.rodadas_maximas, self.paciencia, self.quantis = rodadas_maximas, paciencia, tuple(quantis)
+        self.colunas = [*colunas_de_entrada(), *nomes_extra]
         self.parametros = {**parametros, "tree_method": "hist", "seed": semente}
 
-    def _matriz(self, t: pa.Table) -> np.ndarray:
-        x = np.empty((t.num_rows, len(colunas_de_entrada())), np.float32)
+    def _matriz(self, t: pa.Table, extra: np.ndarray | None) -> np.ndarray:
+        x = np.empty((t.num_rows, len(self.colunas)), np.float32)
         for k, c in enumerate(colunas_de_entrada()):
             if c == "operator_code":
                 codigos = pc.index_in(t[c], value_set=pa.array(self.companhias, pa.string()))
                 x[:, k] = pc.cast(codigos, pa.float32()).to_numpy()  # companhia nova → ausente
             else:
                 x[:, k] = t[c].to_numpy()
+        if len(self.colunas) > len(colunas_de_entrada()):
+            x[:, len(colunas_de_entrada()) :] = extra
         return x
 
     def _dados(self, x: np.ndarray, y: np.ndarray | None = None, ref=None):
         import xgboost as xgb
 
-        nomes = colunas_de_entrada()
         opcoes = {
             "label": y,
-            "feature_names": nomes,
-            "feature_types": ["c" if c == "operator_code" else "q" for c in nomes],
+            "feature_names": self.colunas,
+            "feature_types": ["c" if c == "operator_code" else "q" for c in self.colunas],
             "enable_categorical": True,
         }
         return xgb.QuantileDMatrix(x, ref=ref, **opcoes)
 
-    def treinar(self, t: pa.Table, parada: np.ndarray) -> XGBoost:
+    def treinar(self, t: pa.Table, parada: np.ndarray, extra: np.ndarray | None = None) -> XGBoost:
         """`parada` marca as linhas do fim do treino que só decidem o número de rodadas."""
         import xgboost as xgb
 
         self.companhias = sorted(pc.unique(t["operator_code"]).to_pylist())
-        x, y = self._matriz(t), alvo(t)
+        x, y = self._matriz(t, extra), alvo(t)
         alvos = {
             "atraso": (y, {"objective": "reg:absoluteerror", "eval_metric": "mae"}),
             "prob": ((y >= ATRASO_LIMITE).astype(np.float32), {"objective": "binary:logistic", "eval_metric": "aucpr"}),
         }
+        if self.quantis:
+            objetivo = {"objective": "reg:quantileerror", "quantile_alpha": list(self.quantis), "eval_metric": "quantile"}
+            alvos["quantis"] = (y, objetivo)
         self.modelos, self.rodadas = {}, {}
         for nome, (rotulo, objetivo) in alvos.items():
             parametros = {**self.parametros, **objetivo}
@@ -194,10 +203,15 @@ class XGBoost:
             self.modelos[nome] = xgb.train(parametros, self._dados(x, rotulo), self.rodadas[nome])
         return self
 
-    def prever(self, t: pa.Table) -> tuple[np.ndarray, np.ndarray]:
-        x = self._matriz(t)
-        opcoes = {"validate_features": False}
-        return tuple(self.modelos[n].inplace_predict(x, **opcoes).astype(np.float64) for n in ("atraso", "prob"))
+    def prever(self, t: pa.Table, extra: np.ndarray | None = None) -> tuple[np.ndarray, ...]:
+        """Atraso, probabilidade e, se pedidos, os quantis [voos, quantis] em ordem crescente."""
+        partes = []
+        for i in range(0, t.num_rows, 1_000_000):  # em blocos, para a matriz de 2024 não precisar caber inteira
+            s = slice(i, i + 1_000_000)
+            x = self._matriz(t.slice(i, 1_000_000), None if extra is None else extra[s])
+            partes.append([m.inplace_predict(x, validate_features=False).astype(np.float64) for m in self.modelos.values()])
+        p = [np.concatenate(q) for q in zip(*partes, strict=True)]
+        return (*p[:2], *(np.sort(q, axis=1) for q in p[2:]))
 
     def importancia(self, nome: str = "atraso") -> dict[str, float]:
         ganho = self.modelos[nome].get_score(importance_type="total_gain")

@@ -18,7 +18,7 @@
   "btn_roadmap": "Hoja de ruta completa",
   "btn_proposta": "Propuesta técnica (v0.1, PT)",
   "aviso_titulo": "Estado: investigación en curso.",
-  "aviso_texto": "Las fases v0.2 a v0.4 ya se ejecutaron sobre datos reales del BTS (resultados en la hoja de ruta); las redes de grafos, la simulación y la fase de Brasil vienen después. Las cifras de abajo son estadísticas oficiales del BTS, no resultados de Daedalus.",
+  "aviso_texto": "Las fases v0.2 a v0.5 ya se ejecutaron sobre datos reales del BTS (resultados en la hoja de ruta); la simulación y la fase de Brasil vienen después. Las cifras de abajo son estadísticas oficiales del BTS, no resultados de Daedalus.",
   "problema_titulo": "Un vuelo retrasado rara vez se retrasa solo",
   "problema_sub": "La misma aeronave hace el tramo siguiente. Si el tiempo en tierra no absorbe el retraso, este pasa adelante y puede acumularse a lo largo del día. Predecir un vuelo aislado no es lo mismo que entender esa cascada. En EE. UU., ene–sep de 2026:",
   "tile1_num": "5,30 M",

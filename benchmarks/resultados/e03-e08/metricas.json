@@ -1,0 +1,2183 @@
+{
+  "config": {
+    "bootstrap": {
+      "reamostras": 2000
+    },
+    "horizonte_principal": 60,
+    "outros_horizontes": [
+      30,
+      120,
+      180
+    ],
+    "rede": {
+      "decaimento": 0.0001,
+      "dropout": 0.1,
+      "epocas": 4,
+      "lote": 4096,
+      "oculta": 64,
+      "taxa": 0.01
+    },
+    "selecao_inicio": "2023-07",
+    "sementes": [
+      42,
+      43,
+      44
+    ],
+    "xgboost": {
+      "colsample_bytree": 0.8,
+      "eta": 0.1,
+      "max_depth": 8,
+      "min_child_weight": 50,
+      "paciencia": 20,
+      "rodadas_maximas": 1000,
+      "subsample": 0.8
+    }
+  },
+  "por_horizonte": {
+    "120": {
+      "comparacoes": [
+        {
+          "benchmark": "E03",
+          "de": "xgboost",
+          "mae_diferenca": -0.22282421206514513,
+          "mae_ic95": [
+            -0.24320476804561036,
+            -0.20296440074976657
+          ],
+          "para": "lstm",
+          "pr_auc_diferenca": 0.0028283540973174093,
+          "pr_auc_ic95": [
+            0.0023354204422916303,
+            0.0033316923445245086
+          ]
+        },
+        {
+          "benchmark": "E04",
+          "de": "xgboost_grafo",
+          "mae_diferenca": -0.2619517209501794,
+          "mae_ic95": [
+            -0.2850165602700036,
+            -0.2395155426550058
+          ],
+          "para": "gat",
+          "pr_auc_diferenca": 0.006839079633077727,
+          "pr_auc_ic95": [
+            0.006398537302370827,
+            0.0073243177923246385
+          ]
+        },
+        {
+          "benchmark": "Grafo no XGBoost",
+          "de": "xgboost",
+          "mae_diferenca": -1.1702947009449858,
+          "mae_ic95": [
+            -1.2848240530288613,
+            -1.0663153147074058
+          ],
+          "para": "xgboost_grafo",
+          "pr_auc_diferenca": 0.09292638313830448,
+          "pr_auc_ic95": [
+            0.08792556989069839,
+            0.09864887399463373
+          ]
+        }
+      ],
+      "resultados": [
+        {
+          "horizonte_min": 120,
+          "mae_ic95": [
+            16.230788217822244,
+            18.902923894760818
+          ],
+          "mae_min": 17.53909403340205,
+          "mae_por_semente": [
+            17.53909403340205
+          ],
+          "modelo": "xgboost",
+          "pr_auc": 0.5050331692755049,
+          "pr_auc_ic95": [
+            0.47321295173250555,
+            0.5330086557164422
+          ],
+          "rmse_min": 54.827788817036975,
+          "sementes": [
+            42
+          ],
+          "treino": [
+            {
+              "importancia": {
+                "cheg_origem_atraso_medio": 0.005730600347263489,
+                "cheg_origem_cia_atraso_medio": 0.003224908638801849,
+                "cheg_origem_cia_fracao_15": 0.002280782000161498,
+                "cheg_origem_cia_n": 0.0027779461314940343,
+                "cheg_origem_fracao_15": 0.0037919361161750254,
+                "cheg_origem_n": 0.014833459006664176,
+                "espera_origem_cia_min_medio": 0.013970473523643152,
+                "espera_origem_cia_n": 0.021723789236429362,
+                "espera_origem_min_medio": 0.0055530752898513905,
+                "espera_origem_n": 0.046543304904847614,
+                "hist_cia_atraso_medio": 0.0020237037183715796,
+                "hist_cia_fracao_15": 0.0028953005354955303,
+                "hist_cia_n": 0.02448955403632342,
+                "hist_destino_atraso_medio": 0.0012663239047684984,
+                "hist_destino_fracao_15": 0.0011006426648343625,
+                "hist_destino_n": 0.00976420139930223,
+                "hist_origem_atraso_medio": 0.0017548121072763245,
+                "hist_origem_fracao_15": 0.0020290926871523647,
+                "hist_origem_n": 0.006483104733525355,
+                "hist_rota_cia_atraso_medio": 0.025560443394002725,
+                "hist_rota_cia_fracao_15": 0.06884883474171055,
+                "hist_rota_cia_n": 0.004967078942561089,
+                "operator_code": 0.021191942564001393,
+                "part_cia_atraso_medio": 0.008189925642795814,
+                "part_cia_fracao_15": 0.016475674473035978,
+                "part_cia_n": 0.009489169403233168,
+                "part_destino_atraso_medio": 0.01608184929924537,
+                "part_destino_fracao_15": 0.026843692322003884,
+                "part_destino_n": 0.018166034181339524,
+                "part_origem_atraso_medio": 0.006464456961021906,
+                "part_origem_cia_atraso_medio": 0.051869893946342734,
+                "part_origem_cia_fracao_15": 0.05488452585956537,
+                "part_origem_cia_n": 0.0022233945483732804,
+                "part_origem_fracao_15": 0.012730939944699295,
+                "part_origem_n": 0.005039025133344367,
+                "prog_chegadas_origem": 0.0027079342980016606,
+                "prog_dia_semana": 0.002625512237090213,
+                "prog_duracao_min": 0.047184766407890336,
+                "prog_hora_local": 0.05614811226146693,
+                "prog_mes": 0.004363432422578443,
+                "prog_partidas_origem": 0.007153575967345927,
+                "vindo_origem_cia_atraso_medio": 0.18897328341246764,
+                "vindo_origem_cia_fracao_15": 0.1512518013461884,
+                "vindo_origem_cia_n": 0.018327689307312735
+              },
+              "rodadas": {
+                "atraso": 236,
+                "prob": 163
+              }
+            }
+          ],
+          "vies_min": -10.230478439277311,
+          "voos_treino": 4357679,
+          "voos_validacao": 6986087
+        },
+        {
+          "cobertura": 0.7726638674840437,
+          "horizonte_min": 120,
+          "largura_min": 42.287097323276946,
+          "mae_ic95": [
+            16.024642762897237,
+            18.666653477763248
+          ],
+          "mae_min": 17.316269821336906,
+          "mae_por_semente": [
+            17.316269821336906
+          ],
+          "modelo": "lstm",
+          "pinball_min": 6.6101840469955535,
+          "pr_auc": 0.5078615233728223,
+          "pr_auc_ic95": [
+            0.4761133785160375,
+            0.5358820657432851
+          ],
+          "rmse_min": 54.9585744041691,
+          "sementes": [
+            42
+          ],
+          "treino": [
+            {
+              "dispositivo": "cpu",
+              "memoria_bytes_por_voo": 107945,
+              "parametros": 50352,
+              "perda_por_epoca": [
+                2.34305,
+                2.28585,
+                2.27391,
+                2.26481
+              ],
+              "treino_s": 615.9
+            }
+          ],
+          "vies_min": -11.598858354089874,
+          "voos_treino": 4357679,
+          "voos_validacao": 6986087
+        },
+        {
+          "horizonte_min": 120,
+          "mae_ic95": [
+            15.165491266909473,
+            17.643621570054666
+          ],
+          "mae_min": 16.368799332457066,
+          "mae_por_semente": [
+            16.368799332457066
+          ],
+          "modelo": "xgboost_grafo",
+          "pr_auc": 0.5979595524138094,
+          "pr_auc_ic95": [
+            0.5711965476926834,
+            0.6215478312202156
+          ],
+          "rmse_min": 53.05800970848151,
+          "sementes": [
+            42
+          ],
+          "treino": [
+            {
+              "importancia": {
+                "cheg_origem_atraso_medio": 0.002939672602323331,
+                "cheg_origem_cia_atraso_medio": 0.001564186379412372,
+                "cheg_origem_cia_fracao_15": 0.0008265110987453427,
+                "cheg_origem_cia_n": 0.003520083961106407,
+                "cheg_origem_fracao_15": 0.0010224631570678192,
+                "cheg_origem_n": 0.005706626200283512,
+                "espera_origem_cia_min_medio": 0.008123513174096368,
+                "espera_origem_cia_n": 0.014535641657047169,
+                "espera_origem_min_medio": 0.0027548729382972617,
+                "espera_origem_n": 0.013915891055079186,
+                "hist_cia_atraso_medio": 0.0009945070244527284,
+                "hist_cia_fracao_15": 0.0020060325519222905,
+                "hist_cia_n": 0.016409319004177133,
+                "hist_destino_atraso_medio": 0.0005450766671777409,
+                "hist_destino_fracao_15": 0.0004154572821640379,
+                "hist_destino_n": 0.004844149782682812,
+                "hist_origem_atraso_medio": 0.0007252092076831349,
+                "hist_origem_fracao_15": 0.0008138698076769613,
+                "hist_origem_n": 0.003064209873616258,
+                "hist_rota_cia_atraso_medio": 0.01458384864677822,
+                "hist_rota_cia_fracao_15": 0.027347532164229124,
+                "hist_rota_cia_n": 0.0017223203267969173,
+                "operator_code": 0.012920213666872939,
+                "part_cia_atraso_medio": 0.0036577407384010044,
+                "part_cia_fracao_15": 0.005597668965475978,
+                "part_cia_n": 0.007549798153677284,
+                "part_destino_atraso_medio": 0.009434110548962309,
+                "part_destino_fracao_15": 0.010076519034287959,
+                "part_destino_n": 0.014311240213493386,
+                "part_origem_atraso_medio": 0.0026586493807648185,
+                "part_origem_cia_atraso_medio": 0.03060498207913044,
+                "part_origem_cia_fracao_15": 0.01997737134603467,
+                "part_origem_cia_n": 0.001688081433638876,
+                "part_origem_fracao_15": 0.011577788911471206,
+                "part_origem_n": 0.0023654800316199264,
+                "prog_chegadas_origem": 0.0009300962251787567,
+                "prog_dia_semana": 0.0012109813659139325,
+                "prog_duracao_min": 0.008701888713086997,
+                "prog_hora_local": 0.020750521600780083,
+                "prog_mes": 0.0023876055311533185,
+                "prog_partidas_origem": 0.005375210290858964,
+                "rot1_atraso_min": 0.048633545487862556,
+                "rot1_atraso_partida": 0.012675940548440085,
+                "rot1_chegou": 0.00021889185669445507,
+                "rot1_folga": 0.08739118892163059,
+                "rot1_partiu": 0.0176539725669218,
+                "rot1_solo": 0.027383428525753935,
+                "rot2_atraso_min": 0.0047591687624632135,
+                "rot2_atraso_partida": 0.004438132675989579,
+                "rot2_chegou": 0.0009085759716128795,
+                "rot2_folga": 0.002957321358725143,
+                "rot2_partiu": 0.006109900633005627,
+                "rot2_solo": 0.0028779965012328476,
+                "rot_fonte": 0.011264444142868353,
+                "rot_propagado": 0.27555644390847456,
+                "rot_viz_chegando_propagado": 0.0011029460823077039,
+                "rot_viz_saindo_propagado": 0.0030939519180114027,
+                "vindo_origem_cia_atraso_medio": 0.07275609716863034,
+                "vindo_origem_cia_fracao_15": 0.03782402963700128,
+                "vindo_origem_cia_n": 0.02232688019525087,
+                "viz_chegando_atraso": 0.029294193285361394,
+                "viz_chegando_em_solo": 0.006473588573126317,
+                "viz_chegando_fora_solo": 0.004130916967855564,
+                "viz_chegando_n": 0.003616714616132443,
+                "viz_chegando_pior": 0.007101897859869796,
+                "viz_recentes_12_atraso": 0.0015027370897826044,
+                "viz_recentes_12_n": 9.61216896927841e-05,
+                "viz_recentes_3_atraso": 0.0014503343372716747,
+                "viz_saindo_atraso": 0.0025072248985614047,
+                "viz_saindo_n": 0.0009288762619959173,
+                "viz_saindo_partiu": 0.0024305671112199887,
+                "viz_saindo_vencido": 0.00037702765263394596
+              },
+              "rodadas": {
+                "atraso": 254,
+                "prob": 144
+              }
+            }
+          ],
+          "vies_min": -9.217655725455591,
+          "voos_treino": 4357679,
+          "voos_validacao": 6986087
+        },
+        {
+          "cobertura": 0.772192072615185,
+          "horizonte_min": 120,
+          "largura_min": 38.755376399697404,
+          "mae_ic95": [
+            14.922705078612557,
+            17.36041759085986
+          ],
+          "mae_min": 16.106847611506886,
+          "mae_por_semente": [
+            16.106847611506886
+          ],
+          "modelo": "gat",
+          "pinball_min": 6.11078710746254,
+          "pr_auc": 0.6047986320468871,
+          "pr_auc_ic95": [
+            0.5783281436975954,
+            0.6281787757758764
+          ],
+          "rmse_min": 53.00803623826543,
+          "sementes": [
+            42
+          ],
+          "treino": [
+            {
+              "dispositivo": "cpu",
+              "memoria_bytes_por_voo": 106543,
+              "parametros": 56688,
+              "perda_por_epoca": [
+                2.20447,
+                2.11224,
+                2.0961,
+                2.08236
+              ],
+              "treino_s": 1063.3
+            }
+          ],
+          "vies_min": -10.229885486645815,
+          "voos_treino": 4357679,
+          "voos_validacao": 6986087
+        }
+      ],
+      "rotacao_inferida": {
+        "acerto": 0.5692390181466708,
+        "acerto_repetida": 0.5870270950318087,
+        "acerto_ultima_chegada": 0.34594364636927866,
+        "parcela_repetida": 0.9262225662444298,
+        "parcela_ultima_chegada": 0.07377292804520377,
+        "voos_com_rotacao": 6436277
+      },
+      "taxa_atrasados": 0.20657329346170467
+    },
+    "180": {
+      "comparacoes": [
+        {
+          "benchmark": "E03",
+          "de": "xgboost",
+          "mae_diferenca": -0.25161527105093384,
+          "mae_ic95": [
+            -0.27616607479223443,
+            -0.22798810142219175
+          ],
+          "para": "lstm",
+          "pr_auc_diferenca": 0.002550897054419854,
+          "pr_auc_ic95": [
+            0.0018953081729154275,
+            0.003153360877999544
+          ]
+        },
+        {
+          "benchmark": "E04",
+          "de": "xgboost_grafo",
+          "mae_diferenca": -0.27438120056230275,
+          "mae_ic95": [
+            -0.2990415536692471,
+            -0.25046243265875
+          ],
+          "para": "gat",
+          "pr_auc_diferenca": 0.006538873111424981,
+          "pr_auc_ic95": [
+            0.006080585651163243,
+            0.007080117397039495
+          ]
+        },
+        {
+          "benchmark": "Grafo no XGBoost",
+          "de": "xgboost",
+          "mae_diferenca": -0.7220612093531358,
+          "mae_ic95": [
+            -0.7957008706382774,
+            -0.652778839239145
+          ],
+          "para": "xgboost_grafo",
+          "pr_auc_diferenca": 0.06715950469689363,
+          "pr_auc_ic95": [
+            0.06371225694241126,
+            0.0711843087902124
+          ]
+        }
+      ],
+      "resultados": [
+        {
+          "horizonte_min": 180,
+          "mae_ic95": [
+            16.569031398580563,
+            19.328571945197126
+          ],
+          "mae_min": 17.916822804779315,
+          "mae_por_semente": [
+            17.916822804779315
+          ],
+          "modelo": "xgboost",
+          "pr_auc": 0.4703348091525679,
+          "pr_auc_ic95": [
+            0.4379005041980793,
+            0.49888970145997796
+          ],
+          "rmse_min": 55.44161335483111,
+          "sementes": [
+            42
+          ],
+          "treino": [
+            {
+              "importancia": {
+                "cheg_origem_atraso_medio": 0.007585913298717999,
+                "cheg_origem_cia_atraso_medio": 0.0024314757729063203,
+                "cheg_origem_cia_fracao_15": 0.0011782990611211234,
+                "cheg_origem_cia_n": 0.0023461021795055915,
+                "cheg_origem_fracao_15": 0.003945403191643357,
+                "cheg_origem_n": 0.01774835297868986,
+                "espera_origem_cia_min_medio": 0.013492915257966653,
+                "espera_origem_cia_n": 0.03369986895780213,
+                "espera_origem_min_medio": 0.0058902467696363625,
+                "espera_origem_n": 0.05663224148126033,
+                "hist_cia_atraso_medio": 0.0016004722066901554,
+                "hist_cia_fracao_15": 0.0038539542196410486,
+                "hist_cia_n": 0.0307660715839793,
+                "hist_destino_atraso_medio": 0.0011101060780452066,
+                "hist_destino_fracao_15": 0.0008120720011508334,
+                "hist_destino_n": 0.008974699386423758,
+                "hist_origem_atraso_medio": 0.001403353227688878,
+                "hist_origem_fracao_15": 0.0017803964976836396,
+                "hist_origem_n": 0.0052294317465579965,
+                "hist_rota_cia_atraso_medio": 0.03261855457415745,
+                "hist_rota_cia_fracao_15": 0.09867046627908431,
+                "hist_rota_cia_n": 0.004101725903761174,
+                "operator_code": 0.020871015173952498,
+                "part_cia_atraso_medio": 0.010671067739505713,
+                "part_cia_fracao_15": 0.019400504359603048,
+                "part_cia_n": 0.016069355112973898,
+                "part_destino_atraso_medio": 0.019035239989965876,
+                "part_destino_fracao_15": 0.024450652693101312,
+                "part_destino_n": 0.01683851438778043,
+                "part_origem_atraso_medio": 0.005849251870079622,
+                "part_origem_cia_atraso_medio": 0.12590739046896313,
+                "part_origem_cia_fracao_15": 0.04681049615046832,
+                "part_origem_cia_n": 0.0015708064083518568,
+                "part_origem_fracao_15": 0.010857599099151898,
+                "part_origem_n": 0.0033560348132001126,
+                "prog_chegadas_origem": 0.0023146352961410364,
+                "prog_dia_semana": 0.004308869394798306,
+                "prog_duracao_min": 0.026999205001481442,
+                "prog_hora_local": 0.05678123143733568,
+                "prog_mes": 0.00537198545464609,
+                "prog_partidas_origem": 0.007906572701509124,
+                "vindo_origem_cia_atraso_medio": 0.1331871979422273,
+                "vindo_origem_cia_fracao_15": 0.09626570685825271,
+                "vindo_origem_cia_n": 0.009304544992397128
+              },
+              "rodadas": {
+                "atraso": 110,
+                "prob": 131
+              }
+            }
+          ],
+          "vies_min": -10.664952630167948,
+          "voos_treino": 4357679,
+          "voos_validacao": 6986087
+        },
+        {
+          "cobertura": 0.7721935040316561,
+          "horizonte_min": 180,
+          "largura_min": 43.52548386903449,
+          "mae_ic95": [
+            16.33261505552149,
+            19.065127164307615
+          ],
+          "mae_min": 17.66520753372838,
+          "mae_por_semente": [
+            17.66520753372838
+          ],
+          "modelo": "lstm",
+          "pinball_min": 6.76510916521187,
+          "pr_auc": 0.4728857062069878,
+          "pr_auc_ic95": [
+            0.4404242742434636,
+            0.501815403976664
+          ],
+          "rmse_min": 55.59623115174296,
+          "sementes": [
+            42
+          ],
+          "treino": [
+            {
+              "dispositivo": "cpu",
+              "memoria_bytes_por_voo": 107945,
+              "parametros": 50352,
+              "perda_por_epoca": [
+                2.38441,
+                2.33519,
+                2.32482,
+                2.31686
+              ],
+              "treino_s": 536.3
+            }
+          ],
+          "vies_min": -12.117890011623071,
+          "voos_treino": 4357679,
+          "voos_validacao": 6986087
+        },
+        {
+          "horizonte_min": 180,
+          "mae_ic95": [
+            15.910539118231206,
+            18.544400928257822
+          ],
+          "mae_min": 17.19476159542618,
+          "mae_por_semente": [
+            17.19476159542618
+          ],
+          "modelo": "xgboost_grafo",
+          "pr_auc": 0.5374943138494616,
+          "pr_auc_ic95": [
+            0.5083773316244015,
+            0.5632022331538826
+          ],
+          "rmse_min": 54.316121007066556,
+          "sementes": [
+            42
+          ],
+          "treino": [
+            {
+              "importancia": {
+                "cheg_origem_atraso_medio": 0.005016487414322424,
+                "cheg_origem_cia_atraso_medio": 0.0019370574935473198,
+                "cheg_origem_cia_fracao_15": 0.0007188916818236551,
+                "cheg_origem_cia_n": 0.002939867386368411,
+                "cheg_origem_fracao_15": 0.0027640997572385938,
+                "cheg_origem_n": 0.008457432048886916,
+                "espera_origem_cia_min_medio": 0.011426543277270652,
+                "espera_origem_cia_n": 0.022719294976885667,
+                "espera_origem_min_medio": 0.004275835203796477,
+                "espera_origem_n": 0.024536678149641975,
+                "hist_cia_atraso_medio": 0.001371848326402806,
+                "hist_cia_fracao_15": 0.004380903610548237,
+                "hist_cia_n": 0.020749393851982045,
+                "hist_destino_atraso_medio": 0.000603873999347169,
+                "hist_destino_fracao_15": 0.0006497274610207459,
+                "hist_destino_n": 0.004884092889298869,
+                "hist_origem_atraso_medio": 0.0010850461376831313,
+                "hist_origem_fracao_15": 0.00119959622771079,
+                "hist_origem_n": 0.0038811247053456904,
+                "hist_rota_cia_atraso_medio": 0.024912544889166055,
+                "hist_rota_cia_fracao_15": 0.04918088399887723,
+                "hist_rota_cia_n": 0.0025608988520762163,
+                "operator_code": 0.016564553372597827,
+                "part_cia_atraso_medio": 0.0049742272391589066,
+                "part_cia_fracao_15": 0.016925197485160727,
+                "part_cia_n": 0.010269818379670165,
+                "part_destino_atraso_medio": 0.011969989636943065,
+                "part_destino_fracao_15": 0.013235247116042787,
+                "part_destino_n": 0.011648085055768748,
+                "part_origem_atraso_medio": 0.0025941973481182668,
+                "part_origem_cia_atraso_medio": 0.052512560176033486,
+                "part_origem_cia_fracao_15": 0.024323863726033297,
+                "part_origem_cia_n": 0.0019651728442894975,
+                "part_origem_fracao_15": 0.009526512569491679,
+                "part_origem_n": 0.0020588004926867607,
+                "prog_chegadas_origem": 0.0011030294108981124,
+                "prog_dia_semana": 0.0024070038560073366,
+                "prog_duracao_min": 0.01191162022662347,
+                "prog_hora_local": 0.028746055533051946,
+                "prog_mes": 0.004071787263222221,
+                "prog_partidas_origem": 0.005703592313763324,
+                "rot1_atraso_min": 0.0378600658587013,
+                "rot1_atraso_partida": 0.009371787434255359,
+                "rot1_chegou": 5.165638720291093e-05,
+                "rot1_folga": 0.05152629615289575,
+                "rot1_partiu": 0.01936272440674243,
+                "rot1_solo": 0.022735926217067225,
+                "rot2_atraso_min": 0.012633371764557241,
+                "rot2_atraso_partida": 0.008791020827727019,
+                "rot2_chegou": 0.0008570548848284555,
+                "rot2_folga": 0.007442439519189166,
+                "rot2_partiu": 0.0024239272233624425,
+                "rot2_solo": 0.003418915488923512,
+                "rot_fonte": 0.009205912556243057,
+                "rot_propagado": 0.20820337803121622,
+                "rot_viz_chegando_propagado": 0.0011104390810404933,
+                "rot_viz_saindo_propagado": 0.00855186426976596,
+                "vindo_origem_cia_atraso_medio": 0.052930985887464796,
+                "vindo_origem_cia_fracao_15": 0.03601190484279005,
+                "vindo_origem_cia_n": 0.019372371273039594,
+                "viz_chegando_atraso": 0.02236040807374415,
+                "viz_chegando_em_solo": 0.0029456178897709377,
+                "viz_chegando_fora_solo": 0.0026861415970040503,
+                "viz_chegando_n": 0.006982645576445371,
+                "viz_chegando_pior": 0.012043233967298858,
+                "viz_recentes_12_atraso": 0.0019575346302092137,
+                "viz_recentes_12_n": 0.00012565070030337108,
+                "viz_recentes_3_atraso": 0.0018292516728778555,
+                "viz_saindo_atraso": 0.0015450310524528588,
+                "viz_saindo_n": 0.0003906623750448543,
+                "viz_saindo_partiu": 0.0018391340861616035,
+                "viz_saindo_vencido": 0.000669209886871198
+              },
+              "rodadas": {
+                "atraso": 210,
+                "prob": 140
+              }
+            }
+          ],
+          "vies_min": -9.995167164044695,
+          "voos_treino": 4357679,
+          "voos_validacao": 6986087
+        },
+        {
+          "cobertura": 0.7700957631933298,
+          "horizonte_min": 180,
+          "largura_min": 40.99915426567838,
+          "mae_ic95": [
+            15.654540946045007,
+            18.254195468831416
+          ],
+          "mae_min": 16.920380394863876,
+          "mae_por_semente": [
+            16.920380394863876
+          ],
+          "modelo": "gat",
+          "pinball_min": 6.438947917186818,
+          "pr_auc": 0.5440331869608865,
+          "pr_auc_ic95": [
+            0.5146723222692299,
+            0.5698922843783603
+          ],
+          "rmse_min": 54.315832723257515,
+          "sementes": [
+            42
+          ],
+          "treino": [
+            {
+              "dispositivo": "cpu",
+              "memoria_bytes_por_voo": 106543,
+              "parametros": 56688,
+              "perda_por_epoca": [
+                2.30069,
+                2.22573,
+                2.20994,
+                2.19775
+              ],
+              "treino_s": 1108.1
+            }
+          ],
+          "vies_min": -11.206685753255645,
+          "voos_treino": 4357679,
+          "voos_validacao": 6986087
+        }
+      ],
+      "rotacao_inferida": {
+        "acerto": 0.5692390181466708,
+        "acerto_repetida": 0.5870270950318087,
+        "acerto_ultima_chegada": 0.34594364636927866,
+        "parcela_repetida": 0.9262225662444298,
+        "parcela_ultima_chegada": 0.07377292804520377,
+        "voos_com_rotacao": 6436277
+      },
+      "taxa_atrasados": 0.20657329346170467
+    },
+    "30": {
+      "comparacoes": [
+        {
+          "benchmark": "E03",
+          "de": "xgboost",
+          "mae_diferenca": -0.19146447747364093,
+          "mae_ic95": [
+            -0.21036726708679687,
+            -0.17327970166371282
+          ],
+          "para": "lstm",
+          "pr_auc_diferenca": -0.0008821561631661146,
+          "pr_auc_ic95": [
+            -0.0012673651304467043,
+            -0.0005068224021507947
+          ]
+        },
+        {
+          "benchmark": "E04",
+          "de": "xgboost_grafo",
+          "mae_diferenca": -0.1932931048783484,
+          "mae_ic95": [
+            -0.21229900248831335,
+            -0.1746092708412977
+          ],
+          "para": "gat",
+          "pr_auc_diferenca": 0.004133358823166011,
+          "pr_auc_ic95": [
+            0.003719585183848839,
+            0.004587299260734551
+          ]
+        },
+        {
+          "benchmark": "Grafo no XGBoost",
+          "de": "xgboost",
+          "mae_diferenca": -1.7041248374901734,
+          "mae_ic95": [
+            -1.8538870964081446,
+            -1.569481360598897
+          ],
+          "para": "xgboost_grafo",
+          "pr_auc_diferenca": 0.10028886290474848,
+          "pr_auc_ic95": [
+            0.09408580086675018,
+            0.10737343910461758
+          ]
+        }
+      ],
+      "resultados": [
+        {
+          "horizonte_min": 30,
+          "mae_ic95": [
+            15.505045465628001,
+            18.008465998871568
+          ],
+          "mae_min": 16.734125574380023,
+          "mae_por_semente": [
+            16.734125574380023
+          ],
+          "modelo": "xgboost",
+          "pr_auc": 0.5757463519255617,
+          "pr_auc_ic95": [
+            0.5460311779771251,
+            0.601860864316615
+          ],
+          "rmse_min": 53.630085453257315,
+          "sementes": [
+            42
+          ],
+          "treino": [
+            {
+              "importancia": {
+                "cheg_origem_atraso_medio": 0.004016186354113321,
+                "cheg_origem_cia_atraso_medio": 0.04140721132761045,
+                "cheg_origem_cia_fracao_15": 0.08306034153543539,
+                "cheg_origem_cia_n": 0.026104772346222695,
+                "cheg_origem_fracao_15": 0.003588038227704456,
+                "cheg_origem_n": 0.015551230893914816,
+                "espera_origem_cia_min_medio": 0.012402015556429885,
+                "espera_origem_cia_n": 0.024539348866573777,
+                "espera_origem_min_medio": 0.004553536016899784,
+                "espera_origem_n": 0.03067240070914842,
+                "hist_cia_atraso_medio": 0.0021835926730140987,
+                "hist_cia_fracao_15": 0.002663277888774679,
+                "hist_cia_n": 0.015302753241821346,
+                "hist_destino_atraso_medio": 0.0017859483509164466,
+                "hist_destino_fracao_15": 0.001708751825084136,
+                "hist_destino_n": 0.01057025708009539,
+                "hist_origem_atraso_medio": 0.0019457209501638406,
+                "hist_origem_fracao_15": 0.00199769339112539,
+                "hist_origem_n": 0.008703797332396922,
+                "hist_rota_cia_atraso_medio": 0.014380502661675412,
+                "hist_rota_cia_fracao_15": 0.037934322159145425,
+                "hist_rota_cia_n": 0.004807090128245008,
+                "operator_code": 0.021040041639824595,
+                "part_cia_atraso_medio": 0.005942345493262281,
+                "part_cia_fracao_15": 0.010241410926015677,
+                "part_cia_n": 0.010384240130739289,
+                "part_destino_atraso_medio": 0.013165264772796177,
+                "part_destino_fracao_15": 0.027230438803721054,
+                "part_destino_n": 0.01880617180231638,
+                "part_origem_atraso_medio": 0.005585182023461471,
+                "part_origem_cia_atraso_medio": 0.04429755679526916,
+                "part_origem_cia_fracao_15": 0.029758260354687666,
+                "part_origem_cia_n": 0.007496109622512735,
+                "part_origem_fracao_15": 0.011912730080852618,
+                "part_origem_n": 0.005792796449037872,
+                "prog_chegadas_origem": 0.0018775896845912652,
+                "prog_dia_semana": 0.0014616528464868742,
+                "prog_duracao_min": 0.02861229382642878,
+                "prog_hora_local": 0.06112432321758682,
+                "prog_mes": 0.0026488831751985344,
+                "prog_partidas_origem": 0.008386728015987862,
+                "vindo_origem_cia_atraso_medio": 0.17131633640377586,
+                "vindo_origem_cia_fracao_15": 0.1523100268352354,
+                "vindo_origem_cia_n": 0.010730827583700543
+              },
+              "rodadas": {
+                "atraso": 659,
+                "prob": 471
+              }
+            }
+          ],
+          "vies_min": -9.414741777218849,
+          "voos_treino": 4357392,
+          "voos_validacao": 6985652
+        },
+        {
+          "cobertura": 0.7763502962930303,
+          "horizonte_min": 30,
+          "largura_min": 39.97275189311147,
+          "mae_ic95": [
+            15.329871349640879,
+            17.80221502689951
+          ],
+          "mae_min": 16.542661096906382,
+          "mae_por_semente": [
+            16.542661096906382
+          ],
+          "modelo": "lstm",
+          "pinball_min": 6.278044330241925,
+          "pr_auc": 0.5748641957623956,
+          "pr_auc_ic95": [
+            0.5454462138344933,
+            0.6008286641652006
+          ],
+          "rmse_min": 53.755781016849234,
+          "sementes": [
+            42
+          ],
+          "treino": [
+            {
+              "dispositivo": "cpu",
+              "memoria_bytes_por_voo": 107945,
+              "parametros": 50352,
+              "perda_por_epoca": [
+                2.24569,
+                2.17191,
+                2.15711,
+                2.14631
+              ],
+              "treino_s": 534.8
+            }
+          ],
+          "vies_min": -10.683843265319299,
+          "voos_treino": 4357392,
+          "voos_validacao": 6985652
+        },
+        {
+          "horizonte_min": 30,
+          "mae_ic95": [
+            13.944063326773474,
+            16.178651114500095
+          ],
+          "mae_min": 15.03000073688985,
+          "mae_por_semente": [
+            15.03000073688985
+          ],
+          "modelo": "xgboost_grafo",
+          "pr_auc": 0.6760352148303101,
+          "pr_auc_ic95": [
+            0.6526549423878669,
+            0.6966810824010109
+          ],
+          "rmse_min": 51.248442743205295,
+          "sementes": [
+            42
+          ],
+          "treino": [
+            {
+              "importancia": {
+                "cheg_origem_atraso_medio": 0.0017064009884556405,
+                "cheg_origem_cia_atraso_medio": 0.003536791153338767,
+                "cheg_origem_cia_fracao_15": 0.008919840356045252,
+                "cheg_origem_cia_n": 0.03105300534551954,
+                "cheg_origem_fracao_15": 0.001708933464916797,
+                "cheg_origem_n": 0.0054170730274372995,
+                "espera_origem_cia_min_medio": 0.008327933582515263,
+                "espera_origem_cia_n": 0.016027308870491024,
+                "espera_origem_min_medio": 0.001817935598091538,
+                "espera_origem_n": 0.014077578619395948,
+                "hist_cia_atraso_medio": 0.0011980931603544282,
+                "hist_cia_fracao_15": 0.0023862280885498686,
+                "hist_cia_n": 0.014702417085734889,
+                "hist_destino_atraso_medio": 0.0009639716656550793,
+                "hist_destino_fracao_15": 0.0008484942373700012,
+                "hist_destino_n": 0.006655027960387006,
+                "hist_origem_atraso_medio": 0.001037577800925434,
+                "hist_origem_fracao_15": 0.0009594713129647521,
+                "hist_origem_n": 0.00412710305284455,
+                "hist_rota_cia_atraso_medio": 0.008427534901732968,
+                "hist_rota_cia_fracao_15": 0.012433408067753214,
+                "hist_rota_cia_n": 0.00229953125555359,
+                "operator_code": 0.017908403935732058,
+                "part_cia_atraso_medio": 0.0035020078868515103,
+                "part_cia_fracao_15": 0.004370715658152726,
+                "part_cia_n": 0.009549936068368693,
+                "part_destino_atraso_medio": 0.006550227314781845,
+                "part_destino_fracao_15": 0.010141832648049603,
+                "part_destino_n": 0.014030382024870197,
+                "part_origem_atraso_medio": 0.0019583651363008,
+                "part_origem_cia_atraso_medio": 0.02455943266378236,
+                "part_origem_cia_fracao_15": 0.02016685305278065,
+                "part_origem_cia_n": 0.0046481148495222235,
+                "part_origem_fracao_15": 0.008694588726356835,
+                "part_origem_n": 0.0026738482353705455,
+                "prog_chegadas_origem": 0.0010727048781407444,
+                "prog_dia_semana": 0.0008943552639075111,
+                "prog_duracao_min": 0.012132503250476113,
+                "prog_hora_local": 0.013272833544216035,
+                "prog_mes": 0.0016007821706226339,
+                "prog_partidas_origem": 0.006330930283026339,
+                "rot1_atraso_min": 0.05757497080812761,
+                "rot1_atraso_partida": 0.02512327855093642,
+                "rot1_chegou": 0.15495424592398943,
+                "rot1_folga": 0.10047541768174321,
+                "rot1_partiu": 0.004192543857082418,
+                "rot1_solo": 0.03296713033520611,
+                "rot2_atraso_min": 0.0035531701203476763,
+                "rot2_atraso_partida": 0.00284513455474425,
+                "rot2_chegou": 0.00011034541170933754,
+                "rot2_folga": 0.0013332067221077878,
+                "rot2_partiu": 0.006902696790915375,
+                "rot2_solo": 0.0019872547362712366,
+                "rot_fonte": 0.009739511079705044,
+                "rot_propagado": 0.12637577890831128,
+                "rot_viz_chegando_propagado": 0.0013833208425758435,
+                "rot_viz_saindo_propagado": 0.0021566361959373544,
+                "vindo_origem_cia_atraso_medio": 0.061988592377057054,
+                "vindo_origem_cia_fracao_15": 0.03874205333766395,
+                "vindo_origem_cia_n": 0.012644267835968111,
+                "viz_chegando_atraso": 0.006917249437190289,
+                "viz_chegando_em_solo": 0.009175784738599283,
+                "viz_chegando_fora_solo": 0.0012110231311985547,
+                "viz_chegando_n": 0.004406892238466476,
+                "viz_chegando_pior": 0.0050237359469862235,
+                "viz_recentes_12_atraso": 0.0015708108642578018,
+                "viz_recentes_12_n": 0.00017463666398482173,
+                "viz_recentes_3_atraso": 0.0016704661645399529,
+                "viz_saindo_atraso": 0.006379532702011543,
+                "viz_saindo_n": 0.0005413403589286167,
+                "viz_saindo_partiu": 0.002826561130042534,
+                "viz_saindo_vencido": 0.0023619333660521353
+              },
+              "rodadas": {
+                "atraso": 1000,
+                "prob": 472
+              }
+            }
+          ],
+          "vies_min": -8.177774400895139,
+          "voos_treino": 4357392,
+          "voos_validacao": 6985652
+        },
+        {
+          "cobertura": 0.7764370455327577,
+          "horizonte_min": 30,
+          "largura_min": 35.340520486957615,
+          "mae_ic95": [
+            13.767649123663618,
+            15.967860220382088
+          ],
+          "mae_min": 14.836707632011501,
+          "mae_por_semente": [
+            14.836707632011501
+          ],
+          "modelo": "gat",
+          "pinball_min": 5.6412806710041865,
+          "pr_auc": 0.6801685736534762,
+          "pr_auc_ic95": [
+            0.6572609507722726,
+            0.7003844043168126
+          ],
+          "rmse_min": 51.33522164804862,
+          "sementes": [
+            42
+          ],
+          "treino": [
+            {
+              "dispositivo": "cpu",
+              "memoria_bytes_por_voo": 106543,
+              "parametros": 56688,
+              "perda_por_epoca": [
+                2.05879,
+                1.94668,
+                1.92683,
+                1.91074
+              ],
+              "treino_s": 1305.5
+            }
+          ],
+          "vies_min": -9.126143854046724,
+          "voos_treino": 4357392,
+          "voos_validacao": 6985652
+        }
+      ],
+      "rotacao_inferida": {
+        "acerto": 0.5692141244969199,
+        "acerto_repetida": 0.5870044123069511,
+        "acerto_ultima_chegada": 0.34588043498865767,
+        "parcela_repetida": 0.9262257969183266,
+        "parcela_ultima_chegada": 0.07376969707516672,
+        "voos_com_rotacao": 6435854
+      },
+      "taxa_atrasados": 0.2065861568827076
+    },
+    "60": {
+      "comparacoes": [
+        {
+          "benchmark": "E03",
+          "de": "xgboost",
+          "mae_diferenca": -0.16833858768512044,
+          "mae_ic95": [
+            -0.18336489735811795,
+            -0.15293024525461876
+          ],
+          "para": "lstm",
+          "pr_auc_diferenca": -0.00022097942363275003,
+          "pr_auc_ic95": [
+            -0.0005057378085542047,
+            7.588698183675632e-05
+          ]
+        },
+        {
+          "benchmark": "E04",
+          "de": "xgboost_grafo",
+          "mae_diferenca": -0.051928873025701705,
+          "mae_ic95": [
+            -0.06517671689883246,
+            -0.03938738708545154
+          ],
+          "para": "gcn",
+          "pr_auc_diferenca": -0.005188255241780015,
+          "pr_auc_ic95": [
+            -0.0057184685901911225,
+            -0.004687568682949761
+          ]
+        },
+        {
+          "benchmark": "E04",
+          "de": "xgboost_grafo",
+          "mae_diferenca": -0.09614586913217238,
+          "mae_ic95": [
+            -0.11014505072037895,
+            -0.0837273783881233
+          ],
+          "para": "graphsage",
+          "pr_auc_diferenca": -0.0029372585217298797,
+          "pr_auc_ic95": [
+            -0.0033852829160540636,
+            -0.002501400322850173
+          ]
+        },
+        {
+          "benchmark": "E04",
+          "de": "xgboost_grafo",
+          "mae_diferenca": -0.20227917002316076,
+          "mae_ic95": [
+            -0.22191419878592128,
+            -0.1833869912616705
+          ],
+          "para": "gat",
+          "pr_auc_diferenca": 0.0035925532973358765,
+          "pr_auc_ic95": [
+            0.003228434238852529,
+            0.003973337036212268
+          ]
+        },
+        {
+          "benchmark": "E05",
+          "de": "gat",
+          "mae_diferenca": 0.0202698340455445,
+          "mae_ic95": [
+            0.01700418042031062,
+            0.02408239946846207
+          ],
+          "para": "temporal",
+          "pr_auc_diferenca": -0.00042975514394183456,
+          "pr_auc_ic95": [
+            -0.0005322822346481404,
+            -0.0003378228398189076
+          ]
+        },
+        {
+          "benchmark": "E08",
+          "de": "xgboost_viz",
+          "mae_diferenca": -1.1282525034010895,
+          "mae_ic95": [
+            -1.2365334916626112,
+            -1.0303756675225024
+          ],
+          "para": "xgboost_grafo",
+          "pr_auc_diferenca": 0.05985278649364567,
+          "pr_auc_ic95": [
+            0.056510078498151116,
+            0.06378883371461513
+          ]
+        },
+        {
+          "benchmark": "E08",
+          "de": "xgboost_grafo",
+          "mae_diferenca": -2.5011753578863143,
+          "mae_ic95": [
+            -2.733236102889864,
+            -2.2729976750097656
+          ],
+          "para": "xgboost_teto",
+          "pr_auc_diferenca": 0.11034868412179766,
+          "pr_auc_ic95": [
+            0.1039297426742011,
+            0.1171250929969668
+          ]
+        },
+        {
+          "benchmark": "E08",
+          "de": "gat:sem",
+          "mae_diferenca": -0.49630839024787576,
+          "mae_ic95": [
+            -0.5545015757172951,
+            -0.4456600176583582
+          ],
+          "para": "gat",
+          "pr_auc_diferenca": 0.028850180235533207,
+          "pr_auc_ic95": [
+            0.026687598105921705,
+            0.03150981085311101
+          ]
+        },
+        {
+          "benchmark": "E08",
+          "de": "gat",
+          "mae_diferenca": -2.346772385679424,
+          "mae_ic95": [
+            -2.5634566198841626,
+            -2.1314360094066576
+          ],
+          "para": "gat:observada",
+          "pr_auc_diferenca": 0.1080419186596191,
+          "pr_auc_ic95": [
+            0.10177739789712953,
+            0.11457466924487532
+          ]
+        },
+        {
+          "benchmark": "Grafo no XGBoost",
+          "de": "xgboost",
+          "mae_diferenca": -1.47868437353835,
+          "mae_ic95": [
+            -1.6163027059939465,
+            -1.352609588177866
+          ],
+          "para": "xgboost_grafo",
+          "pr_auc_diferenca": 0.0934967966743826,
+          "pr_auc_ic95": [
+            0.08840011715795115,
+            0.09940596951215844
+          ]
+        },
+        {
+          "benchmark": "Grafo na rede",
+          "de": "mlp",
+          "mae_diferenca": -1.5348148286251728,
+          "mae_ic95": [
+            -1.6787130888119943,
+            -1.403804101665477
+          ],
+          "para": "gat",
+          "pr_auc_diferenca": 0.09812247383070871,
+          "pr_auc_ic95": [
+            0.09274077840647298,
+            0.10426211901882176
+          ]
+        },
+        {
+          "benchmark": "Rede × árvores, sem grafo",
+          "de": "xgboost",
+          "mae_diferenca": -0.14614871493633785,
+          "mae_ic95": [
+            -0.16089256637874455,
+            -0.1312336096993656
+          ],
+          "para": "mlp",
+          "pr_auc_diferenca": -0.001033123858990237,
+          "pr_auc_ic95": [
+            -0.0013391829310750198,
+            -0.0007155284422868669
+          ]
+        },
+        {
+          "benchmark": "Extra",
+          "de": "xgboost_grafo",
+          "mae_diferenca": -0.18200933597761626,
+          "mae_ic95": [
+            -0.19994043085731833,
+            -0.1642482077831633
+          ],
+          "para": "temporal",
+          "pr_auc_diferenca": 0.003162798153394042,
+          "pr_auc_ic95": [
+            0.0028153275248821693,
+            0.0035384466879113813
+          ]
+        }
+      ],
+      "resultados": [
+        {
+          "cobertura": 0.7680266278008189,
+          "horizonte_min": 60,
+          "largura_min": 40.635702321843304,
+          "mae_ic95": [
+            15.777040295098399,
+            18.34018909618873
+          ],
+          "mae_min": 17.03635049981724,
+          "mae_por_semente": [
+            17.03635049981724
+          ],
+          "modelo": "xgboost",
+          "pinball_min": 6.45179625956656,
+          "pr_auc": 0.5475415169318604,
+          "pr_auc_ic95": [
+            0.5172418507171738,
+            0.5744804339102949
+          ],
+          "rmse_min": 54.03464186767216,
+          "sementes": [
+            42
+          ],
+          "treino": [
+            {
+              "importancia": {
+                "cheg_origem_atraso_medio": 0.005215094027881404,
+                "cheg_origem_cia_atraso_medio": 0.014214452838267392,
+                "cheg_origem_cia_fracao_15": 0.017528117915531573,
+                "cheg_origem_cia_n": 0.015014629022554567,
+                "cheg_origem_fracao_15": 0.004103130702451306,
+                "cheg_origem_n": 0.016706174995271043,
+                "espera_origem_cia_min_medio": 0.012948255386493504,
+                "espera_origem_cia_n": 0.02642442635685002,
+                "espera_origem_min_medio": 0.0053025169660631975,
+                "espera_origem_n": 0.03397599590697243,
+                "hist_cia_atraso_medio": 0.002486480620023343,
+                "hist_cia_fracao_15": 0.003216160755986406,
+                "hist_cia_n": 0.018081546955524115,
+                "hist_destino_atraso_medio": 0.0019063581944017266,
+                "hist_destino_fracao_15": 0.0018381747121135052,
+                "hist_destino_n": 0.010194740138253607,
+                "hist_origem_atraso_medio": 0.0025857563321631974,
+                "hist_origem_fracao_15": 0.0024783580037069206,
+                "hist_origem_n": 0.009590123749114193,
+                "hist_rota_cia_atraso_medio": 0.01692105985256222,
+                "hist_rota_cia_fracao_15": 0.047912112296109054,
+                "hist_rota_cia_n": 0.005439858125771854,
+                "operator_code": 0.0191502194598229,
+                "part_cia_atraso_medio": 0.006368624076543932,
+                "part_cia_fracao_15": 0.01167126795536913,
+                "part_cia_n": 0.010525671151621863,
+                "part_destino_atraso_medio": 0.015786461356661556,
+                "part_destino_fracao_15": 0.02626940760632355,
+                "part_destino_n": 0.020142201535360425,
+                "part_origem_atraso_medio": 0.006160761326320066,
+                "part_origem_cia_atraso_medio": 0.036442218975329045,
+                "part_origem_cia_fracao_15": 0.03629338782059521,
+                "part_origem_cia_n": 0.003503312254270303,
+                "part_origem_fracao_15": 0.019705805218575987,
+                "part_origem_n": 0.005655637757944811,
+                "prog_chegadas_origem": 0.002901266247658143,
+                "prog_dia_semana": 0.0019024831646449743,
+                "prog_duracao_min": 0.04843543667112282,
+                "prog_hora_local": 0.053921876968806556,
+                "prog_mes": 0.0034500388264851346,
+                "prog_partidas_origem": 0.007718478988796851,
+                "vindo_origem_cia_atraso_medio": 0.20461034489916766,
+                "vindo_origem_cia_fracao_15": 0.16841953771078189,
+                "vindo_origem_cia_n": 0.016882036173730637
+              },
+              "rodadas": {
+                "atraso": 669,
+                "prob": 362,
+                "quantis": 1000
+              }
+            }
+          ],
+          "vies_min": -9.62881893587372,
+          "voos_treino": 4357673,
+          "voos_validacao": 6986082
+        },
+        {
+          "cobertura": 0.7738213398201358,
+          "horizonte_min": 60,
+          "largura_min": 40.87294368653301,
+          "mae_ic95": [
+            15.620880426682554,
+            18.16117061555241
+          ],
+          "mae_min": 16.86801191213212,
+          "mae_por_semente": [
+            16.867123191332823,
+            16.869125530483288,
+            16.867787014580244
+          ],
+          "modelo": "lstm",
+          "pinball_min": 6.4163679352352405,
+          "pr_auc": 0.5473205375082276,
+          "pr_auc_ic95": [
+            0.5170814643588771,
+            0.5741600334193441
+          ],
+          "rmse_min": 54.232803182194154,
+          "sementes": [
+            42,
+            43,
+            44
+          ],
+          "treino": [
+            {
+              "dispositivo": "cpu",
+              "memoria_bytes_por_voo": 107945,
+              "parametros": 50352,
+              "perda_por_epoca": [
+                2.28453,
+                2.21875,
+                2.20514,
+                2.1954
+              ],
+              "treino_s": 424.1
+            },
+            {
+              "dispositivo": "cpu",
+              "memoria_bytes_por_voo": 107945,
+              "parametros": 50352,
+              "perda_por_epoca": [
+                2.28836,
+                2.21927,
+                2.20592,
+                2.19573
+              ],
+              "treino_s": 441.9
+            },
+            {
+              "dispositivo": "cpu",
+              "memoria_bytes_por_voo": 107945,
+              "parametros": 50352,
+              "perda_por_epoca": [
+                2.28832,
+                2.21957,
+                2.20584,
+                2.19527
+              ],
+              "treino_s": 447.3
+            }
+          ],
+          "vies_min": -10.979830148855044,
+          "voos_treino": 4357673,
+          "voos_validacao": 6986082
+        },
+        {
+          "cobertura": 0.769357130362913,
+          "horizonte_min": 60,
+          "largura_min": 36.45977376226589,
+          "mae_ic95": [
+            14.430102009436963,
+            16.745950485271443
+          ],
+          "mae_min": 15.557666126278889,
+          "mae_por_semente": [
+            15.557666126278889
+          ],
+          "modelo": "xgboost_grafo",
+          "pinball_min": 5.893046642927786,
+          "pr_auc": 0.641038313606243,
+          "pr_auc_ic95": [
+            0.6159352835031234,
+            0.6629640819784537
+          ],
+          "rmse_min": 51.80433922530781,
+          "sementes": [
+            42
+          ],
+          "treino": [
+            {
+              "importancia": {
+                "cheg_origem_atraso_medio": 0.0029242765575235546,
+                "cheg_origem_cia_atraso_medio": 0.0014722000676668915,
+                "cheg_origem_cia_fracao_15": 0.004681912413572942,
+                "cheg_origem_cia_n": 0.0121266328763009,
+                "cheg_origem_fracao_15": 0.0014923859969388996,
+                "cheg_origem_n": 0.005847220012275914,
+                "espera_origem_cia_min_medio": 0.00577606416113194,
+                "espera_origem_cia_n": 0.01874763738110003,
+                "espera_origem_min_medio": 0.0017704075354087842,
+                "espera_origem_n": 0.014735321593333014,
+                "hist_cia_atraso_medio": 0.001182918192234476,
+                "hist_cia_fracao_15": 0.001976232821836055,
+                "hist_cia_n": 0.013113774997017809,
+                "hist_destino_atraso_medio": 0.0007925695231518674,
+                "hist_destino_fracao_15": 0.0006888106630099587,
+                "hist_destino_n": 0.006084936969558671,
+                "hist_origem_atraso_medio": 0.001024267295868533,
+                "hist_origem_fracao_15": 0.0009206482404075589,
+                "hist_origem_n": 0.005812309415862436,
+                "hist_rota_cia_atraso_medio": 0.009500633008308407,
+                "hist_rota_cia_fracao_15": 0.016691428763297742,
+                "hist_rota_cia_n": 0.0021251651864087205,
+                "operator_code": 0.014396765340976827,
+                "part_cia_atraso_medio": 0.0027357695516416892,
+                "part_cia_fracao_15": 0.003185092851777914,
+                "part_cia_n": 0.00858406340905146,
+                "part_destino_atraso_medio": 0.00671839930290288,
+                "part_destino_fracao_15": 0.00976586186755027,
+                "part_destino_n": 0.019709927064701656,
+                "part_origem_atraso_medio": 0.002058719009504641,
+                "part_origem_cia_atraso_medio": 0.025290375116278265,
+                "part_origem_cia_fracao_15": 0.02000608639710857,
+                "part_origem_cia_n": 0.0033110446193768787,
+                "part_origem_fracao_15": 0.010081369078916498,
+                "part_origem_n": 0.0026509777858042503,
+                "prog_chegadas_origem": 0.0012553589242291004,
+                "prog_dia_semana": 0.0009907287556862614,
+                "prog_duracao_min": 0.010251246090236844,
+                "prog_hora_local": 0.01412601429405965,
+                "prog_mes": 0.0020363868158819244,
+                "prog_partidas_origem": 0.006582971927916823,
+                "rot1_atraso_min": 0.05307502440610889,
+                "rot1_atraso_partida": 0.016611765113526862,
+                "rot1_chegou": 0.006578280401711542,
+                "rot1_folga": 0.0798584621817595,
+                "rot1_partiu": 0.0068752963213522264,
+                "rot1_solo": 0.023968795828547208,
+                "rot2_atraso_min": 0.0051346218777104475,
+                "rot2_atraso_partida": 0.002722908039510955,
+                "rot2_chegou": 0.00021348004640932077,
+                "rot2_folga": 0.001372463913840339,
+                "rot2_partiu": 0.0070226241404074035,
+                "rot2_solo": 0.0019556227470693605,
+                "rot_fonte": 0.010590821743623045,
+                "rot_propagado": 0.29923840055161727,
+                "rot_viz_chegando_propagado": 0.0014799991855421323,
+                "rot_viz_saindo_propagado": 0.00197010773052511,
+                "vindo_origem_cia_atraso_medio": 0.08861204534510705,
+                "vindo_origem_cia_fracao_15": 0.031060763609213587,
+                "vindo_origem_cia_n": 0.01974478166146547,
+                "viz_chegando_atraso": 0.015811184788638865,
+                "viz_chegando_em_solo": 0.006267666937507719,
+                "viz_chegando_fora_solo": 0.0020098695558484684,
+                "viz_chegando_n": 0.007579009696686096,
+                "viz_chegando_pior": 0.004697629130063687,
+                "viz_recentes_12_atraso": 0.0012815639084383821,
+                "viz_recentes_12_n": 0.00021612995112776408,
+                "viz_recentes_3_atraso": 0.0016677647145812093,
+                "viz_saindo_atraso": 0.0042446588527430195,
+                "viz_saindo_n": 0.0008603932655119459,
+                "viz_saindo_partiu": 0.0024584579902116564,
+                "viz_saindo_vencido": 0.0015944944877759198
+              },
+              "rodadas": {
+                "atraso": 604,
+                "prob": 319,
+                "quantis": 1000
+              }
+            }
+          ],
+          "vies_min": -8.472139137012167,
+          "voos_treino": 4357673,
+          "voos_validacao": 6986082
+        },
+        {
+          "cobertura": 0.7724627814751291,
+          "horizonte_min": 60,
+          "largura_min": 36.8232403012159,
+          "mae_ic95": [
+            14.382823360435172,
+            16.69651903672847
+          ],
+          "mae_min": 15.505737253253187,
+          "mae_por_semente": [
+            15.509549199986637,
+            15.50645065770706,
+            15.501211902065865
+          ],
+          "modelo": "gcn",
+          "pinball_min": 5.881777442885675,
+          "pr_auc": 0.635850058364463,
+          "pr_auc_ic95": [
+            0.6106057676970431,
+            0.657929755799838
+          ],
+          "rmse_min": 51.990031530976005,
+          "sementes": [
+            42,
+            43,
+            44
+          ],
+          "treino": [
+            {
+              "dispositivo": "cpu",
+              "memoria_bytes_por_voo": 22329,
+              "parametros": 40048,
+              "perda_por_epoca": [
+                2.15285,
+                2.0289,
+                2.01051,
+                1.99817
+              ],
+              "treino_s": 542.4
+            },
+            {
+              "dispositivo": "cpu",
+              "memoria_bytes_por_voo": 22329,
+              "parametros": 40048,
+              "perda_por_epoca": [
+                2.15298,
+                2.02699,
+                2.00978,
+                1.99779
+              ],
+              "treino_s": 543.3
+            },
+            {
+              "dispositivo": "cpu",
+              "memoria_bytes_por_voo": 22329,
+              "parametros": 40048,
+              "perda_por_epoca": [
+                2.14694,
+                2.02639,
+                2.00883,
+                1.99597
+              ],
+              "treino_s": 526.1
+            }
+          ],
+          "vies_min": -9.604030471812651,
+          "voos_treino": 4357673,
+          "voos_validacao": 6986082
+        },
+        {
+          "cobertura": 0.77112536039514,
+          "horizonte_min": 60,
+          "largura_min": 36.79427732937281,
+          "mae_ic95": [
+            14.342981847235052,
+            16.64304577635204
+          ],
+          "mae_min": 15.461520257146717,
+          "mae_por_semente": [
+            15.469410008276927,
+            15.468415792027292,
+            15.446734971135934
+          ],
+          "modelo": "graphsage",
+          "pinball_min": 5.864278338523186,
+          "pr_auc": 0.6381010550845131,
+          "pr_auc_ic95": [
+            0.6129980736604783,
+            0.6601276961222307
+          ],
+          "rmse_min": 51.94920369895749,
+          "sementes": [
+            42,
+            43,
+            44
+          ],
+          "treino": [
+            {
+              "dispositivo": "cpu",
+              "memoria_bytes_por_voo": 25657,
+              "parametros": 48240,
+              "perda_por_epoca": [
+                2.13212,
+                2.02299,
+                2.00506,
+                1.99188
+              ],
+              "treino_s": 569.3
+            },
+            {
+              "dispositivo": "cpu",
+              "memoria_bytes_por_voo": 25657,
+              "parametros": 48240,
+              "perda_por_epoca": [
+                2.13465,
+                2.02335,
+                2.00581,
+                1.99266
+              ],
+              "treino_s": 550.5
+            },
+            {
+              "dispositivo": "cpu",
+              "memoria_bytes_por_voo": 25657,
+              "parametros": 48240,
+              "perda_por_epoca": [
+                2.12778,
+                2.02029,
+                2.00258,
+                1.98909
+              ],
+              "treino_s": 460.7
+            }
+          ],
+          "vies_min": -9.5141198384435,
+          "voos_treino": 4357673,
+          "voos_validacao": 6986082
+        },
+        {
+          "cobertura": 0.7740034638394836,
+          "horizonte_min": 60,
+          "largura_min": 36.712282902147,
+          "mae_ic95": [
+            14.245093358166844,
+            16.52486363104946
+          ],
+          "mae_min": 15.355386956255728,
+          "mae_por_semente": [
+            15.35265656201866,
+            15.36050762305046,
+            15.352996683698063
+          ],
+          "modelo": "gat",
+          "pinball_min": 5.822293761862675,
+          "pr_auc": 0.6446308669035788,
+          "pr_auc_ic95": [
+            0.6197711250327256,
+            0.6664008344262556
+          ],
+          "rmse_min": 51.8567096874153,
+          "sementes": [
+            42,
+            43,
+            44
+          ],
+          "treino": [
+            {
+              "dispositivo": "cpu",
+              "memoria_bytes_por_voo": 106543,
+              "parametros": 56688,
+              "perda_por_epoca": [
+                2.11531,
+                2.01251,
+                1.99424,
+                1.97994
+              ],
+              "treino_s": 868.1
+            },
+            {
+              "dispositivo": "cpu",
+              "memoria_bytes_por_voo": 106543,
+              "parametros": 56688,
+              "perda_por_epoca": [
+                2.1155,
+                2.01423,
+                1.99513,
+                1.97994
+              ],
+              "treino_s": 798.1
+            },
+            {
+              "dispositivo": "cpu",
+              "memoria_bytes_por_voo": 106543,
+              "parametros": 56688,
+              "perda_por_epoca": [
+                2.11882,
+                2.01391,
+                1.99478,
+                1.97991
+              ],
+              "treino_s": 858.6
+            }
+          ],
+          "vies_min": -9.496961573548552,
+          "voos_treino": 4357673,
+          "voos_validacao": 6986082
+        },
+        {
+          "cobertura": 0.7724916006807058,
+          "horizonte_min": 60,
+          "largura_min": 36.56606884173603,
+          "mae_ic95": [
+            14.263871873335086,
+            16.54833996541214
+          ],
+          "mae_min": 15.375656790301273,
+          "mae_por_semente": [
+            15.3940198137057,
+            15.375374683741246,
+            15.357575873456874
+          ],
+          "modelo": "temporal",
+          "pinball_min": 5.827985124814497,
+          "pr_auc": 0.644201111759637,
+          "pr_auc_ic95": [
+            0.6193024983727913,
+            0.6659981481126945
+          ],
+          "rmse_min": 51.93841266621382,
+          "sementes": [
+            42,
+            43,
+            44
+          ],
+          "treino": [
+            {
+              "dispositivo": "cpu",
+              "memoria_bytes_por_voo": 114295,
+              "parametros": 58272,
+              "perda_por_epoca": [
+                2.1229,
+                2.01614,
+                1.99627,
+                1.98111
+              ],
+              "treino_s": 977.1
+            },
+            {
+              "dispositivo": "cpu",
+              "memoria_bytes_por_voo": 114295,
+              "parametros": 58272,
+              "perda_por_epoca": [
+                2.12389,
+                2.01692,
+                1.99671,
+                1.98083
+              ],
+              "treino_s": 1068.9
+            },
+            {
+              "dispositivo": "cpu",
+              "memoria_bytes_por_voo": 114295,
+              "parametros": 58272,
+              "perda_por_epoca": [
+                2.12941,
+                2.01535,
+                1.99645,
+                1.98051
+              ],
+              "treino_s": 919.6
+            }
+          ],
+          "vies_min": -9.652858619735769,
+          "voos_treino": 4357673,
+          "voos_validacao": 6986082
+        },
+        {
+          "horizonte_min": 60,
+          "mae_ic95": [
+            15.456828011387511,
+            17.960266206191243
+          ],
+          "mae_min": 16.68591862967998,
+          "mae_por_semente": [
+            16.68591862967998
+          ],
+          "modelo": "xgboost_viz",
+          "pr_auc": 0.5811855271125973,
+          "pr_auc_ic95": [
+            0.5532142429607464,
+            0.606083945948425
+          ],
+          "rmse_min": 53.34573444791262,
+          "sementes": [
+            42
+          ],
+          "treino": [
+            {
+              "importancia": {
+                "cheg_origem_atraso_medio": 0.003679094667765523,
+                "cheg_origem_cia_atraso_medio": 0.006015916287174316,
+                "cheg_origem_cia_fracao_15": 0.009466016782183237,
+                "cheg_origem_cia_n": 0.010532234737828354,
+                "cheg_origem_fracao_15": 0.0019481808842098881,
+                "cheg_origem_n": 0.01103037440872231,
+                "espera_origem_cia_min_medio": 0.007698811121608398,
+                "espera_origem_cia_n": 0.013342987245168322,
+                "espera_origem_min_medio": 0.0033621666219237753,
+                "espera_origem_n": 0.02362495097278142,
+                "hist_cia_atraso_medio": 0.0016653116803792972,
+                "hist_cia_fracao_15": 0.0020520237562686766,
+                "hist_cia_n": 0.012461569175725686,
+                "hist_destino_atraso_medio": 0.0012589299239630218,
+                "hist_destino_fracao_15": 0.001294728499376371,
+                "hist_destino_n": 0.008322465036817358,
+                "hist_origem_atraso_medio": 0.0016969979892488564,
+                "hist_origem_fracao_15": 0.001507543728297842,
+                "hist_origem_n": 0.005456920289301382,
+                "hist_rota_cia_atraso_medio": 0.0142123126367133,
+                "hist_rota_cia_fracao_15": 0.033360141649668634,
+                "hist_rota_cia_n": 0.0034261721281415693,
+                "operator_code": 0.01712937266061665,
+                "part_cia_atraso_medio": 0.0024261529585290174,
+                "part_cia_fracao_15": 0.0056714052363404585,
+                "part_cia_n": 0.007074374880988894,
+                "part_destino_atraso_medio": 0.0090019842274637,
+                "part_destino_fracao_15": 0.021843743675117492,
+                "part_destino_n": 0.016368395788861286,
+                "part_origem_atraso_medio": 0.0033460370171231567,
+                "part_origem_cia_atraso_medio": 0.028790617262041737,
+                "part_origem_cia_fracao_15": 0.03049615764844584,
+                "part_origem_cia_n": 0.0017893036912446068,
+                "part_origem_fracao_15": 0.018416466920534176,
+                "part_origem_n": 0.0037310664189614076,
+                "prog_chegadas_origem": 0.0015800270294818112,
+                "prog_dia_semana": 0.0013303488863341424,
+                "prog_duracao_min": 0.03388913561003001,
+                "prog_hora_local": 0.04957389683582669,
+                "prog_mes": 0.0025755840336061787,
+                "prog_partidas_origem": 0.004292606394246943,
+                "vindo_origem_cia_atraso_medio": 0.13263800011543883,
+                "vindo_origem_cia_fracao_15": 0.161120574262379,
+                "vindo_origem_cia_n": 0.0330509342753354,
+                "viz_chegando_atraso": 0.07010547776200927,
+                "viz_chegando_em_solo": 0.01972077943862534,
+                "viz_chegando_fora_solo": 0.07382255993677865,
+                "viz_chegando_n": 0.01932720728467476,
+                "viz_chegando_pior": 0.03198971482533062,
+                "viz_recentes_12_atraso": 0.0020079029458306996,
+                "viz_recentes_12_n": 0.00019371931433414267,
+                "viz_recentes_3_atraso": 0.0023273036227114013,
+                "viz_saindo_atraso": 0.005220184857525465,
+                "viz_saindo_n": 0.000642553028278679,
+                "viz_saindo_partiu": 0.008394781863129482,
+                "viz_saindo_vencido": 0.002695779068556517
+              },
+              "rodadas": {
+                "atraso": 518,
+                "prob": 510
+              }
+            }
+          ],
+          "vies_min": -9.289591630238693,
+          "voos_treino": 4357673,
+          "voos_validacao": 6986082
+        },
+        {
+          "horizonte_min": 60,
+          "mae_ic95": [
+            12.151515225313828,
+            14.037556123420103
+          ],
+          "mae_min": 13.056490768392575,
+          "mae_por_semente": [
+            13.056490768392575
+          ],
+          "modelo": "xgboost_teto",
+          "pr_auc": 0.7513869977280406,
+          "pr_auc_ic95": [
+            0.7329746484715903,
+            0.7670511801205383
+          ],
+          "rmse_min": 48.5204915304235,
+          "sementes": [
+            42
+          ],
+          "treino": [
+            {
+              "importancia": {
+                "cheg_origem_atraso_medio": 0.0032460276720705167,
+                "cheg_origem_cia_atraso_medio": 0.0012659789585962446,
+                "cheg_origem_cia_fracao_15": 0.0004823637406783468,
+                "cheg_origem_cia_n": 0.0006501021009076054,
+                "cheg_origem_fracao_15": 0.0010649120957236524,
+                "cheg_origem_n": 0.0025500460950622673,
+                "espera_origem_cia_min_medio": 0.006489985855771585,
+                "espera_origem_cia_n": 0.013847481460285976,
+                "espera_origem_min_medio": 0.0008820528310624807,
+                "espera_origem_n": 0.008521252752609468,
+                "hist_cia_atraso_medio": 0.0007802205293286958,
+                "hist_cia_fracao_15": 0.002481844720153329,
+                "hist_cia_n": 0.005501209798472977,
+                "hist_destino_atraso_medio": 0.00047200907442268087,
+                "hist_destino_fracao_15": 0.0004581812085368792,
+                "hist_destino_n": 0.0033132014401620886,
+                "hist_origem_atraso_medio": 0.0006100873647482922,
+                "hist_origem_fracao_15": 0.0006803030439912558,
+                "hist_origem_n": 0.0022850756839638735,
+                "hist_rota_cia_atraso_medio": 0.004498382527914913,
+                "hist_rota_cia_fracao_15": 0.009547499640371321,
+                "hist_rota_cia_n": 0.001357652610553502,
+                "operator_code": 0.013225288250088505,
+                "part_cia_atraso_medio": 0.0011200973497221206,
+                "part_cia_fracao_15": 0.0013814328388909829,
+                "part_cia_n": 0.0022469278480944373,
+                "part_destino_atraso_medio": 0.002790139473358871,
+                "part_destino_fracao_15": 0.004871773378982437,
+                "part_destino_n": 0.003598221934742953,
+                "part_origem_atraso_medio": 0.001584300581405394,
+                "part_origem_cia_atraso_medio": 0.012134673450017277,
+                "part_origem_cia_fracao_15": 0.00806579819248533,
+                "part_origem_cia_n": 0.0008146145451733501,
+                "part_origem_fracao_15": 0.005774393056332293,
+                "part_origem_n": 0.0024274840932078617,
+                "prog_chegadas_origem": 0.0005328251890199196,
+                "prog_dia_semana": 0.000610183196961228,
+                "prog_duracao_min": 0.01122375597382673,
+                "prog_hora_local": 0.007208982657194069,
+                "prog_mes": 0.0011281845091846965,
+                "prog_partidas_origem": 0.002661346201637001,
+                "rot1_atraso_min": 0.035366071661466096,
+                "rot1_atraso_partida": 0.012814382003532283,
+                "rot1_chegou": 0.009806299188101596,
+                "rot1_folga": 0.5615777454493597,
+                "rot1_partiu": 0.011345765264916248,
+                "rot1_solo": 0.02753311946001316,
+                "rot2_atraso_min": 0.0008553641255267696,
+                "rot2_atraso_partida": 0.002061482680423174,
+                "rot2_chegou": 0.0068292301487432065,
+                "rot2_folga": 0.0038651747931454585,
+                "rot2_partiu": 0.0011169248769727236,
+                "rot2_solo": 0.005730835966416434,
+                "rot_fonte": 4.0321319271729194e-05,
+                "rot_propagado": 0.13290362378785597,
+                "rot_viz_chegando_propagado": 0.0006589617498250458,
+                "rot_viz_saindo_propagado": 0.000965714178873352,
+                "vindo_origem_cia_atraso_medio": 0.012226824174053647,
+                "vindo_origem_cia_fracao_15": 0.0031125763106960806,
+                "vindo_origem_cia_n": 0.0011968483332737698,
+                "viz_chegando_atraso": 0.0034145600644183106,
+                "viz_chegando_em_solo": 0.003376694067518435,
+                "viz_chegando_fora_solo": 0.0006836197002653832,
+                "viz_chegando_n": 0.0002101393707153138,
+                "viz_chegando_pior": 0.001503848176550296,
+                "viz_recentes_12_atraso": 0.0008712258799862971,
+                "viz_recentes_12_n": 7.101528198968048e-05,
+                "viz_recentes_3_atraso": 0.0009461015637852642,
+                "viz_saindo_atraso": 0.0022341632758627905,
+                "viz_saindo_n": 0.00029206363998525783,
+                "viz_saindo_partiu": 0.001287152307026887,
+                "viz_saindo_vencido": 0.0007158572737163176
+              },
+              "rodadas": {
+                "atraso": 863,
+                "prob": 282
+              }
+            }
+          ],
+          "vies_min": -7.037198352875918,
+          "voos_treino": 4357673,
+          "voos_validacao": 6986082
+        },
+        {
+          "cobertura": 0.7746245558907935,
+          "horizonte_min": 60,
+          "largura_min": 38.39985342722231,
+          "mae_ic95": [
+            14.686908678265466,
+            17.064827482503375
+          ],
+          "mae_min": 15.851695346503604,
+          "mae_por_semente": [
+            15.847651752934102,
+            15.853356316377186,
+            15.85407797019953
+          ],
+          "modelo": "gat:sem",
+          "pinball_min": 5.981709681508721,
+          "pr_auc": 0.6157806866680456,
+          "pr_auc_ic95": [
+            0.5894626677661405,
+            0.6387169577806163
+          ],
+          "rmse_min": 52.5453622269906,
+          "sementes": [
+            42,
+            43,
+            44
+          ],
+          "treino": [
+            {
+              "dispositivo": "cpu",
+              "memoria_bytes_por_voo": 106543,
+              "parametros": 56688,
+              "perda_por_epoca": [
+                2.18466,
+                2.09105,
+                2.06756,
+                2.05076
+              ],
+              "treino_s": 1023.4
+            },
+            {
+              "dispositivo": "cpu",
+              "memoria_bytes_por_voo": 106543,
+              "parametros": 56688,
+              "perda_por_epoca": [
+                2.18362,
+                2.08716,
+                2.0662,
+                2.05017
+              ],
+              "treino_s": 1080.6
+            },
+            {
+              "dispositivo": "cpu",
+              "memoria_bytes_por_voo": 106543,
+              "parametros": 56688,
+              "perda_por_epoca": [
+                2.18678,
+                2.08789,
+                2.06756,
+                2.05163
+              ],
+              "treino_s": 955.2
+            }
+          ],
+          "vies_min": -9.937778916166108,
+          "voos_treino": 4357673,
+          "voos_validacao": 6986082
+        },
+        {
+          "cobertura": 0.7784496851501791,
+          "horizonte_min": 60,
+          "largura_min": 31.259026557728117,
+          "mae_ic95": [
+            12.10934962590692,
+            13.989223253846324
+          ],
+          "mae_min": 13.008614570576304,
+          "mae_por_semente": [
+            12.970824314715935,
+            13.042786490946563,
+            13.01223290606641
+          ],
+          "modelo": "gat:observada",
+          "pinball_min": 4.897309798248745,
+          "pr_auc": 0.7526727855631979,
+          "pr_auc_ic95": [
+            0.7343982195823195,
+            0.7682342999240703
+          ],
+          "rmse_min": 48.26650070159227,
+          "sementes": [
+            42,
+            43,
+            44
+          ],
+          "treino": [
+            {
+              "dispositivo": "cpu",
+              "memoria_bytes_por_voo": 106543,
+              "parametros": 56688,
+              "perda_por_epoca": [
+                1.87648,
+                1.72528,
+                1.70441,
+                1.68914
+              ],
+              "treino_s": 836.7
+            },
+            {
+              "dispositivo": "cpu",
+              "memoria_bytes_por_voo": 106543,
+              "parametros": 56688,
+              "perda_por_epoca": [
+                1.87533,
+                1.72399,
+                1.70407,
+                1.68888
+              ],
+              "treino_s": 880.1
+            },
+            {
+              "dispositivo": "cpu",
+              "memoria_bytes_por_voo": 106543,
+              "parametros": 56688,
+              "perda_por_epoca": [
+                1.88235,
+                1.72366,
+                1.70313,
+                1.68807
+              ],
+              "treino_s": 934.5
+            }
+          ],
+          "vies_min": -8.058215974347291,
+          "voos_treino": 4357673,
+          "voos_validacao": 6986082
+        },
+        {
+          "cobertura": 0.7724315288598101,
+          "horizonte_min": 60,
+          "largura_min": 41.09658823758235,
+          "mae_ic95": [
+            15.642077173534126,
+            18.184618209924878
+          ],
+          "mae_min": 16.8902017848809,
+          "mae_por_semente": [
+            16.888522820110058,
+            16.893125170585737,
+            16.88895736394691
+          ],
+          "modelo": "mlp",
+          "pinball_min": 6.4247706605029835,
+          "pr_auc": 0.5465083930728701,
+          "pr_auc_ic95": [
+            0.5162471800674041,
+            0.5732856321573611
+          ],
+          "rmse_min": 54.25018604227085,
+          "sementes": [
+            42,
+            43,
+            44
+          ],
+          "treino": [
+            {
+              "dispositivo": "cpu",
+              "memoria_bytes_por_voo": 3032,
+              "parametros": 26800,
+              "perda_por_epoca": [
+                2.28964,
+                2.22069,
+                2.20765,
+                2.19814
+              ],
+              "treino_s": 47.7
+            },
+            {
+              "dispositivo": "cpu",
+              "memoria_bytes_por_voo": 3032,
+              "parametros": 26800,
+              "perda_por_epoca": [
+                2.29183,
+                2.22017,
+                2.20729,
+                2.19785
+              ],
+              "treino_s": 57.3
+            },
+            {
+              "dispositivo": "cpu",
+              "memoria_bytes_por_voo": 3032,
+              "parametros": 26800,
+              "perda_por_epoca": [
+                2.29169,
+                2.22021,
+                2.20757,
+                2.19804
+              ],
+              "treino_s": 58.9
+            }
+          ],
+          "vies_min": -10.92696182304807,
+          "voos_treino": 4357673,
+          "voos_validacao": 6986082
+        }
+      ],
+      "rotacao_inferida": {
+        "acerto": 0.569238838880644,
+        "acerto_repetida": 0.587026985680092,
+        "acerto_ultima_chegada": 0.3459422688923428,
+        "parcela_repetida": 0.9262226643000793,
+        "parcela_ultima_chegada": 0.07377282998605404,
+        "voos_com_rotacao": 6436272
+      },
+      "taxa_atrasados": 0.20657344130801786
+    }
+  },
+  "selecao": {
+    "candidatas": {
+      "gat": {
+        "mae_min": 14.198258399963379,
+        "treino_s": 666.3
+      },
+      "gcn": {
+        "mae_min": 14.320730209350586,
+        "treino_s": 291.6
+      },
+      "graphsage": {
+        "mae_min": 14.281571388244629,
+        "treino_s": 358.7
+      }
+    },
+    "representante": "gat"
+  }
+}

@@ -49,6 +49,7 @@ O modelo é **bitemporal**: `event_time` (quando aconteceu), `available_at` (qua
 | [007](docs/adr/0007-treino-gnn-na-gpu-do-colab.md) | Treino das GNN na GPU do Colab, disparado pela pessoa e nunca pelo CI |
 | [008](docs/adr/0008-hospedagem-do-back-end.md) | Back-end online (API, MCP e simulação) no Cloud Run, dados em Parquet num bucket |
 | [010](docs/adr/0010-divisao-temporal-e-corte.md) | Divisão temporal, pandemia à parte e o que se sabe no instante da previsão |
+| [011](docs/adr/0011-comparacao-gnn-baselines.md) | Protocolo da comparação entre redes em grafo e XGBoost, com a rotação inferida |
 
 ## Superfícies de produto
 

@@ -1,0 +1,24 @@
+{
+  "artifacts": [
+    {
+      "path": "metricas.json",
+      "sha256": "7f772aa06bc737c45592dd8d96dd2f738b9d4f3db1936c519e99ab449d27164b"
+    },
+    {
+      "path": "relatorio.md",
+      "sha256": "ba708617c6a073113869e7fa57d1d360d1d5d52064d737510ca74723015048a6"
+    },
+    {
+      "path": "subgrupos.csv",
+      "sha256": "e8b2749aff7601495f93e016e8cae92369f8dcb6fb9697dd551d715a9c189d13"
+    }
+  ],
+  "code_commit": "bb48b4f41d7a1627e6225bec1f0c46038bfdc0a0",
+  "config_hash": "91ebcf3b3ac20e56ea6b2ed4a0d0ebc680ac5e1929f6b54410afb9d2ee162807",
+  "data_version": "d5c2742b38468435683522ed23c7e4be5ebe5fc965a2bad416d89d1a8f082f1d",
+  "finished_at": "2026-12-26T13:11:12Z",
+  "run_id": "e03-e08-20261226T021604Z",
+  "seed": 42,
+  "started_at": "2026-12-26T02:16:04Z",
+  "status": "finished"
+}
