@@ -1,0 +1,28 @@
+# E03 (XGBoost × LSTM), E04 (XGBoost com features de grafo × GNN), E05 (GNN estática × temporal) e E08 (rotação).
+# Protocolo nos ADR 0010 e 0011; a divisão temporal não é configurável.
+horizonte_principal = 60
+# Nos outros horizontes entram só o XGBoost, o XGBoost com grafo, a LSTM e a rede representante, com a primeira semente.
+outros_horizontes = [30, 120, 180]
+sementes = [42, 43, 44]
+# Meses do fim do treino: decidem as rodadas do XGBoost e a rede representante.
+selecao_inicio = "2023-07"
+
+[xgboost]
+max_depth = 8
+eta = 0.2
+min_child_weight = 50
+subsample = 0.8
+colsample_bytree = 0.8
+rodadas_maximas = 1000
+paciencia = 20
+
+[rede]
+oculta = 64
+dropout = 0.1
+epocas = 4
+lote = 4096
+taxa = 3e-3
+decaimento = 1e-4
+
+[bootstrap]
+reamostras = 2000

@@ -16,6 +16,16 @@ def erros(y: np.ndarray, previsto: np.ndarray) -> dict[str, float]:
     }
 
 
+def dos_quantis(y: np.ndarray, quantis: np.ndarray, niveis=(0.1, 0.5, 0.9)) -> dict[str, float]:
+    """Perda pinball média entre os níveis, cobertura e largura do intervalo entre o primeiro e o último quantil."""
+    q, erro = np.asarray(niveis), y[:, None] - quantis
+    return {
+        "pinball_min": float(np.mean(np.maximum(q * erro, (q - 1) * erro))),
+        "cobertura": float(np.mean((y >= quantis[:, 0]) & (y <= quantis[:, -1]))),
+        "largura_min": float(np.mean(quantis[:, -1] - quantis[:, 0])),
+    }
+
+
 def pr_auc(rotulo: np.ndarray, escore: np.ndarray) -> float:
     """Precisão média: soma da precisão em cada limiar distinto, ponderada pelo ganho de revocação."""
     ordem = np.argsort(-escore, kind="stable")
