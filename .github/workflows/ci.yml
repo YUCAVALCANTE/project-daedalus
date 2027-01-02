@@ -42,6 +42,6 @@ jobs:
       - name: PyTorch CPU (índice oficial, versão fixa)
         run: pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -r ferramentas/colab/requirements-ci.txt -e ".[dev,ml]"
-      - run: pytest -q tests/test_treino_gnn.py tests/test_redes.py tests/test_comparacao_grafo.py
+      - run: pytest -q tests/test_treino_gnn.py tests/test_redes.py tests/test_comparacao_grafo.py tests/test_transferencia.py
       - name: Treino de ponta a ponta
         run: python -m daedalus.machine_learning.treino --config configs/models/gnn-graphsage.toml --saida artefatos/ci

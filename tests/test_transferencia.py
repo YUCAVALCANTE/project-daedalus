@@ -3,6 +3,7 @@
 import json
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pyarrow as pa
@@ -77,7 +78,9 @@ def test_anac_so_domesticos_com_icao(tmp_path):
     lida = etapas.ler(p, m, ["flight_id", "origin_iata", "destination_iata"])
     assert lida.num_rows == t.num_rows - 1 and lida.column_names == ["flight_id", "origin_iata", "destination_iata"]
     assert set(lida["origin_iata"].to_pylist()) == {"SBGR", "SBEG"}
-    assert (etapas.fuso("SBEG"), etapas.fuso("DEN")) == ("America/Manaus", "America/Denver")
+    # O nome da zona de Manaus muda com a versão do airportsdata; o que importa é a hora.
+    assert datetime(2022, 4, 10, tzinfo=ZoneInfo(etapas.fuso("SBEG"))).utcoffset() == timedelta(hours=-4)
+    assert etapas.fuso("DEN") == "America/Denver"
 
 
 def test_sem_vazamento_na_anac(pastas):
