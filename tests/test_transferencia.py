@@ -86,6 +86,14 @@ def test_sem_vazamento_na_anac(pastas):
     assert features_grafo.conferir_meses(meses(Mes(2022, 4), Mes(2022, 6)), p) > 0
 
 
+def test_voo_da_virada_do_mes_esta_no_arquivo_anterior(pastas):
+    p = Pastas(pastas.raiz, "anac")
+    resumo = mg.carregar(p)[1]
+    abr, mai = (etapas.ler(p, Mes(2022, k), ["flight_id"])["flight_id"] for k in (4, 5))
+    ids = pa.chunked_array([abr.combine_chunks().slice(len(abr) - 1), mai.combine_chunks().slice(0, 1)])
+    assert mg.linhas_de(ids, Mes(2022, 5), p, resumo).tolist() == [len(abr) - 1, len(abr)]
+
+
 def test_roc_auc():
     rotulo, escore = np.array([True, False, True, False]), np.array([0.9, 0.5, 0.5, 0.1])
     assert metricas.roc_auc(rotulo, escore) == pytest.approx(0.875)  # um empate vale meio

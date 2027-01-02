@@ -312,9 +312,17 @@ def carregar(pastas: Pastas) -> tuple[Malha, dict]:
 
 
 def linhas_de(flight_ids: pa.ChunkedArray, m: Mes, pastas: Pastas, resumo: dict) -> np.ndarray:
-    """Posição na malha dos voos do mês `m`."""
-    ids = pq.read_table(caminho_malha(pastas) / f"ids-{m}.parquet", partitioning=None)["flight_id"].combine_chunks()
+    """Posição na malha dos voos do mês `m`.
+
+    As features separam os meses pela data local no aeroporto e a silver da ANAC, pela data de Brasília: um voo na virada pode
+    estar no arquivo do mês anterior.
+    """
+    anterior = Mes(m.ano - (m.mes == 1), 12 if m.mes == 1 else m.mes - 1)
+    partes = [x for x in (anterior, m) if str(x) in resumo["por_mes"]]
+    ids = pa.concat_tables([pq.read_table(caminho_malha(pastas) / f"ids-{x}.parquet", partitioning=None) for x in partes])[
+        "flight_id"
+    ].combine_chunks()
     i = pc.index_in(flight_ids, value_set=ids)
     if i.null_count:
         raise ValueError(f"{m}: {i.null_count} voos das features não estão na malha; refaça as duas etapas")
-    return i.to_numpy().astype(np.int64) + resumo["por_mes"][str(m)]["inicio"]
+    return i.to_numpy().astype(np.int64) + resumo["por_mes"][str(partes[0])]["inicio"]
