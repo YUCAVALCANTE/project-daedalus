@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.5.1 Brazil Transfer concluída: E11 (02/01/2027)
+
+- `daedalus experimento e11`: modelos treinados nos EUA, ajustados com voos brasileiros e treinados só no Brasil, avaliados nos voos
+  domésticos de 2024. Protocolo no ADR 0012. `features` e `malha` passam a aceitar `anac`.
+- Resultado 60 minutos antes da partida: MAE de 12,74 min na mediana brasileira, 10,77 na GAT americana sem ajuste e 10,12 na GAT
+  treinada no Brasil. A arquitetura transfere; com 20 meses de dados daqui, o treino americano não traz ganho relevante.
+- DPE comparado com o atraso observado na etapa seguinte nos dois países.
+- A ingestão da ANAC reconhece arquivos republicados com as mesmas linhas em outra ordem.
+
 ## v0.5 Graph Intelligence concluída: E03, E04, E05 e E08 (26/12/2026)
 
 - `daedalus malha bts`: grafo de voos com o estado de cada vizinho no instante da previsão e o voo anterior da aeronave, inferido

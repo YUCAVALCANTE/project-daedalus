@@ -16,6 +16,11 @@ EUA. Código: `ingestion/anac.py`, `ingestion/silver_anac.py` e `temporal_graph/
 
 O VRA está em horário de Brasília e o RIMA, no horário local do aeroporto. Tudo vai para UTC antes da junção.
 
+**Republicações.** Em 30/12/2026 a ANAC regravou os arquivos do VRA com outra data na primeira linha e as linhas em outra ordem.
+Nos cinco meses comparados com a cópia anterior, o conteúdo é idêntico. O manifesto guarda também um hash que não depende da ordem
+(`sha256_conteudo`), para a ingestão aceitar esse caso e continuar parando se algo mudar. Doze meses (jul, nov e dez/2023 e abr a
+dez/2024) tiveram o manifesto refeito a partir da versão nova; tamanho, totais da silver e rotações são iguais aos de antes.
+
 ## Regras da silver (versão 0.1.0)
 
 1. **Junção:** companhia, número e aeroporto iguais, e o previsto mais próximo em até 3 h. Cada registro do RIMA serve a um voo só.

@@ -67,7 +67,7 @@ Desenvolvimento individual em tempo parcial, a partir de **janeiro de 2027**. As
 | fev – mar 2027 | **v0.3 Temporal Network** ✅ | Rotações reconstruídas e inconsistências auditáveis |
 | fev – mar 2027 | **v0.4 Predictive** ✅ | Baselines e divisão temporal reproduzíveis |
 | mar – abr 2027 | **v0.5 Graph Intelligence** ✅ | Comparação justa entre GNN e baselines fortes |
-| abr – mai 2027 | **v0.5.1 Brazil Transfer** | Cobertura de matrícula medida, rotações brasileiras auditáveis e RQ08 respondida |
+| abr – mai 2027 | **v0.5.1 Brazil Transfer** ✅ | Cobertura de matrícula medida, rotações brasileiras auditáveis e RQ08 respondida |
 | mar – mai 2027 | **v0.6 Simulation** | Invariantes do simulador e avaliação fora da calibração |
 | abr – jun 2027 | **v0.7 Resilience** | Métricas de resiliência sem dupla contagem |
 | mai – jun 2027 | **v0.8–0.9 Platform** | API, SDK, CLI e interface com evidências |
@@ -106,7 +106,7 @@ O projeto começa pelos EUA porque o BTS identifica a aeronave em cada voo, o qu
 
 * **Divisão temporal**: treino 2019–2023, validação 2024, **teste 2025 bloqueado** até o protocolo ser congelado. Anos de pandemia tratados como regime à parte.
 * **Sem vazamento**: cada atributo tem `available_at`; *as-of joins*; causas de atraso e matrícula futura nunca entram como entrada de previsão.
-* **Comparações justas**: dez benchmarks (E01–E10), do baseline de mediana ao GNN temporal, com intervalos de confiança por reamostragem em blocos de tempo.
+* **Comparações justas**: onze benchmarks (E01–E11), do baseline de mediana ao GNN temporal e à transferência EUA–Brasil, com intervalos de confiança por reamostragem em blocos de tempo.
 
 ## Princípios
 

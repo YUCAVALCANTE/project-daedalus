@@ -12,7 +12,7 @@ máquina consegue reconstruir e prever a propagação de atrasos com dados opera
 | RQ05 | Um simulador calibrado reproduz eventos históricos não usados no ajuste? |
 | RQ06 | Restrições operacionais reduzem previsões inconsistentes? |
 | RQ07 | Como representar e comunicar dependências ausentes e incerteza? |
-| RQ08 | A arquitetura pode ser transferida dos EUA para o Brasil? (fase v0.5.1 do [roadmap](../ROADMAP.md)) |
+| RQ08 | A arquitetura pode ser transferida dos EUA para o Brasil? Respondida na v0.5.1: sim, e é melhor treiná-la com dados daqui ([E11](../benchmarks/README.md)) |
 
 | Hipótese | Teste |
 |---|---|
@@ -35,6 +35,7 @@ máquina consegue reconstruir e prever a propagação de atrasos com dados opera
 | E08 | Com × sem rotação | Ganho incremental |
 | E09 | Cobertura completa × parcial | Robustez e abstenção |
 | E10 | Python × núcleo compilado | Latência e throughput |
+| E11 | Treino nos EUA × ajustado × treino no Brasil | MAE, PR-AUC e IC da diferença |
 
 **Aceite mínimo:** fontes e hashes rastreáveis; nenhuma violação de invariantes; métricas com denominador explícito; divisão
 temporal reproduzível; comparação com baseline forte; ausências e hipóteses documentadas. Não há meta arbitrária de ganho:
