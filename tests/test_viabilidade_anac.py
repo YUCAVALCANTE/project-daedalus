@@ -149,3 +149,23 @@ def test_download_cortado_nao_vira_arquivo(tmp_path, monkeypatch):
         anac.baixar(tmp_path, anac.VRA, JAN)
     assert not anac.caminho_csv(tmp_path, anac.VRA, JAN).exists()
     assert not anac.caminho_manifesto(tmp_path, anac.VRA, JAN).exists()
+
+
+def test_republicacao_em_outra_ordem_e_aceita(tmp_path):
+    def republicada(voos):
+        def baixar(url, destino):
+            FonteFalsa(voos)(url, destino)
+            destino.write_bytes(destino.read_bytes().replace(b"2026-11-28", b"2026-12-30", 1))
+
+        return baixar
+
+    antes = anac.baixar(tmp_path, anac.VRA, JAN, FonteFalsa())
+    arquivo = anac.caminho_csv(tmp_path, anac.VRA, JAN)
+    original = arquivo.read_bytes()
+    arquivo.unlink()
+    for _ in range(2):  # a segunda vez confere o arquivo que já está no disco
+        assert anac.baixar(tmp_path, anac.VRA, JAN, republicada(VOOS[::-1])) == antes
+        assert arquivo.read_bytes() != original
+    arquivo.unlink()
+    with pytest.raises(ErroIngestao, match="conteúdo diferente"):
+        anac.baixar(tmp_path, anac.VRA, JAN, republicada(VOOS[:1]))

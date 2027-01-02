@@ -7,12 +7,14 @@ Dois conjuntos do portal de dados abertos:
 
 Os arquivos ficam em `bronze/anac/<conjunto>/AAAA-MM.csv`, byte a byte, e o manifesto em
 `manifests/anac/<conjunto>/AAAA-MM.json`. Como no BTS, um arquivo que mudou na fonte para a execução em vez de ser trocado
-em silêncio. Meses de 2025 em diante são recusados: o teste final é bloqueado também no Brasil.
+em silêncio. A exceção é a republicação com as mesmas linhas em outra ordem e outra data na primeira linha, que a ANAC faz de
+tempos em tempos: `sha256_conteudo` a reconhece. Meses de 2025 em diante são recusados: o teste final é bloqueado também aqui.
 """
 
 from __future__ import annotations
 
 import csv
+import hashlib
 from collections.abc import Iterator
 from pathlib import Path
 from urllib.parse import quote
@@ -88,14 +90,14 @@ def baixar(raiz: Path, conjunto: str, m: Mes, baixador: Baixador = baixar_https)
     destino, manifesto = caminho_csv(raiz, conjunto, m), ler_json(caminho_manifesto(raiz, conjunto, m))
     if destino.exists():
         sha = sha256_arquivo(destino)
-        if manifesto and manifesto["sha256"] != sha:
+        if manifesto and not _confere(destino, sha, manifesto):
             raise ErroIngestao(f"{destino} não confere com o manifesto ({sha} ≠ {manifesto['sha256']}); apague um dos dois")
     else:
         with escrita_atomica(destino) as tmp:
             baixador(url(conjunto, m), tmp)
             _cabecalho(tmp, conjunto)
             sha = sha256_arquivo(tmp)
-            if manifesto and manifesto["sha256"] != sha:
+            if manifesto and not _confere(tmp, sha, manifesto):
                 raise ErroIngestao(
                     f"a ANAC publicou {conjunto} {m} com conteúdo diferente do manifesto ({sha} ≠ {manifesto['sha256']}). "
                     "Revise a mudança e apague o manifesto antigo para aceitar a nova versão."
@@ -109,11 +111,24 @@ def baixar(raiz: Path, conjunto: str, m: Mes, baixador: Baixador = baixar_https)
         "publicado_em": _cabecalho(destino, conjunto)[0],
         "adquirido_em": _agora(),
         "sha256": sha,
+        "sha256_conteudo": sha256_conteudo(destino),
         "tamanho_bytes": destino.stat().st_size,
         "licenca": LICENCA,
     }
     gravar_json(caminho_manifesto(raiz, conjunto, m), manifesto)
     return manifesto
+
+
+def sha256_conteudo(caminho: Path) -> str:
+    """Hash das linhas em ordem alfabética, sem a data de publicação: igual para o mesmo conteúdo em outra ordem."""
+    linhas = caminho.read_bytes().removeprefix(b"\xef\xbb\xbf").splitlines()
+    if linhas and linhas[0].strip(b'"').lower().startswith(b"atualizado em"):
+        del linhas[0]
+    return hashlib.sha256(b"\n".join(sorted(linhas))).hexdigest()
+
+
+def _confere(caminho: Path, sha: str, manifesto: dict) -> bool:
+    return sha == manifesto["sha256"] or manifesto.get("sha256_conteudo") == sha256_conteudo(caminho)
 
 
 def ingerir(lista: list[Mes], raiz: Path, baixador: Baixador = baixar_https, avisar=print) -> None:

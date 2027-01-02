@@ -107,11 +107,12 @@ def comparacoes(principal: bool, representante: str) -> list[tuple[str, str, str
 class Dados:
     """Treino e validação de um horizonte. Os símbolos das redes ficam em disco, lidos por mapeamento de memória."""
 
-    def __init__(self, h: int, malha: mg.Malha, resumo: dict, pastas: Pastas, rascunho: Path, selecao_inicio: str):
+    def __init__(self, h: int, malha: mg.Malha, resumo: dict, pastas: Pastas, rascunho: Path, selecao_inicio: str,
+                 treino: list[Mes] | None = None, filtro=lambda t: t):  # fmt: skip
         self.h, self.malha, self.rascunho = h, malha, rascunho
         self.tabela, self.linhas = {}, {}
-        for parte, meses in (("treino", particoes.meses_treino(False)), ("valida", particoes.meses_validacao())):
-            por_mes = [(m, _ler([m], h, pastas)) for m in meses]
+        for parte, meses in (("treino", treino or particoes.meses_treino(False)), ("valida", particoes.meses_validacao())):
+            por_mes = [(m, filtro(_ler([m], h, pastas))) for m in meses]
             self.tabela[parte] = pa.concat_tables([t for _, t in por_mes]).combine_chunks()
             self.linhas[parte] = np.concatenate([mg.linhas_de(t["flight_id"], m, pastas, resumo) for m, t in por_mes])
         m = Mes.de_texto(selecao_inicio)

@@ -1,10 +1,11 @@
 {
-  "adquirido_em": "2026-12-25T20:34:57Z",
+  "adquirido_em": "2027-01-02T04:31:19Z",
   "fonte": "anac_vra",
   "licenca": "Dados abertos do governo federal (Decreto 8.777/2016); o portal não publica licença por conjunto",
   "periodo": "2024-05",
-  "publicado_em": "2026-11-28",
-  "sha256": "1555f80be351d24945668963b60679d3ecd064a2a1563ed2439f44cfa12a1b9d",
+  "publicado_em": "2026-12-30",
+  "sha256": "1c529bc7fb03cc46101d7c7f088a663ece8d10819c3e9459979199dd7ce92e97",
+  "sha256_conteudo": "e71e571b4d713fbd3b8031e7626731663ba63ed036dae5671680b3288fffae43",
   "tamanho_bytes": 11018060,
   "url": "https://sistemas.anac.gov.br/dadosabertos/Voos%20e%20opera%C3%A7%C3%B5es%20a%C3%A9reas/Voo%20Regular%20Ativo%20%28VRA%29/2024/05%20-%20Maio/VRA_20245.csv"
 }

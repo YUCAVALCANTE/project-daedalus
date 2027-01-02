@@ -131,3 +131,15 @@ daedalus auditoria anac
 
 Os caminhos são os do BTS, com `anac` no lugar de `bts` (`data/silver/flight_leg/fonte=anac/`, `data/reports/anac/` e assim por
 diante). A silver leva cerca de 7 segundos por mês. Regras e resultados em [anac.md](../docs/data_dictionary/anac.md).
+
+## Transferência EUA–Brasil (v0.5.1)
+
+```bash
+daedalus ingest bts --inicio 2022-04 --fim 2024-12 && daedalus silver bts --inicio 2022-04 --fim 2024-12
+daedalus features bts --inicio 2022-05 && daedalus malha bts --inicio 2022-04   # ou a malha completa da v0.5
+daedalus features anac                    # só voos domésticos, todos os voos; aceita --conferir
+daedalus malha anac
+daedalus experimento e11                  # retoma de onde parou se for interrompido
+```
+
+Precisa da silver dos dois países. Regras no [ADR 0012](../docs/adr/0012-transferencia-eua-brasil.md).

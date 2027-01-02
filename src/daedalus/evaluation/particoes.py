@@ -11,6 +11,8 @@ from daedalus.ingestion.bts import Mes, meses
 TREINO = (Mes(2019, 1), Mes(2023, 12))
 VALIDACAO = (Mes(2024, 1), Mes(2024, 12))
 ANO_BLOQUEADO = 2025
+# Janela comum aos EUA e ao Brasil (ADR 0012): abr/2022, primeiro mês da ANAC, só alimenta o histórico das features.
+TREINO_COMUM = (Mes(2022, 5), TREINO[1])
 # Regime à parte: da queda abrupta da malha até o fim de 2021.
 PANDEMIA = (Mes(2020, 3), Mes(2021, 12))
 
@@ -51,3 +53,7 @@ def meses_treino(com_pandemia: bool) -> list[Mes]:
 
 def meses_validacao() -> list[Mes]:
     return meses(*VALIDACAO)
+
+
+def meses_treino_comum() -> list[Mes]:
+    return meses(*TREINO_COMUM)

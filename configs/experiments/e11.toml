@@ -1,0 +1,41 @@
+# E11: transferência EUA–Brasil (RQ08). Protocolo no ADR 0012; a divisão temporal e a janela comum não são configuráveis.
+horizonte_principal = 60
+# Nos outros horizontes entram o XGBoost, o XGBoost com grafo e a GAT, com a primeira semente.
+outros_horizontes = [30, 120, 180]
+sementes = [42, 43, 44]
+# Meses do fim do treino: decidem as rodadas do XGBoost, as épocas da GAT brasileira e a taxa do ajuste.
+selecao_inicio = "2023-07"
+# Últimos meses de 2023 usados para medir quantos dados brasileiros são precisos, além do treino inteiro.
+janelas_meses = [1, 3, 6]
+
+[mediana]
+minimo_observacoes = 100
+
+[regressao]
+iteracoes = 25
+penalidade = 1.0
+
+# XGBoost e rede com os hiperparâmetros da v0.5 (e03-e08.toml).
+[xgboost]
+max_depth = 8
+eta = 0.1
+min_child_weight = 50
+subsample = 0.8
+colsample_bytree = 0.8
+rodadas_maximas = 1000
+paciencia = 20
+
+[rede]
+oculta = 64
+dropout = 0.1
+epocas = 4
+lote = 4096
+taxa = 1e-2
+decaimento = 1e-4
+
+[selecao]
+epocas_brasil = [4, 8, 16]
+taxas_ajuste = [1e-2, 3e-3, 1e-3]
+
+[bootstrap]
+reamostras = 2000

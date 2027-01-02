@@ -5,6 +5,7 @@
   "periodo": "2023-03",
   "publicado_em": "2024-03-01",
   "sha256": "faece70acb0e20510af575e970b983cc89e350d92daedac363b5f9ae1100bb89",
+  "sha256_conteudo": "d6d7700ddc01e8730e1702b5bfb5f167ab0c73d3c1e80dbab343c97899f330f1",
   "tamanho_bytes": 30033895,
   "url": "https://sistemas.anac.gov.br/dadosabertos/Operador%20Aeroportu%C3%A1rio/Dados%20de%20Movimenta%C3%A7%C3%A3o%20Aeroportu%C3%A1rias/2023/Movimentacoes_Aeroportuarias_202303.csv"
 }

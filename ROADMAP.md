@@ -129,7 +129,7 @@ A GAT vence o XGBoost nos quatro horizontes, mas por pouco (0,19 a 0,27 min): a 
 sobretudo do voo anterior da aeronave. O tempo de cada evento não ajudou (E05). O caminho com mais espaço é inferir melhor a rotação,
 que hoje acerta 56,9% dos voos. Detalhes e limites em [`benchmarks/`](benchmarks/README.md).
 
-### v0.5.1 Brazil Transfer · abr – mai 2027
+### v0.5.1 Brazil Transfer · abr – mai 2027 · ✅ concluída em 02/01/2027
 
 **Critério de aceite:** Cobertura de matrícula medida, rotações brasileiras auditáveis e resposta à RQ08, mesmo que negativa.
 
@@ -160,11 +160,16 @@ que hoje acerta 56,9% dos voos. Detalhes e limites em [`benchmarks/`](benchmarks
 92,0% nos EUA. Azul, LATAM e Gol ficam entre 95,3% e 96,9%. Números, regras e cuidados em
 [anac.md](docs/data_dictionary/anac.md).
 
-**Etapa 3 · Transferência (RQ08)**
+**Etapa 3 · Transferência (RQ08)** · ✅ concluída em 02/01/2027
 
-- [ ] DPE calibrado no Brasil e avaliado contra o atraso observado na etapa seguinte
-- [ ] Modelos da v0.4 e v0.5 em três versões: treinados nos EUA, ajustados com dados brasileiros e treinados só no Brasil
-- [ ] Relatório EUA × Brasil com intervalo de confiança e as diferenças de cobertura entre as fontes
+- [x] DPE calibrado no Brasil e avaliado contra o atraso observado na etapa seguinte
+- [x] Modelos da v0.4 e v0.5 em três versões: treinados nos EUA, ajustados com dados brasileiros e treinados só no Brasil
+- [x] Relatório EUA × Brasil com intervalo de confiança e as diferenças de cobertura entre as fontes
+
+**Resultado (observado em 2024, 60 minutos antes da partida, [detalhes](benchmarks/README.md)):** a arquitetura transfere. Treinada
+no Brasil, a GAT tem MAE de 10,12 min, contra 12,74 da mediana histórica, e repete a ordem vista nos EUA. O modelo americano sem
+ajuste também funciona (10,77), mas um mês de dados brasileiros já basta para superar o XGBoost com grafo americano. Com os 20 meses
+disponíveis, começar pelo modelo americano não traz ganho relevante.
 
 **Limitação conhecida:** o Brasil não tem um campo equivalente ao `LateAircraftDelay` identificado até aqui, então a comparação
 feita na v0.3 não se repete. A validação é a mesma dos EUA (2024), com **2025 bloqueado** também no Brasil, mas o

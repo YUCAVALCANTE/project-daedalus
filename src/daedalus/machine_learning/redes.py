@@ -254,12 +254,17 @@ def _dispositivo() -> torch.device:
 def treinar(
     tipo: str, numeros: np.ndarray, categorias: np.ndarray, simbolos_: np.ndarray | None, y: np.ndarray, n_companhias: int,
     semente: int, epocas: int, lote: int, taxa: float, decaimento: float, oculta: int, dropout: float,
-    linhas: np.ndarray | None = None,
+    linhas: np.ndarray | None = None, inicial: dict | None = None,
 ) -> tuple[Rede, dict]:  # fmt: skip
-    """Número fixo de épocas com taxa em ciclo único. `linhas` restringe o treino sem copiar os vetores."""
+    """Número fixo de épocas com taxa em ciclo único. `linhas` restringe o treino sem copiar os vetores.
+
+    `inicial` são os pesos de uma rede já treinada: o treino continua dela (ajuste).
+    """
     torch.manual_seed(semente)
     dev, sorteio = _dispositivo(), np.random.default_rng(semente)
     rede = Rede(tipo, numeros.shape[1], n_companhias, oculta, dropout).to(dev)
+    if inicial is not None:
+        rede.load_state_dict(inicial)
     linhas = np.arange(len(y)) if linhas is None else linhas
     passos = max(len(linhas) // lote, 1)
     otimizador = torch.optim.AdamW(rede.parameters(), lr=taxa, weight_decay=decaimento)

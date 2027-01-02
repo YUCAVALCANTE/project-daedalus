@@ -24,6 +24,7 @@ import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
 from daedalus.evaluation.particoes import exigir_desbloqueado
+from daedalus.ingestion import etapas
 from daedalus.ingestion.bts import Mes, Pastas
 from daedalus.ingestion.silver_bts import caminho_silver
 from daedalus.machine_learning.features import LATENCIA_MIN, _minutos
@@ -271,7 +272,7 @@ def _origem(meses: list[Mes], pastas: Pastas) -> str:
     for m in meses:
         caminho = caminho_silver(pastas, m)
         if not caminho.exists():
-            raise FileNotFoundError(f"{caminho} não existe; rode `daedalus silver bts` antes")
+            raise FileNotFoundError(f"{caminho} não existe; rode `daedalus silver {pastas.fonte}` antes")
         meta = pq.read_schema(caminho).metadata or {}
         h.update(json.dumps({k.decode(): v.decode() for k, v in sorted(meta.items())}, sort_keys=True).encode())
     return h.hexdigest()
@@ -284,7 +285,7 @@ def gerar(meses: list[Mes], pastas: Pastas) -> tuple[str, dict]:
     resumo = ler_json(pasta / "resumo.json")
     if resumo and resumo["origem"] == origem:
         return "em_dia", resumo
-    malha, ids = montar(pq.read_table(caminho_silver(pastas, m), columns=COLUNAS, partitioning=None) for m in meses)
+    malha, ids = montar(etapas.ler(pastas, m, COLUNAS) for m in meses)
     pasta.mkdir(parents=True, exist_ok=True)
     (pasta / "resumo.json").unlink(missing_ok=True)  # uma gravação interrompida não passa por completa
     for nome in VETORES:
@@ -306,14 +307,22 @@ def carregar(pastas: Pastas) -> tuple[Malha, dict]:
     pasta = caminho_malha(pastas)
     resumo = ler_json(pasta / "resumo.json")
     if resumo is None:
-        raise FileNotFoundError(f"{pasta} incompleta; rode `daedalus malha bts` antes")
+        raise FileNotFoundError(f"{pasta} incompleta; rode `daedalus malha {pastas.fonte}` antes")
     return Malha({c: np.load(pasta / f"{c}.npy") for c in VETORES}, resumo["aeroportos"]), resumo
 
 
 def linhas_de(flight_ids: pa.ChunkedArray, m: Mes, pastas: Pastas, resumo: dict) -> np.ndarray:
-    """Posição na malha dos voos do mês `m`."""
-    ids = pq.read_table(caminho_malha(pastas) / f"ids-{m}.parquet", partitioning=None)["flight_id"].combine_chunks()
+    """Posição na malha dos voos do mês `m`.
+
+    As features separam os meses pela data local no aeroporto e a silver da ANAC, pela data de Brasília: um voo na virada pode
+    estar no arquivo do mês anterior.
+    """
+    anterior = Mes(m.ano - (m.mes == 1), 12 if m.mes == 1 else m.mes - 1)
+    partes = [x for x in (anterior, m) if str(x) in resumo["por_mes"]]
+    ids = pa.concat_tables([pq.read_table(caminho_malha(pastas) / f"ids-{x}.parquet", partitioning=None) for x in partes])[
+        "flight_id"
+    ].combine_chunks()
     i = pc.index_in(flight_ids, value_set=ids)
     if i.null_count:
         raise ValueError(f"{m}: {i.null_count} voos das features não estão na malha; refaça as duas etapas")
-    return i.to_numpy().astype(np.int64) + resumo["por_mes"][str(m)]["inicio"]
+    return i.to_numpy().astype(np.int64) + resumo["por_mes"][str(partes[0])]["inicio"]

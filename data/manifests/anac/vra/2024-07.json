@@ -1,10 +1,11 @@
 {
-  "adquirido_em": "2026-12-25T20:35:29Z",
+  "adquirido_em": "2027-01-02T04:33:26Z",
   "fonte": "anac_vra",
   "licenca": "Dados abertos do governo federal (Decreto 8.777/2016); o portal não publica licença por conjunto",
   "periodo": "2024-07",
-  "publicado_em": "2026-11-28",
-  "sha256": "c21e01a1600404cb94cc05dde91c75f4602da4348579127cf518559bcb2eb808",
+  "publicado_em": "2026-12-30",
+  "sha256": "b1c92834f5ac7c37d79abdb457ef17f808700971c388bba27800b65b6a4c104e",
+  "sha256_conteudo": "c6579fb97b629a8520c428f336dc19b9f806781d2acd4c90bd0348d029bbcff8",
   "tamanho_bytes": 12287574,
   "url": "https://sistemas.anac.gov.br/dadosabertos/Voos%20e%20opera%C3%A7%C3%B5es%20a%C3%A9reas/Voo%20Regular%20Ativo%20%28VRA%29/2024/07%20-%20Julho/VRA_20247.csv"
 }

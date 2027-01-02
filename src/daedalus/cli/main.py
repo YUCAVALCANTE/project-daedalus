@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 from daedalus.data_quality import completude, viabilidade_anac
-from daedalus.evaluation import baselines_partida, comparacao_grafo, particoes
+from daedalus.evaluation import baselines_partida, comparacao_grafo, particoes, transferencia
 from daedalus.ingestion import anac, bts, silver_anac, silver_bts
 from daedalus.machine_learning import features, features_grafo
 from daedalus.propagation import dpe
@@ -44,23 +44,29 @@ def _parser() -> argparse.ArgumentParser:
     b.add_argument("--avaliacao", default=":".join(dpe.AVALIACAO_PADRAO), help="meses de avaliação, AAAA-MM:AAAA-MM")
     b.add_argument("--dados", type=Path, default=Path("data"), help="pasta raiz dos dados (padrão data/)")
     f = sub.add_parser("features", help="features point-in-time para prever o atraso de partida (ADR 0010)")
-    b = f.add_subparsers(dest="fonte", required=True).add_parser("bts", help="BTS: silver → gold, um arquivo por horizonte e mês")
-    b.add_argument("--inicio", default=str(particoes.TREINO[0]), help="primeiro mês, AAAA-MM")
-    b.add_argument("--fim", default=str(particoes.VALIDACAO[1]), help="último mês, AAAA-MM")
-    b.add_argument(
-        "--fracao-treino", type=float, default=0.2, help="amostra dos voos de treino (padrão 0,2); validação é completa"
-    )
-    b.add_argument("--conferir", action="store_true", help="só refaz as contas com o futuro adulterado; não grava nada")
-    b.add_argument("--dados", type=Path, default=Path("data"), help="pasta raiz dos dados (padrão data/)")
+    fontes_f = f.add_subparsers(dest="fonte", required=True)
+    for fonte, primeiro, fracao, ajuda in (
+        ("bts", particoes.TREINO[0], 0.2, "BTS: silver → gold, um arquivo por horizonte e mês"),
+        ("anac", particoes.TREINO_COMUM[0], 1.0, "ANAC: as mesmas features, só com voos domésticos"),
+    ):
+        b = fontes_f.add_parser(fonte, help=ajuda)
+        _periodo(b, str(primeiro), str(particoes.VALIDACAO[1]))
+        b.add_argument(
+            "--fracao-treino", type=float, default=fracao, help=f"amostra do treino (padrão {fracao}); validação é completa"
+        )
+        b.add_argument("--conferir", action="store_true", help="só refaz as contas com o futuro adulterado; não grava nada")
     g = sub.add_parser("malha", help="grafo de voos da v0.5: rotação observada e inferida, vizinhos de cada voo (ADR 0011)")
-    b = g.add_subparsers(dest="fonte", required=True).add_parser("bts", help="BTS: silver → vetores da malha")
-    _periodo(b, "2018-12", str(particoes.VALIDACAO[1]))
-    b.add_argument("--conferir", action="store_true", help="só refaz as contas com o futuro adulterado; não grava nada")
+    fontes_g = g.add_subparsers(dest="fonte", required=True)
+    for fonte, primeiro in (("bts", "2018-12"), ("anac", str(silver_anac.RECORTE[0]))):
+        b = fontes_g.add_parser(fonte, help=f"{fonte.upper()}: silver → vetores da malha")
+        _periodo(b, primeiro, str(particoes.VALIDACAO[1]))
+        b.add_argument("--conferir", action="store_true", help="só refaz as contas com o futuro adulterado; não grava nada")
     e = sub.add_parser("experimento", help="treina e avalia um benchmark; a validação é 2024 e 2025 fica bloqueado")
     benchmarks = e.add_subparsers(dest="benchmark", required=True)
     for nome, modulo, ajuda in (
         ("e01-e02", baselines_partida, "mediana × regressão × XGBoost"),
         ("e03-e08", comparacao_grafo, "XGBoost × LSTM e redes em grafo, com e sem rotação (E03, E04, E05 e E08)"),
+        ("e11", transferencia, "transferência EUA–Brasil: modelos e DPE (E11)"),
     ):
         b = benchmarks.add_parser(nome, help=ajuda)
         b.add_argument("--config", type=Path, default=modulo.CONFIG_PADRAO, help="arquivo TOML do experimento")
@@ -106,8 +112,7 @@ def _rotacoes(inicio: bts.Mes, fim: bts.Mes, pastas: bts.Pastas) -> None:
     print(f"resumo: {rotacoes.caminho_resumo(pastas)}")
 
 
-def _features_bts(lista: list[bts.Mes], raiz: Path, fracao: float, conferir: bool) -> None:
-    pastas = bts.Pastas(raiz)
+def _features(lista: list[bts.Mes], pastas: bts.Pastas, fracao: float, conferir: bool) -> None:
     particoes.exigir_desbloqueado(lista, "features")
     for m in lista:
         if conferir:
@@ -118,7 +123,7 @@ def _features_bts(lista: list[bts.Mes], raiz: Path, fracao: float, conferir: boo
         print(f"{m} ({r['particao']}): features {situacao}; {r['etapas']} etapas; gravadas: {gravadas}")
 
 
-def _malha_bts(lista: list[bts.Mes], pastas: bts.Pastas, conferir: bool) -> None:
+def _malha(lista: list[bts.Mes], pastas: bts.Pastas, conferir: bool) -> None:
     if conferir:
         print(f"sem vazamento em {features_grafo.conferir_meses(lista, pastas)} linhas comparadas")
         return
@@ -149,9 +154,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.comando == "rotacoes":
             _rotacoes(inicio, fim, pastas)
         elif args.comando == "features":
-            _features_bts(bts.meses(inicio, fim), args.dados, args.fracao_treino, args.conferir)
+            _features(bts.meses(inicio, fim), pastas, args.fracao_treino, args.conferir)
         elif args.comando == "malha":
-            _malha_bts(bts.meses(inicio, fim), pastas, args.conferir)
+            _malha(bts.meses(inicio, fim), pastas, args.conferir)
         elif args.comando == "auditoria":
             print(f"relatório: {auditoria.gerar(bts.meses(inicio, fim), pastas)}")
         elif args.comando == "viabilidade":

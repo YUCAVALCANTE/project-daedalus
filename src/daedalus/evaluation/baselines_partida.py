@@ -61,7 +61,7 @@ def _ler(meses: list[Mes], h: int, pastas: Pastas) -> pa.Table:
     particoes.exigir_desbloqueado(meses, "o experimento")
     caminhos = [caminho_features(pastas, m, h) for m in meses]
     if faltam := [c for c in caminhos if not c.exists()]:
-        raise FileNotFoundError(f"{faltam[0]} não existe; rode `daedalus features bts` antes")
+        raise FileNotFoundError(f"{faltam[0]} não existe; rode `daedalus features {pastas.fonte}` antes")
     return pa.concat_tables([pq.read_table(c, partitioning=None) for c in caminhos]).combine_chunks()
 
 

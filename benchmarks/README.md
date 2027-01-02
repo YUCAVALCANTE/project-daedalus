@@ -75,3 +75,52 @@ pip install -e ".[ml,gnn]"
 daedalus malha bts
 daedalus experimento e03-e08
 ```
+
+## E11: transferência EUA–Brasil (v0.5.1)
+
+Resultado **observado** nos 776.399 voos domésticos brasileiros de 2024, com a mesma janela de treino nos dois países (mai/2022 a
+dez/2023). Protocolo escrito antes no [ADR 0012](../docs/adr/0012-transferencia-eua-brasil.md); o teste final (2025) não foi lido.
+60 minutos antes da partida, MAE em minutos e PR-AUC do evento "atraso ≥ 15 min" (17,0% dos voos):
+
+| Modelo | Treino nos EUA | EUA + ajuste no Brasil | Treino no Brasil |
+|---|---|---|---|
+| Mediana histórica | — | — | 12,74 · 0,237 |
+| Regressão linear | 12,17 · 0,426 | — | 11,78 · 0,445 |
+| XGBoost (v0.4) | 11,63 · 0,466 | 11,24 · 0,498 | 11,24 · 0,499 |
+| XGBoost com grafo | 10,68 · 0,561 | 10,26 · 0,594 | 10,23 · 0,596 |
+| GAT | 10,77 · 0,564 | 10,13 · 0,603 | **10,12 · 0,603** |
+
+**Resposta à RQ08, pelos critérios do ADR 0012:**
+
+- **O modelo americano transfere direto: sim, com perda.** Sem ver nenhum voo brasileiro, os quatro modelos superam a mediana
+  brasileira no MAE e na PR-AUC. Treinar aqui ainda baixa o MAE em 0,39 a 0,65 min.
+- **A arquitetura transfere: sim.** Treinada no Brasil, repete a ordem da v0.5 nos quatro horizontes: o grafo baixa o MAE do XGBoost
+  em 1,00 min a 60 minutos, e a GAT, em mais 0,11. Nenhum desses intervalos de 95% inclui zero.
+- **O treino americano ajuda: não, com os 20 meses brasileiros.** A 60 minutos, a versão ajustada empata com a brasileira no
+  XGBoost e na GAT e fica 0,02 min pior no XGBoost com grafo. Nos outros horizontes as diferenças também não passam de 0,02 min.
+- **Bastam poucos dados daqui.** Treinado só com dez/2023, o XGBoost com grafo brasileiro já supera o americano (0,05 min de MAE e
+  0,010 de PR-AUC). O ajuste só teve ganho relevante nesse caso de um mês (0,10 min); com três ou seis meses, treinar do zero foi melhor.
+
+**Outros achados:**
+
+- A GAT perde mais na mudança de país: nos EUA ela erra menos que o XGBoost com grafo, e no Brasil a versão americana erra mais que
+  ele, em minutos, nos quatro horizontes.
+- O código da companhia, escondido para permitir a transferência, não faz falta: devolvê-lo muda o MAE em 0,01 min ou menos.
+- O erro menor no Brasil não significa modelo melhor: os atrasos daqui são menores (média de 5,6 min, contra 12,7). Sobre a mediana
+  de cada país, a GAT treinada em casa baixa o MAE em 21% no Brasil e 18% nos EUA. A ROC-AUC é 0,831 e 0,819.
+- **DPE:** com `T_min` brasileiro, o erro contra o atraso observado na etapa seguinte é de 5,30 min, contra 8,56 supondo que nada
+  passa adiante (nos EUA, 7,89 e 14,30). Com o `T_min` americano, 5,45. Quando o DPE prevê atraso residual, 63,0% das etapas seguintes
+  saem com 15 min ou mais de atraso; quando não prevê, 7,5%.
+
+**Limites.** O treino americano é uma amostra de 20% dos voos (2,25 milhões) e o brasileiro usa todos (1,28 milhão). As épocas da
+GAT brasileira (16) e a taxa do ajuste (0,01) saíram no maior valor testado, então ainda pode haver margem. A GAT só tem três
+sementes a 60 minutos. O efeito do número de meses foi medido uma vez, com os meses finais de 2023, e só no XGBoost com grafo. Voos
+desviados contam como realizados no Brasil e não nos EUA. Os intervalos cobrem a variação entre semanas de 2024, não entre anos.
+
+Arquivos em [`resultados/e11/`](resultados/e11/). Para refazer (cerca de 5 horas em 4 núcleos, sem GPU), com os dados de
+[`data/README.md`](../data/README.md):
+
+```bash
+pip install -e ".[ml,gnn]"
+daedalus experimento e11
+```
